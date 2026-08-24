@@ -140,9 +140,10 @@ bloques:
       - "Primer simulacro entregado dentro de las 3 horas y corregido."
       - "Lista escrita de los huecos que dejó el simulacro."
     aviso: >-
-      Von Neumann y pila es el tema más flojo del sitio: no existe la clase 1 en
-      las fuentes y pila y pasaje de parámetros salen de resúmenes de alumnos.
-      Es el único donde vale la pena abrir Stallings, capítulos 3, 10 y 11.
+      Von Neumann y pila dejó de ser el tema flojo: apareció la clase 1 del
+      sitio oficial (131 filminas) y ahora pila, subrutinas, pasaje de
+      parámetros y anidamiento salen de cátedra. Lo único que sigue viniendo de
+      resúmenes son la palabra «cabecera» y los registros de base y límite.
 
   - id: S4
     desde: 7

@@ -2,7 +2,12 @@
 
 Sitio de estudio para el final de **Arquitectura de Computadoras** (UNLP).
 
-!!! danger "Mesa: miércoles 19 de agosto, 10:00, aula 5"
+<!-- plan:fecha -->
+!!! warning "Mesa de septiembre — fecha sin confirmar"
+    El sitio trabaja con el **miércoles 16 de septiembre** como fecha provisoria (faltarían 23 días). En cuanto se sepa la definitiva se actualiza y el plan entero se recalcula. [Ver el plan de estudio](plan.md).
+<!-- /plan:fecha -->
+
+!!! info "Formato del examen"
     Final **escrito y teórico**. 5 puntos con subincisos a) y b). **3 horas reloj**.
     Entra todo el programa. **No se toma assembly.**
 

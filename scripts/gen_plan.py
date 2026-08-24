@@ -225,6 +225,39 @@ def main() -> int:
     )
 
     OUT.write_text("\n".join(cuerpo), encoding="utf-8")
+
+    # --- La portada, desde la MISMA fecha --------------------------------
+    # La fecha estaba escrita a mano en docs/index.md y quedó desfasada: el
+    # sitio siguió anunciando una mesa que ya había pasado. Ahora vive sólo en
+    # data/plan.yml y se inyecta acá, entre marcas.
+    portada = RAIZ / "docs" / "index.md"
+    txt = portada.read_text(encoding="utf-8")
+    ini, fin = "<!-- plan:fecha -->", "<!-- /plan:fecha -->"
+    if ini in txt and fin in txt:
+        if meta.get("fecha_confirmada", False):
+            bloque = (
+                f'!!! danger "Mesa: {fecha_larga(final)}, {meta["hora"]}, '
+                f'aula {meta["aula"]}"\n'
+                f"    Faltan **{faltan_dias} días**. "
+                f"[Ver el plan de estudio](plan.md).\n"
+            )
+        else:
+            bloque = (
+                '!!! warning "Mesa de septiembre — fecha sin confirmar"\n'
+                f"    El sitio trabaja con el **{fecha_larga(final)}** como "
+                f"fecha provisoria (faltarían {faltan_dias} días). "
+                "En cuanto se sepa la definitiva se actualiza y el plan entero "
+                "se recalcula. [Ver el plan de estudio](plan.md).\n"
+            )
+        nuevo = f"{ini}\n{bloque}{fin}"
+        antes = txt
+        i, f = txt.index(ini), txt.index(fin) + len(fin)
+        txt = txt[:i] + nuevo + txt[f:]
+        if txt != antes:
+            portada.write_text(txt, encoding="utf-8")
+    else:
+        print("    AVISO: docs/index.md no tiene las marcas <!-- plan:fecha -->",
+              file=sys.stderr)
     print(
         f"OK  {len(bloques)} bloques · {sum(len(b['tareas']) for b in bloques)} tareas · "
         f"{len(vistos)}/{len(temas)} temas · final el {final} (faltan {faltan_dias} días)"

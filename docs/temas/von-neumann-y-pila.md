@@ -1,16 +1,17 @@
 # Von Neumann y pila
 
-!!! danger "Este tema es el peor cubierto por las teorías de cátedra"
-    **En `fuentes/Teorías/` no existe la clase 1.** Los archivos van de la clase
-    02 a la 09. La única fuente de cátedra específica es
-    `1 anexo clase 01 sobre maq_de_Ndir.pdf`, que son **5 filminas (212 palabras)**
-    y **sólo cubre las máquinas de N direcciones**.
+!!! success "Apareció la clase 1: este tema dejó de ser el flojo"
+    Durante mucho tiempo `fuentes/Teorías/` iba de la clase 02 a la 09, y pila,
+    subrutinas y pasaje de parámetros se apoyaban en **resúmenes de alumnos**.
+    Ya no: el material del sitio oficial trajo
+    **`Arq Clase1 Repaso OC.pdf`, 131 filminas**, que cubre
+    **pila** (fil. 77–86), **subrutinas** (87–96),
+    **pasaje de parámetros** (97–121) y **anidamiento** (122–127).
 
-    Para **pila, subrutinas y pasaje de parámetros** —que sí se toman en los
-    finales— hubo que recurrir a los **resúmenes de alumnos**, que según la
-    [jerarquía de fuentes](../index.md) están un escalón por debajo. **Cada
-    sección indica de dónde sale.** Verificá estos puntos contra Stallings
-    capítulos 3, 10 y 11 antes de darlos por cerrados.
+    Todo lo de abajo sale ahora de cátedra, salvo **dos detalles que la teoría
+    no menciona** y que quedan marcados donde aparecen: la palabra
+    *cabecera* —la cátedra dice **tope**— y los registros de **base** y
+    **límite**, de los que sólo se nombra el **SP**.
 
 ## Definición
 
