@@ -20,9 +20,9 @@ clase teórica numerada de buses.
 
 | Qué falta | Estado en las fuentes | Dónde buscarlo |
 |---|---|---|
-| **Temporización asíncrona** | La fil. 22 del anexo trae **únicamente el cronograma** (señales MSYN / SSYN de *handshake*), **sin ninguna descripción en texto** — a diferencia de la síncrona, que sí tiene su lista de características en fil. 20 | Stallings, cap. 3 |
-| **SCSI** | Aparece **nombrado en los esquemas** de jerarquía de buses (fil. 14 y 38) como un dispositivo colgado del bus de expansión o del de alta velocidad, pero **no hay ninguna filmina que lo explique**: ni funcionamiento, ni arbitraje, ni protocolo | Stallings, cap. 3 · `www.pcguide.com/ref/mbsys/buses/`, lectura que recomienda la cátedra |
-| **Intel Core i7** | La fil. 41 es **una imagen sin texto explicativo ni cálculo de anchos de banda**, a diferencia del resto de los chipsets —Pentium MMX, II, III, IV y Athlon XP—, que sí traen su filmina de cálculo | — |
+| ~~**Temporización asíncrona**~~ **CERRADO el 25/8/2026** | La fil. 22 sigue siendo sólo el cronograma, pero el mecanismo se completó con Stallings, que ahora está en `fuentes/Libro/` | Ya está en la ficha, señalado como texto del libro |
+| **SCSI** | Aparece **nombrado en los esquemas** de jerarquía de buses (fil. 14 y 38), pero **ninguna filmina lo explica**. **Stallings alcanza para una definición, no para un desarrollo**: p. 102 lo define en una línea —«un tipo de bus utilizado para conectar controladores de disco y otros periféricos»— y p. 260 lo compara con FireWire | Se puede agregar la definición del libro; para el protocolo haría falta otra fuente |
+| **Intel Core i7** | La fil. 41 es **una imagen sin texto explicativo ni cálculo de anchos de banda**, a diferencia del resto de los chipsets —Pentium MMX, II, III, IV y Athlon XP—, que sí traen su filmina de cálculo. **Stallings tampoco sirve**: la 7.ª edición es de 2006 y el Core i7 salió en 2008, así que el libro no lo menciona ni una vez | **Sin fuente disponible.** Si cae, contestar con los chipsets que la cátedra sí desarrolla y decir que el i7 no se vio |
 
 [:material-arrow-right: Ir a la ficha de buses](temas/buses.md)
 
@@ -32,7 +32,7 @@ clase teórica numerada de buses.
 
 | Qué falta | Estado en las fuentes |
 |---|---|
-| **Ejemplo numérico propio de DMA** | La clase 3 desarrolla un ejemplo numérico completo —impresora de 20 ppm y disco de 10 MB/s, CPU de 200 MHz y 100 MIPS— **sólo para comparar E/S con espera contra E/S por interrupción**. **No lo extiende al DMA.** Lo más cercano a un ejemplo concreto es la mención del **chip 8237** como DMAC (fil. 46) y la línea **INT3 del MSX88, conectada al puerto a impresora, identificada como DMA** (clase 2, fil. 45); ninguna trae un desarrollo transcribible |
+| **Ejemplo numérico propio de DMA** | **Stallings trae los problemas 7.12 y 7.13 (pp. 270–273) pero SIN resolución**: sirven como ejercicio, no como ejemplo resuelto. Resolverlos y publicarlos como si fueran del curso sería fabricar. La clase 3 desarrolla un ejemplo numérico completo —impresora de 20 ppm y disco de 10 MB/s, CPU de 200 MHz y 100 MIPS— **sólo para comparar E/S con espera contra E/S por interrupción**. **No lo extiende al DMA.** Lo más cercano a un ejemplo concreto es la mención del **chip 8237** como DMAC (fil. 46) y la línea **INT3 del MSX88, conectada al puerto a impresora, identificada como DMA** (clase 2, fil. 45); ninguna trae un desarrollo transcribible |
 
 [:material-arrow-right: Ir a la ficha de DMA](temas/dma.md)
 

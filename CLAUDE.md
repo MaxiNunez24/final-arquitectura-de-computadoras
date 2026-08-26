@@ -61,12 +61,17 @@ con criterio propio" es peor que no tener nada.**
 Cuando dos fuentes se contradicen, gana la de arriba. La discrepancia se anota
 con un bloque `!!! warning` explicando qué dice cada una.
 
-1. **Teorías de cátedra** — `fuentes/Teorías/0X Arq claseX *.pdf` y los anexos.
-   Fuente primaria.
+1. **Teorías de cátedra** — `fuentes/Teorías/` (los dos sets: ver el aviso de la
+   doble numeración). Fuente primaria.
 2. **Prácticas resueltas** — `fuentes/Prácticas/Practica N - Resolución - AC25.pdf`.
    Para los "ejemplos del curso".
-3. **Resúmenes de alumnos** — Karim, Guaymas, Alfonso, `Resumen_*`. Sólo cuando
-   la teoría no cubre el punto, y siempre señalados como tales.
+3. **Stallings** — `fuentes/Libro/Stallings - Organizacion y Arquitectura de
+   Computadores - 7ma ed.pdf`. Es el **texto base declarado por la cátedra**, así
+   que es fuente legítima, pero **no es lo que se dio en clase**: se usa sólo para
+   los puntos que las filminas nombran y no desarrollan, y **siempre señalado con
+   un `!!! warning`** que diga que sale del libro. Se cita por **página**.
+4. **Resúmenes de alumnos** — Karim, Guaymas, Alfonso, `Resumen_*`. Sólo cuando
+   ni la teoría ni el libro cubren el punto, y siempre señalados como tales.
 
 ## Convención de citas
 
@@ -397,9 +402,17 @@ orden, aunque alguna quede vacía con TODO:
 
 ### Backlog que sigue abierto
 
-1. **Los 4 TODOs de contenido** (SCSI, temporización asíncrona de bus, Core i7,
-   ejemplo numérico de DMA). **No se pueden cerrar desde `fuentes/`**: la cátedra
-   no los desarrolla. Requieren Stallings, que no está en el repo.
+1. **Los TODOs de contenido, ya con Stallings en el repo (25/8/2026).**
+   El libro llegó y se verificó qué puede cerrar cada uno. **Ojo: la primera
+   búsqueda dio falsos negativos porque `pdftotext` sin `-enc UTF-8` rompe las
+   palabras con tilde.** Extraer siempre con `pdftotext -layout -enc UTF-8`.
+
+   | TODO | En Stallings 7ª ed. | Veredicto |
+   |---|---|---|
+   | Temporización asíncrona | pp. 105–107, con texto y figuras 3.19/3.20 | **CERRADO** |
+   | SCSI | p. 102 lo define en una línea; p. 260 lo compara con FireWire | **Parcial**: da para una definición, no para un desarrollo |
+   | Intel Core i7 | **0 menciones** | **Imposible**: el libro es de 2006 y el i7 salió en 2008 |
+   | Ejemplo numérico de DMA | Problemas 7.12 y 7.13 (pp. 270–273), **sin resolución** | Sirve como **ejercicio**, no como ejemplo resuelto. Resolverlo y publicarlo sería fabricar |
 2. **`2015 - AC Final - 01.pdf`** sigue sin transcribir. `tesseract` **no está
    instalado** en esta máquina, así que ni siquiera hay OCR dudoso disponible:
    es transcripción manual.

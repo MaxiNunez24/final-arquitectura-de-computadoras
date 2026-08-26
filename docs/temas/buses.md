@@ -132,14 +132,38 @@ líneas de dirección, líneas de datos y reconocimiento**.
 **Temporización asíncrona.** El cronograma de la teoría muestra las señales
 **MSYN**, **SSYN**, **lectura**, **líneas de dirección** y **líneas de datos**.
 
-<!-- TODO: falta en fuentes -->
+En la temporización asíncrona **la ocurrencia de un evento depende de que haya
+ocurrido el evento anterior**, no de un reloj común. Los dos extremos se
+coordinan por **reconocimiento mutuo (*handshake*)**:
 
-!!! warning "La temporización asíncrona está sólo como cronograma"
-    La filmina 22 muestra **únicamente el diagrama de tiempos** de la
-    temporización asíncrona (señales MSYN/SSYN de *handshake*), **sin ninguna
-    descripción en texto**, a diferencia de la síncrona que sí tiene su lista de
-    características en fil. 20. **La descripción del mecanismo asíncrono no está
-    en las fuentes de cátedra**, así que no se transcribe acá.
+=== "Ciclo de escritura"
+
+    1. El **maestro** sitúa el **dato** en las líneas de datos **al mismo tiempo**
+       que la dirección y la información de estado en sus líneas.
+    2. El **módulo de memoria** responde a la orden de escritura **copiando el
+       dato** de las líneas de datos y **activando la línea de reconocimiento**.
+    3. El maestro **retira la señal de escritura**.
+    4. El módulo de memoria **retira la señal de reconocimiento**.
+
+=== "Por qué se usa"
+
+    **Síncrona:** más fácil de implementar y de comprobar. **Pero menos
+    flexible**, porque todos los dispositivos del bus deben usar la misma
+    frecuencia de reloj, así que **el sistema no puede aprovechar las mejoras de
+    prestaciones** de los dispositivos más rápidos.
+
+    **Asíncrona:** permite que **compartan el bus dispositivos lentos y rápidos**,
+    usando cada uno la velocidad que puede.
+
+!!! warning "Esto sale del libro, no de las filminas"
+    La filmina 22 muestra **únicamente el diagrama de tiempos** (señales
+    MSYN/SSYN), **sin ninguna descripción en texto**, a diferencia de la
+    síncrona que sí tiene su lista de características en fil. 20. La descripción
+    del mecanismo se completó con **Stallings**, que es el **texto base
+    declarado por la propia cátedra**. Está un escalón por debajo de las
+    filminas en la [jerarquía de fuentes](../index.md), y por eso se señala.
+
+<p class="fuentes">Fuente: <code>Libro/Stallings - Organizacion y Arquitectura de Computadores - 7ma ed.pdf</code>, pp. 105–107 (figuras 3.19 y 3.20). Cronograma en <code>Teorías/7 anexo clase 07 sobre_buses.pdf</code>, fil. 22.</p>
 
 ### El bus PCI
 
