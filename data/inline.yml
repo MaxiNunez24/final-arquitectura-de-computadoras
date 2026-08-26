@@ -508,6 +508,23 @@ checkpoints:
 
   # ============================== RISC vs CISC ===============================
 
+  - id: INL-BUS-03
+    tema: buses
+    despues_de: "SCSI"
+    preguntas:
+      - consigna: "¿Qué es SCSI y qué se puede afirmar con respaldo en las fuentes?"
+        correctas: [0, 2]
+        fuente: "Libro/Stallings - Organizacion y Arquitectura de Computadores - 7ma ed.pdf, p. 80 y 260."
+        opciones:
+          - texto: "Es en sí un tipo de bus, usado para conectar controladores de disco y otros periféricos."
+            explicacion: "Correcto, y es la definición textual del libro. La cátedra sólo lo dibuja en los esquemas de jerarquía."
+          - texto: "Es un bus serie de altas prestaciones definido por el estándar IEEE 1394."
+            explicacion: "Ése es FireWire, que nació justamente como alternativa a SCSI para sistemas pequeños."
+          - texto: "Es una interfaz paralela, y por eso necesita más líneas que FireWire."
+            explicacion: "Correcto: más líneas significa cables más anchos y caros, y sincronización entre líneas que empeora con la longitud."
+          - texto: "Su protocolo y su arbitraje están desarrollados en el anexo de la clase 07."
+            explicacion: "No lo están, y es el hueco que queda abierto: el anexo sólo lo nombra en los esquemas de las fil. 14 y 38."
+
   - id: INL-RISC-01
     tema: risc-cisc
     despues_de: "Cómo se llegó al CISC: el GAP semántico"
@@ -570,6 +587,110 @@ checkpoints:
             explicacion: "Eso pertenece al ciclo de CAPTACIÓN, no al de ejecución."
           - texto: "Alteración de la secuencia de ejecución, como un salto a subrutina."
             explicacion: "Correcto: son las acciones de control."
+
+  - id: INL-VN-03
+    tema: von-neumann-y-pila
+    despues_de: "Decisiones de diseño del repertorio de instrucciones"
+    preguntas:
+      - consigna: "El formato de instrucción FIJO, comparado con el variable, ¿qué produce?"
+        correctas: [0, 3]
+        fuente: "Teorías/Arq Clase1 Repaso OC.pdf, fil. 33."
+        opciones:
+          - texto: "Captación y ejecución más sencillas."
+            explicacion: "Correcto. Es la ventaja del formato fijo: todas las instrucciones miden lo mismo."
+          - texto: "Menos instrucciones en los programas."
+            explicacion: "Al revés: el formato fijo AUMENTA la cantidad de instrucciones. Achicar el programa es la ventaja del variable."
+          - texto: "Longitud que varía con el modo de direccionamiento."
+            explicacion: "Ésa es la definición del formato VARIABLE, no del fijo."
+          - texto: "Más cantidad de instrucciones en los programas."
+            explicacion: "Correcto, y es el precio del formato fijo: se gana en simplicidad y se paga en tamaño del programa."
+      - consigna: "Si el formato usa MÁS campos de direcciones, ¿qué pasa?"
+        correctas: [2]
+        fuente: "Teorías/Arq Clase1 Repaso OC.pdf, fil. 34."
+        opciones:
+          - texto: "Las instrucciones son más simples y cortas."
+            explicacion: "Eso es lo que pasa con MENOS referencias de direcciones."
+          - texto: "Hacen falta más instrucciones por programa."
+            explicacion: "Al revés: con más campos de dirección hacen falta MENOS instrucciones. Es lo que muestra la máquina de 4 direcciones."
+          - texto: "Las instrucciones son más complejas y largas, y su captación y ejecución más lenta."
+            explicacion: "Correcto. Es el balance completo: menos instrucciones por programa, pero cada una más cara."
+          - texto: "La captación y la ejecución se hacen más rápidas."
+            explicacion: "Se hacen más LENTAS. La velocidad por instrucción es la ventaja de tener pocos campos."
+
+  - id: INL-VN-04
+    tema: von-neumann-y-pila
+    despues_de: "Técnicas de almacenamiento"
+    preguntas:
+      - consigna: "Un dato de 4 bytes 98765432H se guarda desde la dirección xxx00. En BIG-ENDIAN, ¿qué hay en xxx00?"
+        correctas: [1]
+        fuente: "Teorías/Arq Clase1 Repaso OC.pdf, fil. 42–44."
+        opciones:
+          - texto: "32, porque es el byte con el que termina el número."
+            explicacion: "Ése es el resultado en LITTLE-endian: el byte más significativo queda en la dirección MÁS ALTA."
+          - texto: "98, porque es el byte más significativo."
+            explicacion: "Correcto. Big-endian pone el byte más significativo en la dirección de valor numérico más bajo."
+          - texto: "54, porque el orden se invierte de a pares."
+            explicacion: "No hay ningún intercambio de a pares: se invierte el orden de los 4 bytes completos o no se invierte nada."
+          - texto: "Depende de si el acceso está alineado o no."
+            explicacion: "La alineación es el OTRO aspecto del almacenamiento, y es independiente del orden de los bytes."
+      - consigna: "¿Cuáles de estas afirmaciones sobre alineación son correctas?"
+        correctas: [0, 2]
+        fuente: "Teorías/Arq Clase1 Repaso OC.pdf, fil. 46, 48."
+        opciones:
+          - texto: "Un dato de 8 bytes está alineado si arranca en una dirección múltiplo de 8."
+            explicacion: "Correcto. Y de 4 bytes, múltiplo de 4; de 2 bytes, múltiplo de 2."
+          - texto: "Todos los procesadores admiten los dos tipos de acceso."
+            explicacion: "Algunos permiten únicamente acceso alineado. Otros admiten ambos."
+          - texto: "En general los accesos no alineados son más lentos que los alineados."
+            explicacion: "Correcto, y es la razón práctica por la que la alineación importa."
+          - texto: "Un dato alineado tiene sus bits más significativos en 0."
+            explicacion: "Son los m bits MENOS significativos de la DIRECCIÓN los que están en 0, no los bits del dato."
+
+  - id: INL-VN-05
+    tema: von-neumann-y-pila
+    despues_de: "Tipos de instrucciones del repertorio"
+    preguntas:
+      - consigna: "Un procesador tiene instrucciones específicas de E/S (IN, OUT). ¿Qué implica?"
+        correctas: [1]
+        fuente: "Teorías/Arq Clase1 Repaso OC.pdf, fil. 54."
+        opciones:
+          - texto: "Que no puede usar instrucciones de movimiento de datos con la memoria."
+            explicacion: "Puede tener las dos cosas. Lo que dice la filmina es que los que NO tienen instrucciones específicas usan las de movimiento de datos."
+          - texto: "Que se requiere un espacio de direccionamiento separado para E/S y memoria."
+            explicacion: "Correcto, y es lo típico de la familia Intel 80x86. Es la misma decisión que la clase 3 llama E/S aislada."
+          - texto: "Que los módulos de E/S se direccionan como si fueran posiciones de memoria."
+            explicacion: "Eso es lo contrario: es el caso de los procesadores SIN instrucciones específicas de E/S."
+          - texto: "Que las transferencias son por DMA."
+            explicacion: "El modo de gestión de la transferencia es independiente de cómo se direcciona el módulo."
+
+  - id: INL-VN-06
+    tema: von-neumann-y-pila
+    despues_de: "Modos de direccionamiento"
+    preguntas:
+      - consigna: "¿Qué especifica un modo de direccionamiento, según la cátedra?"
+        correctas: [0, 2, 3]
+        fuente: "Teorías/Arq Clase1 Repaso OC.pdf, fil. 58."
+        opciones:
+          - texto: "Dónde reside un operando."
+            explicacion: "Correcto: es el primero de los tres lugares que enumera la filmina."
+          - texto: "Cuántos ciclos de reloj tarda la instrucción."
+            explicacion: "El modo influye en el costo, pero la definición no habla de ciclos: habla de dónde están las cosas."
+          - texto: "Dónde se va a guardar el resultado."
+            explicacion: "Correcto: el modo también se aplica al destino, no sólo a la fuente."
+          - texto: "Dónde buscar la próxima instrucción a ejecutar."
+            explicacion: "Correcto, y es el que suele olvidarse. Por eso el relativo al PC es un modo de direccionamiento."
+      - consigna: "¿Cuál es la diferencia entre INDIRECTO e INDIRECTO CON REGISTRO?"
+        correctas: [2]
+        fuente: "Libro/Stallings - Organizacion y Arquitectura de Computadores - 7ma ed.pdf, p. 411–413."
+        opciones:
+          - texto: "El indirecto con registro no necesita calcular la dirección efectiva."
+            explicacion: "Los dos la calculan; la diferencia está en dónde buscan la dirección."
+          - texto: "El indirecto sirve para constantes y el indirecto con registro para variables."
+            explicacion: "Las constantes son el caso del INMEDIATO, donde el operando viene dentro de la instrucción."
+          - texto: "En uno el campo referencia una posición de memoria que contiene la dirección; en el otro, un registro que la contiene."
+            explicacion: "Correcto: EA = (A) contra EA = (R). Por eso el indirecto con registro usa una referencia menos a memoria."
+          - texto: "El indirecto con registro tiene un espacio de direcciones más chico."
+            explicacion: "Los dos ganan espacio de direcciones grande, que es justamente el problema que vienen a resolver."
 
   - id: INL-VN-01
     tema: von-neumann-y-pila

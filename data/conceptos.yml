@@ -414,6 +414,66 @@ armar:
       - chip: "El SP apunta siempre a la base"
         detalle: "Apunta al TOPE, que se mueve. La base es fija y sólo sirve para detectar el desborde."
 
+  - id: AR-VN-MODOS
+    tema: von-neumann-y-pila
+    pregunta: "¿Qué modos de direccionamiento nombra la cátedra como los más típicos?"
+    fuente: "Teorías/Arq Clase1 Repaso OC.pdf, fil. 58 · Libro/Stallings - Organizacion y Arquitectura de Computadores - 7ma ed.pdf, p. 408–415."
+    van:
+      - chip: "Inmediato"
+        detalle: "El operando está presente en la propia instrucción. No referencia a memoria, pero su magnitud queda limitada."
+      - chip: "Directo a memoria («absoluto»)"
+        detalle: "El campo de direcciones contiene la dirección efectiva: EA = A. Sencillo, con espacio de direcciones limitado."
+      - chip: "Directo a registro"
+        detalle: "Igual que el directo, pero el campo referencia un registro: EA = R. No accede a memoria."
+      - chip: "Indirecto a memoria (en desuso)"
+        detalle: "EA = (A): el campo apunta a una palabra que contiene la dirección. Cuesta dos referencias a memoria."
+      - chip: "Indirecto con registro"
+        detalle: "EA = (R): el registro contiene la dirección. Mismo beneficio que el indirecto con una referencia menos a memoria."
+      - chip: "Base y base indexado"
+        detalle: "El libro los agrupa como direccionamiento con desplazamiento: EA = A + (R). Flexible, a costa de complejidad."
+      - chip: "Relativo al PC"
+        detalle: "El registro implícito es el PC, así que la dirección efectiva es relativa a la instrucción actual. Aprovecha la localidad."
+      - chip: "Pila (o relativo al SP)"
+        detalle: "Direccionamiento implícito: la instrucción opera con la cabecera sin nombrar una dirección."
+    no_van:
+      - chip: "Correspondencia asociativa"
+        detalle: "Es una forma de ubicar bloques en la caché, no un modo de especificar dónde está un operando."
+      - chip: "Direccionamiento aislado y mapeado en memoria"
+        detalle: "Son las dos formas de direccionar los MÓDULOS DE E/S, de la clase 3. No es un modo de direccionamiento de operandos."
+      - chip: "Renombramiento de registros"
+        detalle: "Es una solución del superescalar a las dependencias de salida y antidependencias."
+      - chip: "Indexado: el registro contiene la dirección y el campo el desplazamiento"
+        detalle: "Está al revés: eso es el registro BASE. En el indexado el campo apunta a memoria y el registro aporta el desplazamiento."
+
+  - id: AR-VN-DISENO
+    tema: von-neumann-y-pila
+    pregunta: "¿Qué aspectos se deciden al diseñar el conjunto de instrucciones de un procesador?"
+    fuente: "Teorías/Arq Clase1 Repaso OC.pdf, fil. 32–40."
+    van:
+      - chip: "Formato de instrucción"
+        detalle: "Fijo o variable, y cuántos campos de direcciones lleva."
+      - chip: "Formato fijo: captación más sencilla, programas más largos"
+        detalle: "Todas las instrucciones miden lo mismo. El precio es más instrucciones por programa."
+      - chip: "Formato variable: captación más compleja, programas más cortos"
+        detalle: "La longitud varía con el tipo de instrucción y el modo de direccionamiento."
+      - chip: "Tipos de datos"
+        detalle: "Numéricos (con/sin signo, punto fijo o flotante, BCD), carácter (ASCII, EBCDIC) y datos lógicos."
+      - chip: "Repertorio de instrucciones"
+        detalle: "Cantidad de operaciones, tipos y si son sencillas o complejas."
+      - chip: "Cantidad y tipo de registros"
+        detalle: "Son un recurso escaso con fuerte impacto en la velocidad de ejecución."
+      - chip: "Cantidad y tipos de modos de direccionamiento"
+        detalle: "La quinta decisión, y una de las tres que separan a CISC de RISC."
+    no_van:
+      - chip: "Ancho del bus de datos"
+        detalle: "Es una decisión de la interconexión del sistema, no del conjunto de instrucciones."
+      - chip: "Política de escritura: write-through o write-back"
+        detalle: "Es una decisión de diseño de la memoria caché."
+      - chip: "Orden de los bytes: big-endian o little-endian"
+        detalle: "Es una técnica de ALMACENAMIENTO (fil. 41–48), un tema aparte de las 5 decisiones de la fil. 32."
+      - chip: "Grado de emisión de instrucciones"
+        detalle: "Es un parámetro de los procesadores superescalares."
+
 # -----------------------------------------------------------------------------
 # ORDENAR: poné los pasos en el orden correcto
 # -----------------------------------------------------------------------------

@@ -197,6 +197,53 @@ dominio público.**
 
 <p class="fuentes">Fuente: <code>Teorías/7 anexo clase 07 sobre_buses.pdf</code>, fil. 2–6, 8–10, 13, 14, 16, 17–19, 20–22, 23–24, 38.</p>
 
+### SCSI
+
+!!! warning "Esto sale del libro, no de las filminas"
+    En el anexo de la clase 07, **SCSI aparece únicamente en los esquemas de
+    jerarquía** (fil. 14 y 38), colgado del **bus de expansión** en la
+    arquitectura tradicional y del **bus de alta velocidad** en la de altas
+    prestaciones. **No hay ninguna filmina que lo explique.** Lo de abajo sale de
+    **Stallings**, que es el texto base declarado por la cátedra pero **no es lo
+    que se dio en clase**.
+
+**La interfaz SCSI (*Small Computer System Interface*) es en sí un tipo de bus
+utilizado para conectar controladores de disco y otros periféricos.** Es una
+**interfaz paralela**.
+
+Donde el libro sí lo desarrolla un poco más es **por contraste con FireWire**, que
+nació justamente como alternativa a SCSI para sistemas pequeños:
+
+| | SCSI (paralela) | FireWire (serie, IEEE 1394) |
+|---|---|---|
+| **Transmisión** | **Paralela** | **Serie**, un bit cada vez |
+| **Cantidad de líneas** | **Más líneas** | Menos |
+| **Cables y conectores** | Más **anchos y caros**, con **más terminales que se pueden doblar o romper** | Más chicos y baratos |
+| **Interferencias** | Un cable con más líneas **necesita protección frente a interferencias eléctricas entre las líneas** | Menor problema |
+| **Longitud del cable** | La **sincronización entre las líneas** es un problema **más grave a medida que aumenta la longitud** | No aplica |
+
+**FireWire presenta ciertas ventajas sobre SCSI y otras interfaces de E/S: es de
+muy alta velocidad, bajo costo, y fácil de implementar.**
+
+!!! danger "Hasta acá llega la fuente"
+    Ni las filminas ni el libro, en los capítulos que la cátedra usa, desarrollan
+    el **funcionamiento interno de SCSI**: no hay protocolo, ni arbitraje, ni
+    tabla de señales, como sí los hay para PCI. **Si un final pide *describa el
+    bus SCSI*, lo que se puede escribir con respaldo es la definición de arriba,
+    su lugar en la jerarquía de buses y la comparación paralelo/serie contra
+    FireWire.** Inventar el resto sería peor que dejarlo corto.
+
+<p class="fuentes">Fuente: <code>Libro/Stallings - Organizacion y Arquitectura de Computadores - 7ma ed.pdf</code>, p. 80 (definición) y p. 260 (comparación con FireWire). El lugar de SCSI en la jerarquía: <code>Teorías/7 anexo clase 07 sobre_buses.pdf</code>, fil. 14 y 38.</p>
+
+
+<!-- practica:inicio INL-BUS-03 -->
+!!! question "Comprobación rápida"
+    Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
+
+<div class="pract pract--inline" data-tipo="opciones" data-datos="in-INL-BUS-03"></div>
+<script type="application/json" id="in-INL-BUS-03">{"items":[{"id":"INL-BUS-03","tema":"buses","tema_nombre":"Buses","consigna":"¿Qué es SCSI y qué se puede afirmar con respaldo en las fuentes?","opciones":[{"texto":"Es en sí un tipo de bus, usado para conectar controladores de disco y otros periféricos.","explicacion":"Correcto, y es la definición textual del libro. La cátedra sólo lo dibuja en los esquemas de jerarquía."},{"texto":"Es un bus serie de altas prestaciones definido por el estándar IEEE 1394.","explicacion":"Ése es FireWire, que nació justamente como alternativa a SCSI para sistemas pequeños."},{"texto":"Es una interfaz paralela, y por eso necesita más líneas que FireWire.","explicacion":"Correcto: más líneas significa cables más anchos y caros, y sincronización entre líneas que empeora con la longitud."},{"texto":"Su protocolo y su arbitraje están desarrollados en el anexo de la clase 07.","explicacion":"No lo están, y es el hueco que queda abierto: el anexo sólo lo nombra en los esquemas de las fil. 14 y 38."}],"correctas":[0,2],"fuente":"Libro/Stallings - Organizacion y Arquitectura de Computadores - 7ma ed.pdf, p. 80 y 260."}],"temas":[]}</script>
+<!-- practica:fin INL-BUS-03 -->
+
 ## Diagrama
 
 ### Interconexión y jerarquía de buses
@@ -329,13 +376,19 @@ Terminaste de leer. Ahora **producí**, que es lo que se evalúa:
   cátedra del tema**: no hay una clase teórica numerada de buses, sólo este anexo
   de la clase 07.
 
-!!! warning "SCSI aparece nombrado pero no desarrollado"
+- `Libro/Stallings - Organizacion y Arquitectura de Computadores - 7ma ed.pdf` —
+  **tercer escalón de la jerarquía** (texto base declarado por la cátedra, pero no
+  es lo que se dio en clase; va señalado con un aviso en cada sección donde se
+  usa). pp. 105–107, temporización asíncrona con las figuras 3.19 y 3.20 · p. 80,
+  definición de SCSI · p. 260, SCSI frente a FireWire.
+
+!!! warning "SCSI: nombrado por la cátedra, definido sólo por el libro"
     **SCSI** figura en los esquemas de jerarquía de buses (fil. 14 y 38) **como un
     dispositivo colgado del bus de expansión o del bus de alta velocidad**, pero
-    **el anexo no lo desarrolla**: no hay filminas sobre su funcionamiento,
-    arbitraje ni protocolo. Si un enunciado de final pide describir SCSI, **el
-    contenido no está en las fuentes de cátedra**.
-    <!-- TODO: falta en fuentes -->
+    **el anexo no lo desarrolla**. La [sección de SCSI](#scsi) cierra lo que se
+    puede cerrar con Stallings —definición y comparación con FireWire—, y deja
+    dicho explícitamente que **el protocolo y el arbitraje no están en ninguna de
+    las dos fuentes**.
 
 **Lecturas recomendadas que da la propia cátedra** (fil. 43): *Organización y
 Arquitectura de Computadoras*, William Stallings, capítulo 3, 5.ª ed.; *Diseño y

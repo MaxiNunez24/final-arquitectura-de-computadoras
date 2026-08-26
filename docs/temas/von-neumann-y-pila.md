@@ -110,6 +110,383 @@ memoria o E/S**.
 <script type="application/json" id="in-INL-VN-00">{"items":[{"id":"INL-VN-00","tema":"von-neumann-y-pila","tema_nombre":"Von Neumann y pila","consigna":"En el ciclo de CAPTACIÓN, ¿en qué momento se incrementa el PC?","opciones":[{"texto":"Al final del ciclo de ejecución, una vez resuelta la instrucción.","explicacion":"Se incrementa dentro de la CAPTACIÓN, antes de ejecutar. Por eso un salto tiene que PISAR el PC ya incrementado."},{"texto":"Después de cargar la instrucción en el IR y antes de decodificarla.","explicacion":"Correcto. El orden es: PC al bus de direcciones, leer la instrucción al IR, incrementar el PC, y recién ahí decodificar."},{"texto":"Antes de enviar el PC al bus de direcciones.","explicacion":"Si se incrementara antes, se captaría la instrucción equivocada: se enviaría al bus una dirección adelantada."},{"texto":"No se incrementa: la UC calcula cada dirección desde cero.","explicacion":"El PC es justamente el registro que lleva la cuenta; incrementarlo es lo que hace secuencial al programa."}],"correctas":[1],"fuente":"Teorías/Arq Clase1 Repaso OC.pdf, fil. 64."},{"id":"INL-VN-00","tema":"von-neumann-y-pila","tema_nombre":"Von Neumann y pila","consigna":"¿Cuáles de estas son acciones posibles del ciclo de EJECUCIÓN?","opciones":[{"texto":"Transferencia de datos entre CPU y memoria.","explicacion":"Correcto: son las acciones procesador–memoria."},{"texto":"Operaciones aritméticas o lógicas con los datos.","explicacion":"Correcto: son las acciones de procesamiento de datos."},{"texto":"Leer la instrucción desde memoria y cargarla en el IR.","explicacion":"Eso pertenece al ciclo de CAPTACIÓN, no al de ejecución."},{"texto":"Alteración de la secuencia de ejecución, como un salto a subrutina.","explicacion":"Correcto: son las acciones de control."}],"correctas":[0,1,3],"fuente":"Teorías/Arq Clase1 Repaso OC.pdf, fil. 65."}],"temas":[]}</script>
 <!-- practica:fin INL-VN-00 -->
 
+### Decisiones de diseño del repertorio de instrucciones
+
+**Cuando se diseña la arquitectura de un procesador son muchos los aspectos que
+se tienen en cuenta.** La clase agrupa los más relevantes en **cinco decisiones**:
+
+| # | Decisión | Qué hay que resolver |
+|---|---|---|
+| 1 | **Formato de instrucción** | La **estructura** que van a tener las instrucciones |
+| 2 | **Tipos de datos** | Cuántos y cuáles puede soportar el procesador |
+| 3 | **Repertorio de instrucciones** | Cantidad, tipos y características de las operaciones |
+| 4 | **Cantidad y tipo de registros** | Tamaño, cantidad y uso |
+| 5 | **Modos de direccionamiento** | Cantidad y tipos |
+
+#### 1) Formato de instrucción
+
+Dentro del formato hay **dos aspectos relevantes**. El primero es si el formato
+es **fijo o variable**:
+
+| | Formato fijo | Formato variable |
+|---|---|---|
+| **Tamaño** | El **mismo para todas** las instrucciones | **Varía** con el tipo de instrucción y el modo de direccionamiento |
+| **Captación y ejecución** | Más **sencilla** | Más **compleja** |
+| **Cantidad de instrucciones del programa** | **Aumenta** | **Disminuye** |
+
+El segundo es la **cantidad de campos de direcciones**, y funciona como un
+balance simétrico:
+
+| | Más referencias de direcciones | Menos referencias de direcciones |
+|---|---|---|
+| **Instrucciones** | Más **complejas y largas** | Más **simples y cortas** |
+| **Instrucciones por programa** | **Menos** | **Más** |
+| **Captación y ejecución** | Más **lenta** | Más **rápida** |
+
+!!! tip "Ésta es la misma tensión que resuelven las máquinas de N direcciones"
+    La tabla de arriba es exactamente lo que muestra el ejercicio de
+    **A = (B + C) × D / E** unas secciones más abajo: cada vez que se recorta un
+    campo de dirección, el programa necesita más instrucciones y la CPU necesita
+    más recursos propios (AC, TOS) para compensar.
+
+#### 2) Tipos de datos
+
+**Una decisión relevante es la cantidad y tipo de datos que el procesador puede
+soportar.** Los más comunes:
+
+- **Numérico:** con o sin signo, punto fijo o punto flotante, BCD, etc.
+- **Carácter:** ASCII, EBCDIC, etc.
+- **Datos lógicos:** manipulación de bits.
+
+#### 3) Repertorio de instrucciones
+
+Se consideran **de manera prioritaria** la **cantidad** de instrucciones
+(operaciones), los **tipos** y las **características** (sencillas, complejas,
+etc.). El detalle de los tipos está en la sección siguiente.
+
+#### 4) Administración y uso de registros
+
+**Los registros disponibles en un procesador son un recurso escaso y tienen un
+fuerte impacto en la velocidad de ejecución de los programas**, así que deben
+diseñarse de forma sumamente cuidadosa. En particular:
+
+- **Tamaño y cantidad** de registros.
+- **Tipos de registros:** cómo va a ser el uso y a qué instrucciones se aplican.
+
+#### 5) Modos de direccionamiento
+
+Las decisiones se orientan a la **cantidad** de modos y a los **tipos**. Se
+desarrollan más abajo.
+
+#### A dónde llevan estas decisiones: CISC y RISC
+
+**Los diseños de las arquitecturas de procesadores se han orientado hacia 2
+estrategias:** *aumentar la complejidad y prestaciones del procesador*, o
+*simplificar y optimizar*. El primer camino conduce a los **CISC** (Computadores
+de Conjunto Complejo de Instrucciones); el segundo, a los **RISC** (Computadores
+de Repertorio de Instrucciones Reducido).
+
+| | CISC | RISC |
+|---|---|---|
+| **Repertorio** | Muy **amplio** | **Simplificado** |
+| **Modos de direccionamiento** | **Muchos** | **Pocos** |
+| **Formato de instrucción** | **Variable** | **Fijo** |
+
+Las tres filas son, una a una, las decisiones de diseño de arriba resueltas en
+sentido opuesto. [Ver la ficha de RISC vs. CISC](risc-cisc.md), donde este cuadro
+se desarrolla con las características completas.
+
+<p class="fuentes">Fuente: <code>Teorías/Arq Clase1 Repaso OC.pdf</code>, fil. 32–40.</p>
+
+
+<!-- practica:inicio INL-VN-03 -->
+!!! question "Comprobación rápida"
+    Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
+
+<div class="pract pract--inline" data-tipo="opciones" data-datos="in-INL-VN-03"></div>
+<script type="application/json" id="in-INL-VN-03">{"items":[{"id":"INL-VN-03","tema":"von-neumann-y-pila","tema_nombre":"Von Neumann y pila","consigna":"El formato de instrucción FIJO, comparado con el variable, ¿qué produce?","opciones":[{"texto":"Captación y ejecución más sencillas.","explicacion":"Correcto. Es la ventaja del formato fijo: todas las instrucciones miden lo mismo."},{"texto":"Menos instrucciones en los programas.","explicacion":"Al revés: el formato fijo AUMENTA la cantidad de instrucciones. Achicar el programa es la ventaja del variable."},{"texto":"Longitud que varía con el modo de direccionamiento.","explicacion":"Ésa es la definición del formato VARIABLE, no del fijo."},{"texto":"Más cantidad de instrucciones en los programas.","explicacion":"Correcto, y es el precio del formato fijo: se gana en simplicidad y se paga en tamaño del programa."}],"correctas":[0,3],"fuente":"Teorías/Arq Clase1 Repaso OC.pdf, fil. 33."},{"id":"INL-VN-03","tema":"von-neumann-y-pila","tema_nombre":"Von Neumann y pila","consigna":"Si el formato usa MÁS campos de direcciones, ¿qué pasa?","opciones":[{"texto":"Las instrucciones son más simples y cortas.","explicacion":"Eso es lo que pasa con MENOS referencias de direcciones."},{"texto":"Hacen falta más instrucciones por programa.","explicacion":"Al revés: con más campos de dirección hacen falta MENOS instrucciones. Es lo que muestra la máquina de 4 direcciones."},{"texto":"Las instrucciones son más complejas y largas, y su captación y ejecución más lenta.","explicacion":"Correcto. Es el balance completo: menos instrucciones por programa, pero cada una más cara."},{"texto":"La captación y la ejecución se hacen más rápidas.","explicacion":"Se hacen más LENTAS. La velocidad por instrucción es la ventaja de tener pocos campos."}],"correctas":[2],"fuente":"Teorías/Arq Clase1 Repaso OC.pdf, fil. 34."}],"temas":[]}</script>
+<!-- practica:fin INL-VN-03 -->
+
+### Técnicas de almacenamiento
+
+**Las técnicas de almacenamiento se refieren a la forma en que los datos se
+guardan en memoria, particularmente en los casos en que ocupan más de una palabra
+de memoria.** Hay **dos aspectos**: el **orden de los bytes** y la **alineación**.
+
+#### Orden de los bytes: big-endian y little-endian
+
+El ejemplo de la clase: un dato de **32 bits (4 bytes)**, `98765432H`, en una
+memoria organizada en **palabras de 8 bits (1 byte por palabra)**.
+
+- **Big-endian:** el byte **más significativo** se almacena en la dirección con
+  **valor numérico más bajo** (la dirección más baja).
+- **Little-endian:** el byte **más significativo** se almacena en la dirección con
+  **valor numérico más alto** (la dirección más alta).
+
+| Dirección de memoria | Big-endian | Little-endian |
+|---|---|---|
+| `xxx00` | `98` | `32` |
+| `xxx01` | `76` | `54` |
+| `xxx02` | `54` | `76` |
+| `xxx03` | `32` | `98` |
+
+**Ejemplos de procesadores:**
+
+| Little-endian | Big-endian |
+|---|---|
+| Intel 80x86 | IBM S/370 |
+| Pentium | Motorola 680x0 (antiguos procesadores de las Mac) |
+| VAX | La mayoría de los procesadores RISC |
+
+!!! warning "Las 2 formas de almacenamiento son incompatibles entre sí"
+    Es la frase textual de la filmina, y es el punto que hay que escribir si el
+    enunciado pregunta por qué importa el orden de los bytes.
+
+!!! tip "Los mismos dos bandos que en el manejo del SP"
+    Intel de un lado y Motorola del otro es el mismo corte de la comparación
+    **i80x86 vs. M68xxx** que aparece más abajo con el puntero de pila. La
+    cátedra usa las dos familias como ejemplo en los dos casos.
+
+#### Alineación
+
+El otro aspecto son **las direcciones de memoria donde se guardan los datos**,
+otra vez en el caso de datos que ocupan más de una palabra:
+
+- **Alineados:** un dato de `n` bytes empieza en una dirección de memoria
+  **múltiplo de 2^m^, donde m = log₂n, con n > 1**. En otras palabras, **los `m`
+  bits menos significativos son 0**.
+- **No alineados:** si no cumple la condición anterior.
+
+En la práctica, eso se traduce en:
+
+| Tamaño del dato | El almacenamiento es alineado si arranca en una dirección… |
+|---|---|
+| 2 bytes | múltiplo de **2** |
+| 4 bytes | múltiplo de **4** |
+| 8 bytes | múltiplo de **8** |
+
+**Algunos procesadores permiten únicamente acceso alineado. Otros admiten ambos
+tipos de accesos.** Y el dato que conviene tener escrito: **en general, los
+accesos no alineados son más lentos que los alineados.**
+
+<p class="fuentes">Fuente: <code>Teorías/Arq Clase1 Repaso OC.pdf</code>, fil. 41–48.</p>
+
+
+<!-- practica:inicio INL-VN-04 -->
+!!! question "Comprobación rápida"
+    Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
+
+<div class="pract pract--inline" data-tipo="opciones" data-datos="in-INL-VN-04"></div>
+<script type="application/json" id="in-INL-VN-04">{"items":[{"id":"INL-VN-04","tema":"von-neumann-y-pila","tema_nombre":"Von Neumann y pila","consigna":"Un dato de 4 bytes 98765432H se guarda desde la dirección xxx00. En BIG-ENDIAN, ¿qué hay en xxx00?","opciones":[{"texto":"32, porque es el byte con el que termina el número.","explicacion":"Ése es el resultado en LITTLE-endian: el byte más significativo queda en la dirección MÁS ALTA."},{"texto":"98, porque es el byte más significativo.","explicacion":"Correcto. Big-endian pone el byte más significativo en la dirección de valor numérico más bajo."},{"texto":"54, porque el orden se invierte de a pares.","explicacion":"No hay ningún intercambio de a pares: se invierte el orden de los 4 bytes completos o no se invierte nada."},{"texto":"Depende de si el acceso está alineado o no.","explicacion":"La alineación es el OTRO aspecto del almacenamiento, y es independiente del orden de los bytes."}],"correctas":[1],"fuente":"Teorías/Arq Clase1 Repaso OC.pdf, fil. 42–44."},{"id":"INL-VN-04","tema":"von-neumann-y-pila","tema_nombre":"Von Neumann y pila","consigna":"¿Cuáles de estas afirmaciones sobre alineación son correctas?","opciones":[{"texto":"Un dato de 8 bytes está alineado si arranca en una dirección múltiplo de 8.","explicacion":"Correcto. Y de 4 bytes, múltiplo de 4; de 2 bytes, múltiplo de 2."},{"texto":"Todos los procesadores admiten los dos tipos de acceso.","explicacion":"Algunos permiten únicamente acceso alineado. Otros admiten ambos."},{"texto":"En general los accesos no alineados son más lentos que los alineados.","explicacion":"Correcto, y es la razón práctica por la que la alineación importa."},{"texto":"Un dato alineado tiene sus bits más significativos en 0.","explicacion":"Son los m bits MENOS significativos de la DIRECCIÓN los que están en 0, no los bits del dato."}],"correctas":[0,2],"fuente":"Teorías/Arq Clase1 Repaso OC.pdf, fil. 46, 48."}],"temas":[]}</script>
+<!-- practica:fin INL-VN-04 -->
+
+### Tipos de instrucciones del repertorio
+
+**Los tipos de instrucciones más comunes** que se pueden encontrar en el
+repertorio de un procesador pertenecen a alguna de estas **siete categorías**:
+
+=== "Transferencia de datos"
+
+    **Son las más típicas.** En general se requiere especificar:
+
+    - **Ubicación del operando fuente** (usando alguno de los modos de
+      direccionamiento).
+    - **Ubicación del operando destino** (usando alguno de los modos de
+      direccionamiento).
+    - **Tamaño de los datos** a ser transferidos.
+
+    En Assembly los mnemónicos pueden ser **diferentes para cada instrucción**
+    —`TFR` Reg-Reg, `LOAD` Reg-Mem, `STORE` Mem-Reg— o **uno solo con distintos
+    formatos**: `MOV destino, fuente`.
+
+=== "Aritméticas"
+
+    **También muy comunes.** Las típicas: `Add`, `Substract` [sic], `Multiply` y
+    `Divide`. **Un aspecto importante es el tipo de dato que pueden manejar:**
+    enteros con o sin signo, punto flotante, etc.
+
+    Otras: `Increment` / `Decrement` (operando ±1), `Negate` (cambia el signo, en
+    Ca2), `Absolute` (valor absoluto) y `Shift left/right` (desplaza los bits un
+    lugar a izquierda o derecha).
+
+=== "Lógicas y de rotación"
+
+    **Realizan operaciones que manipulan bits individualmente o en conjunto.**
+    Las más comunes son las booleanas: `AND`, `OR`, `XOR`, `NOT`.
+
+    Las de rotación y desplazamiento: `Rotate` (rota a izq./der.), `Rotate
+    through carry` (rota a través del *carry*) y `Shift` (desplaza a izq./der.).
+
+=== "Conversión"
+
+    **Son instrucciones poco comunes**, orientadas a **cambiar formatos de
+    datos**. Ejemplos: conversión de binario a decimal, conversión de EBCDIC a
+    ASCII.
+
+=== "Entrada/Salida"
+
+    **Algunos procesadores tienen instrucciones específicas de E/S** —`IN`,
+    `OUT`—, típicamente **pocas y con acciones específicas**. **Los que no las
+    tienen usan las mismas instrucciones de movimiento de datos con la memoria**
+    para realizar las transferencias.
+
+    **Si dispone de instrucciones específicas de E/S, se requiere un espacio de
+    direccionamiento separado para E/S y memoria** (típicamente en la familia
+    Intel 80x86).
+
+    !!! tip "Esto es E/S aislada vs. E/S mapeada en memoria"
+        La decisión de esta filmina es la misma que la clase 3 desarrolla como
+        las dos formas de direccionar los módulos de E/S.
+        [Ver entrada/salida](entrada-salida.md).
+
+=== "Control de flujo"
+
+    **Son instrucciones que pueden modificar el valor contenido en el registro
+    PC.** Las más comunes:
+
+    - **Salto incondicional:** `JMP destino`
+    - **Salto condicional:** `JZ destino`
+    - **Salto con retorno (llamada a subrutina):** `CALL subrut`
+    - **Retorno de subrutina:** `RET`
+    - **Interrupción por software**
+
+=== "Control del sistema"
+
+    **Modifican algún estado de operación de la CPU.** Las más comunes:
+
+    - **Habilitación o inhibición de interrupciones**
+    - **Modo de operación:** supervisor / usuario
+    - **`Halt`:** suspensión de actividades
+
+<p class="fuentes">Fuente: <code>Teorías/Arq Clase1 Repaso OC.pdf</code>, fil. 49–56.</p>
+
+
+<!-- practica:inicio INL-VN-05 -->
+!!! question "Comprobación rápida"
+    Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
+
+<div class="pract pract--inline" data-tipo="opciones" data-datos="in-INL-VN-05"></div>
+<script type="application/json" id="in-INL-VN-05">{"items":[{"id":"INL-VN-05","tema":"von-neumann-y-pila","tema_nombre":"Von Neumann y pila","consigna":"Un procesador tiene instrucciones específicas de E/S (IN, OUT). ¿Qué implica?","opciones":[{"texto":"Que no puede usar instrucciones de movimiento de datos con la memoria.","explicacion":"Puede tener las dos cosas. Lo que dice la filmina es que los que NO tienen instrucciones específicas usan las de movimiento de datos."},{"texto":"Que se requiere un espacio de direccionamiento separado para E/S y memoria.","explicacion":"Correcto, y es lo típico de la familia Intel 80x86. Es la misma decisión que la clase 3 llama E/S aislada."},{"texto":"Que los módulos de E/S se direccionan como si fueran posiciones de memoria.","explicacion":"Eso es lo contrario: es el caso de los procesadores SIN instrucciones específicas de E/S."},{"texto":"Que las transferencias son por DMA.","explicacion":"El modo de gestión de la transferencia es independiente de cómo se direcciona el módulo."}],"correctas":[1],"fuente":"Teorías/Arq Clase1 Repaso OC.pdf, fil. 54."}],"temas":[]}</script>
+<!-- practica:fin INL-VN-05 -->
+
+### Modos de direccionamiento
+
+**Los modos de direccionamiento son las diferentes formas de especificar el lugar
+donde reside un operando, donde se va a guardar el resultado, o donde buscar la
+próxima instrucción a ejecutar.**
+
+**En general, los procesadores disponen de una variedad más o menos amplia de
+modos de direccionamiento.** Los que la cátedra enumera como **más típicos**:
+
+| Familia | Variantes |
+|---|---|
+| **Inmediato** | — |
+| **Directo** | a **memoria** (*«absoluto»*), a **registro** |
+| **Indirecto** | a **memoria** (**en desuso**), **con registro** |
+| **Base** | **base**, **base indexado** |
+| **Relativo al PC** | — |
+| **Pila** | (o **relativo al SP**) |
+
+De éstos, la clase esquematiza cuatro: **inmediato** (fil. 59), **directo a
+memoria o absoluto** (fil. 60), **directo a registro** (fil. 61) e **indirecto
+con desplazamiento —base con desplazamiento—** (fil. 62). Los cuatro esquemas
+parten del **COP (código de operación)** más los campos de dirección que cada
+modo necesita.
+
+!!! note "Esas cuatro filminas son sólo el esquema"
+    Las fil. 59–62 son **dibujos sin texto descriptivo**: muestran el formato de
+    la instrucción y las flechas hacia memoria o registros, pero no desarrollan
+    en palabras cómo se calcula la dirección efectiva en cada caso. Por eso el
+    desarrollo de abajo viene del libro.
+
+!!! warning "Esto sale del libro, no de las filminas"
+    Stallings es el **texto base declarado por la cátedra**, pero **no es lo que
+    se dio en clase**. Se usa acá porque las filminas nombran los modos y
+    esquematizan cuatro, sin desarrollar el cálculo de la dirección efectiva. Si
+    esto cae en el final, **la enumeración de arriba es la de cátedra**; lo de
+    abajo la completa.
+
+    **Notación del libro:** `A` = contenido de un campo de dirección de la
+    instrucción · `R` = contenido de un campo de dirección que referencia a un
+    registro · `EA` = dirección efectiva (real) de la posición que contiene el
+    operando · `(X)` = contenido de la posición de memoria o del registro `X`.
+
+| Modo | Algoritmo | Principal ventaja | Principal desventaja |
+|---|---|---|---|
+| **Inmediato** | Operando = `A` | No referencia a memoria | Operando de magnitud limitada |
+| **Directo** | `EA = A` | Es sencillo | Espacio de direcciones limitado |
+| **Indirecto** | `EA = (A)` | Espacio de direcciones grande | Referencias a memoria múltiples |
+| **Registro** | `EA = R` | No referencia a memoria | Número limitado de registros |
+| **Indirecto con registro** | `EA = (R)` | Espacio de direcciones grande | Referencia extra a memoria |
+| **Con desplazamiento** | `EA = A + (R)` | Flexibilidad | Complejidad |
+| **Pila** | `EA` = cabecera de la pila | No referencia a memoria | Aplicabilidad limitada |
+
+Qué hace cada uno:
+
+- **Inmediato.** *La forma más sencilla de direccionamiento:* **el operando está
+  en realidad presente en la propia instrucción.** Sirve para definir constantes
+  o fijar valores iniciales de variables. **Una vez captada la instrucción no se
+  requiere una referencia a memoria para obtener el operando**, con lo que se
+  ahorra un ciclo de memoria o de caché. La desventaja: **el tamaño del número
+  está restringido a la longitud del campo de direcciones**, que suele ser
+  pequeño comparado con la longitud de palabra.
+- **Directo.** **El campo de direcciones contiene la dirección efectiva del
+  operando.** Sólo requiere una referencia a memoria y **no necesita ningún
+  cálculo especial**; la limitación obvia es que **proporciona un espacio de
+  direcciones restringido**.
+- **Indirecto.** **El campo de direcciones referencia la dirección de una palabra
+  de memoria, la cual contiene la dirección completa del operando.** Resuelve el
+  problema del directo, a costa de **dos referencias a memoria** para captar el
+  operando: una para captar su dirección y otra para obtener su valor.
+- **De registros.** **Es similar al directo: la única diferencia es que el campo
+  de direcciones referencia un registro en lugar de una dirección de memoria
+  principal.** Ventajas: **sólo es necesario un campo pequeño de direcciones** y
+  **no se requieren referencias a memoria**, que es mucho más lenta que un
+  registro interno del procesador. Desventaja: **el espacio de direcciones está
+  muy limitado.**
+- **Indirecto con registro.** **Análogo al indirecto, pero el campo de
+  direcciones referencia un registro que contiene la dirección.** Tiene
+  básicamente las mismas ventajas y limitaciones que el indirecto, y **emplea una
+  referencia menos a memoria**.
+- **Con desplazamiento.** **Combina las posibilidades del directo y del indirecto
+  con registro.** Requiere **dos campos de direcciones**, al menos uno explícito:
+  el valor de uno (`A`) se usa directamente, y el otro —o una referencia
+  implícita definida por el código de operación— referencia un registro cuyo
+  contenido se suma a `A`. Tres usos comunes:
+    - **Relativo (o relativo al PC):** el registro referenciado implícitamente es
+      el **PC**, así que **la dirección efectiva es un desplazamiento relativo a
+      la dirección de la instrucción** actual. Aprovecha la **localidad**: si las
+      referencias caen cerca de la instrucción en ejecución, se ahorran bits de
+      dirección.
+    - **Con registro base:** **el registro referenciado contiene una dirección de
+      memoria y el campo de dirección contiene un desplazamiento** desde ella.
+    - **Indexado:** **justo el opuesto** —el campo de dirección referencia una
+      dirección de memoria y **el registro contiene el desplazamiento**—. Es el
+      mecanismo eficiente para **operaciones iterativas**: se recorre una lista
+      desde `A` incrementando el **registro índice** tras cada operación.
+- **De pila.** **Es una forma de direccionamiento implícito:** las instrucciones
+  máquina **no necesitan incluir una referencia a memoria**, operan implícitamente
+  con la **cabecera de la pila**. Como el puntero de pila se mantiene en un
+  registro, **las referencias a posiciones de la pila en memoria son, de hecho,
+  direcciones de acceso indirecto con registro**.
+
+!!! note "Dos nombres para lo mismo"
+    Lo que la cátedra llama **base** y **base indexado**, el libro lo agrupa como
+    **direccionamiento con desplazamiento** y lo abre en *relativo*, *con registro
+    base* e *indexado*. La propia fil. 62 usa los dos nombres a la vez:
+    *«Indirecto con desplazamiento (Base con desplazamiento)»*.
+
+<p class="fuentes">Fuente: <code>Teorías/Arq Clase1 Repaso OC.pdf</code>, fil. 58–62 (definición, enumeración y los 4 esquemas). El desarrollo de cada modo y la tabla de ventajas y desventajas: <code>Libro/Stallings - Organizacion y Arquitectura de Computadores - 7ma ed.pdf</code>, p. 408–415 (Figura 11.1 y Tabla 11.1 en p. 409–410).</p>
+
+
+<!-- practica:inicio INL-VN-06 -->
+!!! question "Comprobación rápida"
+    Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
+
+<div class="pract pract--inline" data-tipo="opciones" data-datos="in-INL-VN-06"></div>
+<script type="application/json" id="in-INL-VN-06">{"items":[{"id":"INL-VN-06","tema":"von-neumann-y-pila","tema_nombre":"Von Neumann y pila","consigna":"¿Qué especifica un modo de direccionamiento, según la cátedra?","opciones":[{"texto":"Dónde reside un operando.","explicacion":"Correcto: es el primero de los tres lugares que enumera la filmina."},{"texto":"Cuántos ciclos de reloj tarda la instrucción.","explicacion":"El modo influye en el costo, pero la definición no habla de ciclos: habla de dónde están las cosas."},{"texto":"Dónde se va a guardar el resultado.","explicacion":"Correcto: el modo también se aplica al destino, no sólo a la fuente."},{"texto":"Dónde buscar la próxima instrucción a ejecutar.","explicacion":"Correcto, y es el que suele olvidarse. Por eso el relativo al PC es un modo de direccionamiento."}],"correctas":[0,2,3],"fuente":"Teorías/Arq Clase1 Repaso OC.pdf, fil. 58."},{"id":"INL-VN-06","tema":"von-neumann-y-pila","tema_nombre":"Von Neumann y pila","consigna":"¿Cuál es la diferencia entre INDIRECTO e INDIRECTO CON REGISTRO?","opciones":[{"texto":"El indirecto con registro no necesita calcular la dirección efectiva.","explicacion":"Los dos la calculan; la diferencia está en dónde buscan la dirección."},{"texto":"El indirecto sirve para constantes y el indirecto con registro para variables.","explicacion":"Las constantes son el caso del INMEDIATO, donde el operando viene dentro de la instrucción."},{"texto":"En uno el campo referencia una posición de memoria que contiene la dirección; en el otro, un registro que la contiene.","explicacion":"Correcto: EA = (A) contra EA = (R). Por eso el indirecto con registro usa una referencia menos a memoria."},{"texto":"El indirecto con registro tiene un espacio de direcciones más chico.","explicacion":"Los dos ganan espacio de direcciones grande, que es justamente el problema que vienen a resolver."}],"correctas":[2],"fuente":"Libro/Stallings - Organizacion y Arquitectura de Computadores - 7ma ed.pdf, p. 411–413."}],"temas":[]}</script>
+<!-- practica:fin INL-VN-06 -->
+
 ### Máquinas de N direcciones
 
 **Ésta sí es fuente de cátedra.** El anexo de la clase 01 resuelve la **misma
@@ -606,8 +983,14 @@ Terminaste de leer. Ahora **producí**, que es lo que se evalúa:
 
 **De cátedra:**
 
+- `Teorías/Arq Clase1 Repaso OC.pdf` — 131 filminas. **Es la fuente principal del
+  tema.** fil. 32–40 decisiones de diseño del repertorio · fil. 41–48 técnicas de
+  almacenamiento · fil. 49–56 tipos de instrucciones · fil. 58–62 modos de
+  direccionamiento · fil. 63–67 ciclo de instrucción · fil. 77–86 pila ·
+  fil. 87–96 subrutinas · fil. 97–121 pasaje de parámetros · fil. 122–127
+  anidamiento.
 - `Teorías/1 anexo clase 01 sobre maq_de_Ndir.pdf` — 5 filminas. Máquinas de N
-  direcciones. **Única fuente de cátedra específica del tema.**
+  direcciones.
 - `Teorías/03 Arq clase3 EntradaSalida.pdf` — fil. 3, el modelo de von Neumann de 3
   subsistemas.
 - `Teorías/02 Arq clase2 Interrupciones.pdf` — fil. 5–7, 26, la pila en el
@@ -618,6 +1001,13 @@ Terminaste de leer. Ahora **producí**, que es lo que se evalúa:
 - `Teorías/06 Arq clase6 RISC.pdf` — fil. 17, 26–35, ventana de registros.
 - `Teorías/09 Arq clase9 Procesamiento paralelo.pdf` — fil. 40, la pila de cada
   hebra.
+
+**Stallings** (tercer escalón: es el texto base declarado por la cátedra, pero no
+es lo que se dio en clase; va señalado con un aviso donde se usa):
+
+- `Libro/Stallings - Organizacion y Arquitectura de Computadores - 7ma ed.pdf` —
+  p. 408–415, capítulo 11, *«Modos de direccionamiento y formatos»*: el desarrollo
+  de cada modo, la Figura 11.1 y la Tabla 11.1 de ventajas y desventajas.
 
 **Prácticas resueltas** (segundo escalón de la jerarquía, para los "ejemplos del
 curso"):

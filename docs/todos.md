@@ -21,7 +21,7 @@ clase teórica numerada de buses.
 | Qué falta | Estado en las fuentes | Dónde buscarlo |
 |---|---|---|
 | ~~**Temporización asíncrona**~~ **CERRADO el 25/8/2026** | La fil. 22 sigue siendo sólo el cronograma, pero el mecanismo se completó con Stallings, que ahora está en `fuentes/Libro/` | Ya está en la ficha, señalado como texto del libro |
-| **SCSI** | Aparece **nombrado en los esquemas** de jerarquía de buses (fil. 14 y 38), pero **ninguna filmina lo explica**. **Stallings alcanza para una definición, no para un desarrollo**: p. 102 lo define en una línea —«un tipo de bus utilizado para conectar controladores de disco y otros periféricos»— y p. 260 lo compara con FireWire | Se puede agregar la definición del libro; para el protocolo haría falta otra fuente |
+| ~~**SCSI**~~ **CERRADO PARCIALMENTE el 25/8/2026** | Ninguna filmina lo explica: sólo aparece nombrado en los esquemas de jerarquía (fil. 14 y 38). Se agregó lo que Stallings sí da —la definición de p. 80 y la comparación paralelo/serie contra FireWire de p. 260—, señalado como texto del libro. **Lo que sigue sin fuente es el protocolo y el arbitraje** | Ya está en la ficha, con el límite dicho explícitamente |
 | **Intel Core i7** | La fil. 41 es **una imagen sin texto explicativo ni cálculo de anchos de banda**, a diferencia del resto de los chipsets —Pentium MMX, II, III, IV y Athlon XP—, que sí traen su filmina de cálculo. **Stallings tampoco sirve**: la 7.ª edición es de 2006 y el Core i7 salió en 2008, así que el libro no lo menciona ni una vez | **Sin fuente disponible.** Si cae, contestar con los chipsets que la cátedra sí desarrolla y decir que el i7 no se vio |
 
 [:material-arrow-right: Ir a la ficha de buses](temas/buses.md)
@@ -56,10 +56,13 @@ clase teórica numerada de buses.
 | **Diagrama de la estructura de la pila con base y límite** | La clase 1 **sí trae esquemas de PUSH y POP** para las dos familias de procesadores (fil. 79–82), y con eso se podría dibujar. Pero los registros de **base** y **límite** siguen sin aparecer en cátedra: sólo se nombra el **SP**. Un diagrama con los tres campos seguiría siendo mitad inventado |
 | **Noción de «cabecera» y longitud variable** | La cátedra habla de **tope**, no de cabecera, y no discute la longitud como propiedad. Viene de `Resumen Arquitectura (2).pdf`, p. 1, y está marcado como tal en la ficha |
 
-**Sin explotar todavía de la clase 1**, por si hace falta más adelante:
-ciclo de instrucción básico y detallado (fil. 63–67), modos de direccionamiento
-(58–62), decisiones de diseño del repertorio (32–40) y el ejemplo para MSX88
-(128–129).
+!!! success "Explotada entera el 25/8/2026"
+    Lo que quedaba sin usar de la clase 1 ya está en la ficha: **ciclo de
+    instrucción** (fil. 63–67), **decisiones de diseño del repertorio** (32–40),
+    **técnicas de almacenamiento** —endianness y alineación— (41–48), **tipos de
+    instrucciones** (49–56) y **modos de direccionamiento** (58–62). De la clase
+    sólo queda afuera el **ejemplo para MSX88** (fil. 128–129), que es una corrida
+    del simulador y no material de examen escrito.
 
 [:material-arrow-right: Ir a la ficha de von Neumann y pila](temas/von-neumann-y-pila.md)
 
@@ -67,18 +70,14 @@ ciclo de instrucción básico y detallado (fil. 63–67), modos de direccionamie
 
 ## Banco de finales
 
-| Qué falta | Estado en las fuentes |
-|---|---|
-| **`2015 - AC Final - 01.pdf`** | El PDF contiene **únicamente una imagen escaneada sin capa de texto** (CCITT, 1656×2339). **No se OCReó**: no hay modelo de tesseract en español instalado —sólo `eng` y `osd`—, y meter texto de OCR dudoso en enunciados que tienen que ser **textuales** sería peor que dejarlos afuera. **Requiere transcripción manual** desde el PDF original |
+!!! success "Sin huecos"
+    El único pendiente era **`2015 - AC Final - 01.pdf`**, un escaneo sin capa de
+    texto que habría que transcribir a mano. **Se descartó el 25/8/2026**: es de
+    hace más de diez años y el banco ya tiene **44 preguntas canónicas, 86
+    variantes y 12 simulacros completos**, así que transcribirlo no cambiaba nada.
+    El archivo se borró de `fuentes/` y la entrada salió de `banco-finales.yml`.
 
 [:material-arrow-right: Ir a los simulacros](finales/simulacros.md)
-
----
-
-## Pendientes que no son de contenido
-
-- **`site_url` en `mkdocs.yml` está vacío.** Completar con la URL real de GitHub
-  Pages (`https://<usuario>.github.io/<repo>/`) al publicar.
 
 ---
 

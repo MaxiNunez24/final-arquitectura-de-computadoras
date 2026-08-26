@@ -1013,6 +1013,118 @@ opciones:
       - texto: "El PC se incrementa durante la captación, no al final de la ejecución."
         explicacion: "Verdadera. Se incrementa después de cargar el IR y antes de decodificar."
 
+  - id: OP-VN-07
+    tema: von-neumann-y-pila
+    tipo: multiple
+    consigna: "¿Cuáles son las 5 decisiones de diseño del conjunto de instrucciones?"
+    correctas: [0]
+    fuente: "Teorías/Arq Clase1 Repaso OC.pdf, fil. 32."
+    opciones:
+      - texto: "Formato de instrucción, tipos de datos, repertorio, cantidad y tipo de registros, y modos de direccionamiento."
+        explicacion: "Correcto. Son las cinco de la filmina 32, y las tres primeras filas del cuadro CISC/RISC son tres de ellas resueltas al revés."
+      - texto: "Formato de instrucción, tamaño de palabra, ancho del bus, tipos de datos y modos de direccionamiento."
+        explicacion: "El ancho del bus y el tamaño de palabra son decisiones de la organización, no del conjunto de instrucciones."
+      - texto: "Repertorio, modos de direccionamiento, técnicas de almacenamiento, alineación y endianness."
+        explicacion: "Las técnicas de almacenamiento son un tema aparte de la misma clase (fil. 41–48), no una de las 5 decisiones."
+      - texto: "Captación, decodificación, ejecución, acceso a memoria y escritura del resultado."
+        explicacion: "Ésas son etapas del ciclo de instrucción, no decisiones de diseño."
+
+  - id: OP-VN-08
+    tema: von-neumann-y-pila
+    tipo: multiple
+    consigna: "En LITTLE-ENDIAN, ¿dónde se guarda el byte más significativo?"
+    correctas: [1]
+    fuente: "Teorías/Arq Clase1 Repaso OC.pdf, fil. 42."
+    opciones:
+      - texto: "En la dirección con valor numérico más bajo."
+        explicacion: "Ésa es la definición de BIG-endian. Las dos formas son incompatibles entre sí."
+      - texto: "En la dirección con valor numérico más alto."
+        explicacion: "Correcto. Por eso 98765432H desde xxx00 queda como 32, 54, 76, 98."
+      - texto: "Siempre en una dirección múltiplo del tamaño del dato."
+        explicacion: "Eso es la ALINEACIÓN, que es el otro aspecto del almacenamiento y es independiente del orden de los bytes."
+      - texto: "Depende del modo de direccionamiento con el que se accede."
+        explicacion: "El orden de los bytes es una característica del procesador, no del modo con que se calcula la dirección."
+
+  - id: OP-VN-09
+    tema: von-neumann-y-pila
+    tipo: multiple
+    consigna: "¿Qué modo de direccionamiento tiene como ventaja «no referencia a memoria» y como desventaja «operando de magnitud limitada»?"
+    correctas: [0]
+    fuente: "Libro/Stallings - Organizacion y Arquitectura de Computadores - 7ma ed.pdf, p. 410 (Tabla 11.1)."
+    opciones:
+      - texto: "Inmediato."
+        explicacion: "Correcto. El operando viene dentro de la instrucción, así que se ahorra el acceso, pero su tamaño queda restringido a la longitud del campo de direcciones."
+      - texto: "Directo."
+        explicacion: "El directo sí referencia memoria: su ventaja es que es sencillo y su desventaja el espacio de direcciones limitado."
+      - texto: "Indirecto."
+        explicacion: "El indirecto hace referencias a memoria MÚLTIPLES: una para la dirección y otra para el valor."
+      - texto: "Con desplazamiento."
+        explicacion: "Su ventaja es la flexibilidad y su desventaja la complejidad de calcular EA = A + (R)."
+
+  - id: OP-VN-10
+    tema: von-neumann-y-pila
+    tipo: falsa
+    consigna: "Sobre los modos de direccionamiento, ¿cuál de estas afirmaciones es FALSA?"
+    correctas: [2]
+    fuente: "Teorías/Arq Clase1 Repaso OC.pdf, fil. 58 · Libro/Stallings - Organizacion y Arquitectura de Computadores - 7ma ed.pdf, p. 408–415."
+    opciones:
+      - texto: "Un modo de direccionamiento también especifica dónde buscar la próxima instrucción a ejecutar."
+        explicacion: "Verdadera. Es uno de los tres lugares que enumera la definición de la cátedra, y es lo que justifica el modo relativo al PC."
+      - texto: "En el direccionamiento de pila las instrucciones operan implícitamente con la cabecera, sin incluir una referencia a memoria."
+        explicacion: "Verdadera. Es una forma de direccionamiento implícito; como el SP vive en un registro, las referencias son de hecho indirectas con registro."
+      - texto: "En el direccionamiento indexado el campo de dirección contiene el desplazamiento y el registro contiene la dirección de memoria."
+        explicacion: "FALSA, y está dicha al revés a propósito: eso es el direccionamiento con REGISTRO BASE. En el indexado el campo apunta a memoria y el registro aporta el desplazamiento."
+      - texto: "El direccionamiento relativo aprovecha la localidad: si las referencias caen cerca de la instrucción, se ahorran bits de dirección."
+        explicacion: "Verdadera, y es la razón por la que el registro referenciado implícitamente es el PC."
+
+  - id: OP-VN-11
+    tema: von-neumann-y-pila
+    tipo: falsa
+    consigna: "Sobre las técnicas de almacenamiento, ¿cuál de estas afirmaciones es FALSA?"
+    correctas: [1]
+    fuente: "Teorías/Arq Clase1 Repaso OC.pdf, fil. 41–48."
+    opciones:
+      - texto: "Las dos formas de ordenar los bytes son incompatibles entre sí."
+        explicacion: "Verdadera, y es la frase textual de la filmina 45."
+      - texto: "Los procesadores de la familia Intel 80x86 son big-endian, igual que la mayoría de los RISC."
+        explicacion: "FALSA por partida doble: el 80x86 y el Pentium son LITTLE-endian. Big-endian son el IBM S/370, el Motorola 680x0 y la mayoría de los RISC."
+      - texto: "En general, los accesos no alineados son más lentos que los alineados."
+        explicacion: "Verdadera, y es la razón práctica de que la alineación importe."
+      - texto: "Un dato de 4 bytes está alineado si empieza en una dirección múltiplo de 4."
+        explicacion: "Verdadera: es el caso n = 4, con los 2 bits menos significativos de la dirección en 0."
+
+  - id: OP-VN-12
+    tema: von-neumann-y-pila
+    tipo: multiple
+    consigna: "¿Cuáles de estas categorías de instrucciones nombra el repertorio de la clase 1?"
+    correctas: [0, 1, 3]
+    fuente: "Teorías/Arq Clase1 Repaso OC.pdf, fil. 49–56."
+    opciones:
+      - texto: "Conversión de tipo, como binario a decimal o EBCDIC a ASCII."
+        explicacion: "Correcto. Son las que la filmina llama «poco comunes», orientadas a cambiar formatos de datos."
+      - texto: "Control del sistema: habilitar o inhibir interrupciones, modo supervisor/usuario, Halt."
+        explicacion: "Correcto: modifican algún estado de operación de la CPU."
+      - texto: "Instrucciones de forwarding, para adelantar el resultado de una etapa del cauce a otra."
+        explicacion: "El forwarding es una solución de hardware a los atascos de datos, no una categoría del repertorio. No es una instrucción."
+      - texto: "Control de flujo: las que pueden modificar el valor contenido en el PC."
+        explicacion: "Correcto: JMP, JZ, CALL, RET y la interrupción por software."
+
+  - id: OP-BUS-05
+    tema: buses
+    tipo: multiple
+    consigna: "¿Qué se puede afirmar sobre SCSI con respaldo en las fuentes del sitio?"
+    correctas: [0, 3]
+    fuente: "Libro/Stallings - Organizacion y Arquitectura de Computadores - 7ma ed.pdf, p. 80 y 260 · Teorías/7 anexo clase 07 sobre_buses.pdf, fil. 14 y 38."
+    opciones:
+      - texto: "Es en sí un tipo de bus, usado para conectar controladores de disco y otros periféricos."
+        explicacion: "Correcto: es la definición de Stallings, p. 80. La cátedra sólo lo ubica en los esquemas de jerarquía."
+      - texto: "El anexo de la clase 07 desarrolla su protocolo y su arbitraje."
+        explicacion: "No los desarrolla: SCSI aparece únicamente dibujado en las fil. 14 y 38. Es el hueco que sigue abierto en los TODOs."
+      - texto: "Es un bus serie, y por eso reemplazó a las interfaces paralelas."
+        explicacion: "Al revés: SCSI es la interfaz PARALELA, y FireWire es el bus serie que nació como alternativa."
+      - texto: "Al ser paralela, necesita más líneas, con cables y conectores más anchos y caros."
+        explicacion: "Correcto. Y la sincronización entre las líneas es un problema más grave a medida que aumenta la longitud del cable."
+
 # =============================================================================
 # ELEGÍ EL DIAGRAMA CORRECTO
 # =============================================================================

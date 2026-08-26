@@ -3,7 +3,7 @@
 
 # Plan de estudio
 
-**Faltan 23 días.** El final es el **miércoles 16 de septiembre a las 10:00, aula 5**.
+**Faltan 22 días.** El final es el **miércoles 16 de septiembre a las 10:00, aula 5**.
 
 !!! danger "Confirmá la fecha de la mesa"
     El plan está armado sobre el **miércoles 16 de septiembre**, que es una fecha **provisoria**. En cuanto tengas la definitiva, cambiá `meta.final` en `data/plan.yml` y corré `python3 scripts/gen_plan.py`: todo el calendario se recalcula solo.

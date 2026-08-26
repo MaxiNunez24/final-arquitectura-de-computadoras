@@ -8,11 +8,11 @@ La parte del sitio donde **producís** en vez de leer. Todo corre en el navegado
 
 - :material-shape-plus: **[¿Qué no puede faltar?](conceptos.md)**
 
-    15 respuestas para armar con chips y 8 secuencias para ordenar arrastrando.
+    17 respuestas para armar con chips y 8 secuencias para ordenar arrastrando.
 
 - :material-gamepad-variant: **[Contrarreloj](juego.md)**
 
-    Partida de 2 minutos: 60 preguntas, 3 vidas y racha. Para los días en que cuesta arrancar.
+    Partida de 2 minutos: 67 preguntas, 3 vidas y racha. Para los días en que cuesta arrancar.
 
 - :material-timer: **[Simulacro cronometrado](simulacro.md)**
 
@@ -24,11 +24,11 @@ La parte del sitio donde **producís** en vez de leer. Todo corre en el navegado
 
 - :material-help-circle: **[Quiz conceptual](quiz.md)**
 
-    45 preguntas de opción múltiple.
+    50 preguntas de opción múltiple.
 
 - :material-alert-circle: **[Detectá la afirmación falsa](afirmaciones.md)**
 
-    15 ejercicios de lectura crítica.
+    17 ejercicios de lectura crítica.
 
 - :material-image-search: **[Elegí el diagrama correcto](diagramas.md)**
 

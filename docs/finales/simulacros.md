@@ -370,12 +370,3 @@ Finales completos reconstruidos tal como se tomaron. El final real es de **5 pun
 
 - Describa las características que diferencian los procesadores RISC respectos a los CISC. <small>`risc-cisc`</small>
 
-## Finales conocidos pero sin transcribir
-
-### Final 2015 — 01
-
-<!-- TODO: falta en fuentes -->
-
-!!! danger "Pendiente de transcripción manual"
-    TODO: falta en fuentes extraíbles. El PDF contiene únicamente una imagen escaneada sin capa de texto (CCITT 1656x2339). Requiere transcripción manual desde el PDF original.
-

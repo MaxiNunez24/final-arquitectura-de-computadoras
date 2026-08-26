@@ -164,8 +164,16 @@ Las 12 teorías cubren los 11 temas de las fichas así:
     *cabecera*, la longitud variable y los registros de **base y límite**: la
     cátedra habla de *tope* y sólo nombra el SP. Está marcado en la propia ficha.
 
-    **Queda por explotar** de esta clase: ciclo de instrucción (fil. 63–67),
-    modos de direccionamiento (58–62) y el ejemplo MSX88 (128–129).
+    **Explotada entera el 25/8/2026.** Ya están en la ficha, cada una con su
+    checkpoint y sus ítems de quiz: **ciclo de instrucción** (fil. 63–67),
+    **decisiones de diseño del repertorio** (32–40), **técnicas de almacenamiento**
+    —big/little-endian y alineación— (41–48), **tipos de instrucciones** (49–56) y
+    **modos de direccionamiento** (58–62). Lo único que queda afuera es el
+    **ejemplo MSX88** (fil. 128–129), que es una corrida del simulador.
+
+    **Ojo con las fil. 59–62:** son **esquemas sin texto descriptivo**. El
+    desarrollo de cada modo salió de **Stallings cap. 11 (pp. 408–415)**, con su
+    `!!! warning` correspondiente.
 
 ### Prácticas → temas
 
@@ -195,11 +203,12 @@ No volver a investigar esto, ya está confirmado con `sha256sum` y análisis de 
   `Finales/` (sha256 idéntico).
 - `Finales 2010.docx` **no trae finales** pese al nombre: es un único desarrollo
   respondido sobre buses, con 6 imágenes del anexo de la clase 07.
-- `2015 - AC Final - 01.pdf` es una **imagen escaneada** (CCITT 1656×2339, sin
-  capa de texto). No hay modelo de tesseract en español instalado (sólo `eng` +
-  `osd`), así que **no se OCReó**: queda para transcripción manual. Decisión
-  tomada explícitamente para no meter texto dudoso en enunciados que tienen que
-  ser textuales.
+- ~~`2015 - AC Final - 01.pdf` es una **imagen escaneada**~~ — **BORRADO el
+  25/8/2026 por decisión del usuario.** Era un escaneo CCITT 1656×2339 sin capa
+  de texto, sin `tesseract` disponible para OCR, y de hace más de diez años. Con
+  44 preguntas canónicas y 12 simulacros completos ya en el banco, transcribirlo
+  a mano no aportaba. Salió de `fuentes/Finales/`, de `banco-finales.yml` y de
+  `docs/todos.md`. **No hay que volver a buscarlo.**
 - ~~**`nanoMIPS` no aparece en ninguna fuente**~~ — **CORREGIDO en la Tarea 3.**
   Ese chequeo se hizo **antes de que se subieran las teorías**. El **nanoMIPS es el
   procesador de referencia de la clase 4 entera** (`04 Arq clase4 Segmentación de
@@ -393,12 +402,16 @@ orden, aunque alguna quede vacía con TODO:
   no las fichas. Se verificó primero que **la página del PDF sea el número de
   filmina** —está impreso en cada diapositiva— así que las citas del sitio son
   correctas.
-- **Tarea 7 — Libro interactivo y plan mensual.** Hecha (18/8/2026).
-  **30 checkpoints con 35 preguntas** inyectados dentro de las 11 fichas con
+- **Tarea 7 — Libro interactivo y plan mensual.** Hecha (18/8/2026), ampliada el
+  25/8/2026 a **36 checkpoints con 45 preguntas**, **50 de quiz**, **17
+  afirmaciones falsas** y **17 ejercicios de chips**.
+  Los checkpoints se inyectan dentro de las 11 fichas con
   `gen_inline.py`, que es **idempotente** y tiene `--quitar` como inverso exacto.
   El plan pasó a **4 bloques semanales con fechas relativas** a `meta.final`.
   `site_url` dejó de estar vacío.
-- **TODOs.** `docs/todos.md` lista los 4 huecos reales, agrupados por tema.
+- **TODOs.** `docs/todos.md` lista los huecos que quedan. Al 25/8/2026 son **3**:
+  Core i7 (sin fuente posible), ejemplo numérico de DMA (Stallings lo trae como
+  problema sin resolución) y el diagrama de la pila con base y límite.
 
 ### Backlog que sigue abierto
 
@@ -407,20 +420,21 @@ orden, aunque alguna quede vacía con TODO:
    búsqueda dio falsos negativos porque `pdftotext` sin `-enc UTF-8` rompe las
    palabras con tilde.** Extraer siempre con `pdftotext -layout -enc UTF-8`.
 
+   **Ojo con las páginas:** la nota vieja citaba SCSI en «p. 102», que era la
+   **página del PDF**, no la impresa. La convención del sitio es citar por
+   **página impresa**: SCSI está en la **p. 80** (PDF 102) y la comparación con
+   FireWire en la **p. 260** (PDF 282).
+
    | TODO | En Stallings 7ª ed. | Veredicto |
    |---|---|---|
-   | Temporización asíncrona | pp. 105–107, con texto y figuras 3.19/3.20 | **CERRADO** |
-   | SCSI | p. 102 lo define en una línea; p. 260 lo compara con FireWire | **Parcial**: da para una definición, no para un desarrollo |
+   | Temporización asíncrona | pp. 105–107, con texto y figuras 3.19/3.20 | **CERRADO** (25/8/2026), en `buses.md` |
+   | SCSI | p. 80 lo define en una línea; p. 260 lo compara con FireWire | **CERRADO PARCIALMENTE** (25/8/2026): hay sección propia en `buses.md` con la definición y el cuadro paralelo/serie. **Protocolo y arbitraje siguen sin fuente** |
    | Intel Core i7 | **0 menciones** | **Imposible**: el libro es de 2006 y el i7 salió en 2008 |
    | Ejemplo numérico de DMA | Problemas 7.12 y 7.13 (pp. 270–273), **sin resolución** | Sirve como **ejercicio**, no como ejemplo resuelto. Resolverlo y publicarlo sería fabricar |
-2. **`2015 - AC Final - 01.pdf`** sigue sin transcribir. `tesseract` **no está
-   instalado** en esta máquina, así que ni siquiera hay OCR dudoso disponible:
-   es transcripción manual.
-3. **`modulo-es.svg` mide 1004 px de ancho**, por encima del objetivo de ≤900 px.
+   | Modos de direccionamiento (clase 1) | Cap. 11, pp. 408–415: Figura 11.1, Tabla 11.1 y el desarrollo de cada modo | **CERRADO** (25/8/2026): las fil. 59–62 son sólo esquemas sin texto, así que el desarrollo salió del libro, señalado |
+2. **`modulo-es.svg` mide 1004 px de ancho**, por encima del objetivo de ≤900 px.
    Se ve, pero con el texto más chico que el resto en el celular.
-4. **Más ítems donde la cobertura es fina**: buses, RISC, DMA y von Neumann
-   tienen 3 preguntas de quiz cada uno.
-5. **Java 8** impide renderizar PlantUML en local (hace falta 11+). En CI corre
+3. **Java 8** impide renderizar PlantUML en local (hace falta 11+). En CI corre
    Temurin 17, así que el sitio publicado está bien.
 
 ### Verificación de los ejercicios
@@ -440,12 +454,13 @@ declaradas en el YAML da **44/44** y las afirmaciones **14/14**.
 
 ### Lo próximo, si hay tiempo
 
-1. **`site_url` en `mkdocs.yml` sigue vacío** —
-   `https://maxinunez24.github.io/final-arquitectura-de-computadoras/`.
-2. **Transcribir `2015 - AC Final - 01.pdf`** a mano y sumarlo como simulacro
-   número 13.
-3. Más ítems de quiz donde la cobertura es más fina: buses, RISC vs CISC, DMA y
-   von Neumann tienen 3 cada uno.
+1. **El ejemplo MSX88 de la clase 1** (fil. 128–129) es lo único que queda sin
+   explotar de ese mazo. Es una corrida del simulador, así que rinde poco para un
+   final escrito.
+2. Más ítems de quiz donde la cobertura sigue fina: **RISC vs CISC y DMA** tienen
+   4 y 4. Buses y von Neumann ya quedaron en 5 y 12.
+3. **Dibujar los esquemas de los modos de direccionamiento** (fil. 59–62). Son
+   diagramas de cátedra, así que tienen fuente; hoy están descritos en texto.
 
 ### Herramienta para leer las fuentes
 

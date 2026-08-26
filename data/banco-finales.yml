@@ -30,12 +30,6 @@ meta:
         "Finales/Preguntas del Final Arquitectura Hasta 2014.pdf"
         (coeficiente de Jaccard 0,991 sobre el vocabulario). Se cita la
         versión PDF, que es la que conserva el formato de las fechas.
-    - archivo: "Finales/2015 - AC Final - 01.pdf"
-      nota: >-
-        PDF de una sola página que contiene únicamente una imagen escaneada
-        (CCITT, 1656x2339, sin capa de texto). No se pudo extraer el
-        enunciado. PENDIENTE DE TRANSCRIPCIÓN MANUAL.
-      estado: no_extraido
     - archivo: "Finales/Finales 2010.docx"
       nota: >-
         Pese al nombre, no contiene finales completos: es un único desarrollo
@@ -1661,15 +1655,3 @@ simulacros:
             enunciado: >-
               Describa las características que diferencian los procesadores RISC
               respectos a los CISC.
-
-  # --- Finales conocidos pero NO transcriptos ---
-  - nombre: "Final 2015 — 01"
-    fecha: "2015"
-    archivo_origen: "Finales/2015 - AC Final - 01.pdf"
-    completo: false
-    estado: no_extraido
-    nota: >-
-      TODO: falta en fuentes extraíbles. El PDF contiene únicamente una imagen
-      escaneada sin capa de texto (CCITT 1656x2339). Requiere transcripción
-      manual desde el PDF original.
-    puntos: []
