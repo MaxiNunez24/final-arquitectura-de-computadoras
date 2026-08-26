@@ -981,6 +981,38 @@ opciones:
       - texto: "Cada subrutina anidada tiene asociado su propio espacio en la pila, y al terminar devuelve el control a la que la invocó."
         explicacion: "Verdadera. El orden LIFO es exactamente el que hace falta para deshacer las llamadas anidadas."
 
+  - id: OP-VN-05
+    tema: von-neumann-y-pila
+    tipo: multiple
+    consigna: "¿Cuáles son las 2 acciones básicas del ciclo de instrucción?"
+    correctas: [1]
+    fuente: "Teorías/Arq Clase1 Repaso OC.pdf, fil. 63."
+    opciones:
+      - texto: "Decodificación y ejecución."
+        explicacion: "La decodificación es un PASO dentro de la captación, no una de las 2 acciones básicas."
+      - texto: "Captación de la instrucción y ejecución de la operación."
+        explicacion: "Correcto. Son el ciclo de captación y el ciclo de ejecución; el resto del programa los va abriendo en más etapas."
+      - texto: "Captación, ejecución y gestión de interrupciones."
+        explicacion: "La fase de gestión de interrupciones es la TERCERA que agrega la clase de interrupciones. En su forma más sencilla el ciclo tiene 2."
+      - texto: "Captación, decodificación, ejecución, memoria y escritura."
+        explicacion: "Ésas son las 5 etapas del cauce del nanoMIPS, que es el mismo ciclo visto con el detalle de la segmentación."
+
+  - id: OP-VN-06
+    tema: von-neumann-y-pila
+    tipo: falsa
+    consigna: "Sobre el ciclo de instrucción, ¿cuál de estas afirmaciones es FALSA?"
+    correctas: [2]
+    fuente: "Teorías/Arq Clase1 Repaso OC.pdf, fil. 63–66."
+    opciones:
+      - texto: "La UC lee la instrucción desde la memoria y la guarda en el Registro de Instrucción (IR)."
+        explicacion: "Verdadera. El IR es el registro temporal donde queda la instrucción captada."
+      - texto: "El ciclo de ejecución varía mucho según el tipo de instrucción."
+        explicacion: "Verdadera: puede ser procesador–memoria, procesador–E/S, procesamiento de datos, control, o combinaciones."
+      - texto: "El modelo detallado supone siempre un único operando y un único resultado."
+        explicacion: "FALSA. El modelo detallado contempla explícitamente VARIOS operandos y VARIOS resultados, y por eso tiene lazos de captación de operando y de almacenamiento del resultado."
+      - texto: "El PC se incrementa durante la captación, no al final de la ejecución."
+        explicacion: "Verdadera. Se incrementa después de cargar el IR y antes de decodificar."
+
 # =============================================================================
 # ELEGÍ EL DIAGRAMA CORRECTO
 # =============================================================================

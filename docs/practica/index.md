@@ -12,7 +12,7 @@ La parte del sitio donde **producís** en vez de leer. Todo corre en el navegado
 
 - :material-gamepad-variant: **[Contrarreloj](juego.md)**
 
-    Partida de 2 minutos: 58 preguntas, 3 vidas y racha. Para los días en que cuesta arrancar.
+    Partida de 2 minutos: 60 preguntas, 3 vidas y racha. Para los días en que cuesta arrancar.
 
 - :material-timer: **[Simulacro cronometrado](simulacro.md)**
 
@@ -24,11 +24,11 @@ La parte del sitio donde **producís** en vez de leer. Todo corre en el navegado
 
 - :material-help-circle: **[Quiz conceptual](quiz.md)**
 
-    44 preguntas de opción múltiple.
+    45 preguntas de opción múltiple.
 
 - :material-alert-circle: **[Detectá la afirmación falsa](afirmaciones.md)**
 
-    14 ejercicios de lectura crítica.
+    15 ejercicios de lectura crítica.
 
 - :material-image-search: **[Elegí el diagrama correcto](diagramas.md)**
 

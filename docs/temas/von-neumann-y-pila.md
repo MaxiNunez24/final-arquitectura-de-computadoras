@@ -48,6 +48,68 @@ la cátedra habla de <em>tope</em> y sólo nombra el SP.</p>
 
 ## Desarrollo
 
+### Ciclo de instrucción
+
+**El ciclo de instrucción es la secuencia de acciones que realiza el procesador
+para resolver las instrucciones.** En su forma más sencilla se descompone en
+**2 acciones básicas**:
+
+1. **Captación** de la instrucción (*ciclo de captación*).
+2. **Ejecución** de la operación (*ciclo de ejecución*).
+
+#### Ciclo de captación, paso a paso
+
+1. La **dirección** de la instrucción a captar **se carga en el Contador de
+   Programa (PC)**.
+2. La **UC envía al bus de direcciones** el valor almacenado en el PC.
+3. La UC **lee la instrucción desde la memoria** y la almacena en un registro
+   temporal, el **Registro de Instrucción (IR)**.
+4. **El PC se incrementa en 1**, preparándose para apuntar a la próxima
+   instrucción.
+5. La UC **decodifica** («interpreta») la instrucción captada.
+
+#### Ciclo de ejecución
+
+**Es muy variado según el tipo de instrucción.** Las acciones posibles son:
+
+| Tipo | Ejemplo |
+|---|---|
+| **Procesador – memoria** | Transferencia de datos CPU ↔ memoria |
+| **Procesador – E/S** | Transferencia de datos entre la CPU y un dispositivo de E/S |
+| **Procesamiento de datos** | Operaciones aritméticas o lógicas |
+| **Control** | Alteración de la secuencia de ejecución: salto, salto a subrutina |
+| **Combinadas** | Cualquier mezcla de las anteriores |
+
+#### Modelo detallado
+
+El modelo detallado abre el ciclo en más etapas: **cálculo de la dirección de
+instrucción → captación de instrucción → decodificación → cálculo de la
+dirección del operando → captación de operando → operación con los datos →
+cálculo de la dirección del resultado → almacenamiento del resultado**, y de ahí
+vuelve a captar la siguiente.
+
+Dos detalles que el modelo marca: puede haber **varios operandos** y **varios
+resultados** —de ahí los lazos de captación y almacenamiento repetidos— y las
+etapas se reparten entre **operación interna de la CPU** y **acceso de la CPU a
+memoria o E/S**.
+
+!!! tip "Dónde se conecta esto con el resto del programa"
+    A este ciclo de 2 fases la clase de interrupciones le suma una **tercera
+    fase de gestión de interrupciones**, y la de segmentación lo parte en las
+    **5 etapas del nanoMIPS**. Es la misma idea vista con distinto detalle.
+    [Ver interrupciones](interrupciones.md) · [Ver segmentación](segmentacion.md).
+
+<p class="fuentes">Fuente: <code>Teorías/Arq Clase1 Repaso OC.pdf</code>, fil. 63–66.</p>
+
+
+<!-- practica:inicio INL-VN-00 -->
+!!! question "Comprobación rápida"
+    Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
+
+<div class="pract pract--inline" data-tipo="opciones" data-datos="in-INL-VN-00"></div>
+<script type="application/json" id="in-INL-VN-00">{"items":[{"id":"INL-VN-00","tema":"von-neumann-y-pila","tema_nombre":"Von Neumann y pila","consigna":"En el ciclo de CAPTACIÓN, ¿en qué momento se incrementa el PC?","opciones":[{"texto":"Al final del ciclo de ejecución, una vez resuelta la instrucción.","explicacion":"Se incrementa dentro de la CAPTACIÓN, antes de ejecutar. Por eso un salto tiene que PISAR el PC ya incrementado."},{"texto":"Después de cargar la instrucción en el IR y antes de decodificarla.","explicacion":"Correcto. El orden es: PC al bus de direcciones, leer la instrucción al IR, incrementar el PC, y recién ahí decodificar."},{"texto":"Antes de enviar el PC al bus de direcciones.","explicacion":"Si se incrementara antes, se captaría la instrucción equivocada: se enviaría al bus una dirección adelantada."},{"texto":"No se incrementa: la UC calcula cada dirección desde cero.","explicacion":"El PC es justamente el registro que lleva la cuenta; incrementarlo es lo que hace secuencial al programa."}],"correctas":[1],"fuente":"Teorías/Arq Clase1 Repaso OC.pdf, fil. 64."},{"id":"INL-VN-00","tema":"von-neumann-y-pila","tema_nombre":"Von Neumann y pila","consigna":"¿Cuáles de estas son acciones posibles del ciclo de EJECUCIÓN?","opciones":[{"texto":"Transferencia de datos entre CPU y memoria.","explicacion":"Correcto: son las acciones procesador–memoria."},{"texto":"Operaciones aritméticas o lógicas con los datos.","explicacion":"Correcto: son las acciones de procesamiento de datos."},{"texto":"Leer la instrucción desde memoria y cargarla en el IR.","explicacion":"Eso pertenece al ciclo de CAPTACIÓN, no al de ejecución."},{"texto":"Alteración de la secuencia de ejecución, como un salto a subrutina.","explicacion":"Correcto: son las acciones de control."}],"correctas":[0,1,3],"fuente":"Teorías/Arq Clase1 Repaso OC.pdf, fil. 65."}],"temas":[]}</script>
+<!-- practica:fin INL-VN-00 -->
+
 ### Máquinas de N direcciones
 
 **Ésta sí es fuente de cátedra.** El anexo de la clase 01 resuelve la **misma
