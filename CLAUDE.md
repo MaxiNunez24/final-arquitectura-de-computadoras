@@ -258,6 +258,7 @@ scripts/render_puml.sh     Pre-renderiza docs/diagramas/*.puml a SVG
 docs/temas/                Las 11 fichas por tema
 docs/finales/              Generado — NO editar a mano
 docs/practica/             Generado — NO editar a mano
+docs/practica/camino.md    El camino: la ruta de unidades y lecciones
 docs/diagramas/            Los .puml versionados (los .svg se generan)
 docs/assets/javascripts/practica.js    Motor de los widgets (JS plano)
 docs/assets/stylesheets/practica.css
@@ -314,18 +315,54 @@ transfieren son opción múltiple, "encontrá el error" (reformulado como
 **afirmación falsa**) y el **modo parcial** sin feedback instantáneo. Los que no
 transfieren son todos los que dependen de ejecutar código.
 
-### Los 5 formatos
+### Los 6 formatos
 
 | Página | Widget | De dónde salen los datos |
 |---|---|---|
+| `camino.md` | **Ruta de 11 unidades y 30 lecciones**: corazones, XP, racha, coronas | Junta TODO: `ejercicios.yml` + `conceptos.yml` + `inline.yml`. El orden de las unidades: `plan.yml` |
 | `simulacro.md` | Reloj de 3 h, autoguardado, una entrega, rúbrica al entregar | `banco-finales.yml` + `rubricas.yml` |
 | `fichas.md` | Recuperación activa con repetición espaciada por cajones | `banco-finales.yml` + `rubricas.yml` |
 | `quiz.md` | Opción múltiple (admite varias correctas) | `ejercicios.yml`, `tipo: multiple` |
 | `afirmaciones.md` | Detectá la afirmación falsa | `ejercicios.yml`, `tipo: falsa` |
 | `diagramas.md` | Elegí el diagrama correcto | `ejercicios.yml`, sección `diagramas` |
 
-Los últimos tres comparten el mismo motor: una consigna, N opciones, una o
-varias correctas y explicación por opción.
+`quiz.md`, `afirmaciones.md` y `diagramas.md` comparten el mismo motor: una
+consigna, N opciones, una o varias correctas y explicación por opción.
+
+### El camino (`practica/camino.md`)
+
+Es la **puerta de entrada** de la práctica y de la portada. No agrega contenido:
+reparte los **150 ejercicios que ya existían** —incluidos los 45 checkpoints
+inline, que hasta entonces sólo se veían leyendo la ficha— en **11 unidades y 30
+lecciones** de 4 o 5 ejercicios. Clave de `localStorage`: `ac.practica.camino`.
+
+Decisiones que conviene no deshacer sin leer esto:
+
+- **El reparto en lecciones se calcula en Python y viaja explícito** en el JSON
+  (`unidades[].lecciones` es una lista de listas). La primera versión lo hacía en
+  el JS repartiendo por salto sobre un pool intercalado por tipo, y se degradaba
+  justo en el caso más común: **cuando la cantidad de lecciones coincide con la
+  cantidad de tipos disponibles, el salto cae siempre sobre el mismo tipo** y una
+  lección salía entera de chips.
+- **Los corazones son POR LECCIÓN (3), no una reserva global.** Bloquear el
+  acceso al material para generar impaciencia es una mecánica de negocio, no de
+  aprendizaje. Perder los 3 devuelve al camino con **la ficha como botón
+  principal**, no con «reintentar»: tres errores seguidos significan que falta
+  leer.
+- **Al cumplir la meta diaria, el camino deja de pedir lecciones** y manda a
+  escribir. Es la regla número uno aplicada a la gamificación: el final se
+  aprueba redactando, no reconociendo.
+- **El historial por ejercicio se persiste en cada respuesta**, no al terminar la
+  lección. Si sólo se guardara al final, una lección perdida por corazones no
+  dejaría rastro, **y son justamente sus ejercicios los que el repaso tiene que
+  traer**. Ya pasó, ya está corregido.
+- Las unidades se **desbloquean** con una corona de la anterior, pero cada unidad
+  trabada ofrece **«ya lo sé, tomame prueba»** (5 ejercicios, 4 para aprobar).
+  Nadie tiene que poder quedar encerrado.
+- Una unidad en oro **se raja a los 7 días** y pide repaso: es el gancho de
+  repetición espaciada.
+- El nodo **«Repaso de lo que más fallás»**, al final del sendero, arma una
+  lección con los 5 ejercicios de peor tasa de acierto de todo el camino.
 
 ### Cómo se cruzan los incisos con las rúbricas
 
@@ -392,7 +429,7 @@ orden, aunque alguna quede vacía con TODO:
   (los 9 pedidos + 4 extras), insertados en la sección "Diagrama" de cada ficha y
   reunidos en `docs/diagramas/index.md`.
 - **Tarea 5 — CLAUDE.md.** Hecha (este archivo).
-- **Tarea 6 — Práctica interactiva.** Hecha. 5 formatos en `docs/practica/`:
+- **Tarea 6 — Práctica interactiva.** Hecha. 6 formatos en `docs/practica/`:
   **35 rúbricas con 279 puntos de checklist** (44/44 fichas y 92/98 incisos de
   simulacro reciben la rúbrica de su enunciado), **44 preguntas de quiz**,
   **14 afirmaciones falsas** y **13 ejercicios de diagramas**. Los 11 temas
@@ -409,6 +446,10 @@ orden, aunque alguna quede vacía con TODO:
   `gen_inline.py`, que es **idempotente** y tiene `--quitar` como inverso exacto.
   El plan pasó a **4 bloques semanales con fechas relativas** a `meta.final`.
   `site_url` dejó de estar vacío.
+- **Tarea 8 — El camino.** Hecha (28/8/2026). La práctica entera repartida en
+  **11 unidades y 30 lecciones** con corazones, XP, meta diaria, racha con
+  protectores, coronas y decaimiento del oro. Es la nueva puerta de entrada
+  desde la portada. Ver «El camino» más arriba.
 - **TODOs.** `docs/todos.md` lista los huecos que quedan. Al 25/8/2026 son **3**:
   Core i7 (sin fuente posible), ejemplo numérico de DMA (Stallings lo trae como
   problema sin resolución) y el diagrama de la pila con base y límite.

@@ -1673,6 +1673,823 @@
     pintar();
   }
 
+  // ---------------------------------------------------------------
+  // 10) El camino — unidades, lecciones, corazones, XP y racha
+  // ---------------------------------------------------------------
+
+  /**
+   * La ruta de estudio como un camino de lecciones cortas.
+   *
+   * No agrega contenido: reparte en unidades TODO lo que ya existe —quiz,
+   * afirmaciones falsas, chips, secuencias, diagramas y los checkpoints que
+   * hasta ahora sólo se veían leyendo la ficha—.
+   *
+   * El problema que resuelve no es de material sino de arranque. El resto de
+   * la práctica obliga a elegir tema, formato y duración antes de contestar
+   * nada; acá hay un solo botón. El orden de las unidades sale del plan, que
+   * ordena por frecuencia real en los finales.
+   *
+   * Decisión deliberada sobre los corazones: son POR LECCIÓN, no una reserva
+   * global que se agota y te deja afuera. Bloquear el acceso a un material de
+   * estudio para generar impaciencia es una mecánica de negocio, no de
+   * aprendizaje. Acá perder los 3 corazones te devuelve al camino y te manda
+   * a la ficha, que es lo que efectivamente hace falta.
+   */
+  function montarCamino(raiz, datos) {
+    var CORAZONES = 3;
+    var POR_LECCION = 5;
+    var XP_ACIERTO = 10;
+    var XP_LECCION = 15;
+    var XP_PERFECTA = 25;
+    var METAS = [30, 50, 100];
+    var DIAS_ORO = 7;      // una unidad dorada se raja a los 7 días
+    var PARA_APROBAR = 4;  // de 5, en la prueba de "ya lo sé"
+
+    // El JSON trae el reparto en lecciones ya hecho (una lista por lección).
+    // Se deriva acá el pool plano de cada unidad, que hace falta para la
+    // prueba de "ya lo sé" y para el repaso: así no viaja dos veces.
+    var unidades = datos.unidades;
+    unidades.forEach(function (u) {
+      u.items = [].concat.apply([], u.lecciones);
+      u.n_lec = u.lecciones.length;
+    });
+
+    var est = leer("camino", {
+      xp: 0, meta: 50, dia: "", xpHoy: 0,
+      racha: 0, ultimoDia: "", congelados: 0,
+      u: {}, items: {}
+    });
+    if (!est.u) est.u = {};
+    if (!est.items) est.items = {};
+
+    // ---------- Fechas ----------
+    function dstr(d) {
+      return d.getFullYear() + "-" +
+        String(d.getMonth() + 1).padStart(2, "0") + "-" +
+        String(d.getDate()).padStart(2, "0");
+    }
+    function hoyStr() { return dstr(new Date()); }
+    function diasEntre(a, b) {
+      // a y b son "YYYY-MM-DD". Se comparan a mediodía para que el horario
+      // de verano no descuente un día y rompa la racha por su cuenta.
+      var pa = a.split("-"), pb = b.split("-");
+      var da = new Date(pa[0], pa[1] - 1, pa[2], 12);
+      var db = new Date(pb[0], pb[1] - 1, pb[2], 12);
+      return Math.round((db - da) / 864e5);
+    }
+
+    /** Cierra el día anterior: decide si la racha sigue, se congela o cae. */
+    function abrirDia() {
+      var h = hoyStr();
+      if (est.dia === h) return;
+      if (est.dia && est.ultimoDia) {
+        var d = diasEntre(est.ultimoDia, h);
+        if (d > 1) {
+          // Se perdió al menos un día. Cada protector cubre uno.
+          var perdidos = d - 1;
+          if (est.congelados >= perdidos) {
+            est.congelados -= perdidos;
+          } else {
+            est.racha = 0;
+            est.congelados = 0;
+          }
+        }
+      }
+      est.dia = h;
+      est.xpHoy = 0;
+      guardar("camino", est);
+    }
+
+    function sumarXp(n) {
+      abrirDia();
+      var antes = est.xpHoy;
+      est.xp += n;
+      est.xpHoy += n;
+      // La racha sube UNA vez por día, en el momento en que se cruza la meta.
+      if (antes < est.meta && est.xpHoy >= est.meta) {
+        est.racha = est.ultimoDia && diasEntre(est.ultimoDia, est.dia) === 1
+          ? est.racha + 1
+          : Math.max(1, est.racha && est.ultimoDia === est.dia ? est.racha : 1);
+        est.ultimoDia = est.dia;
+        // Un protector de racha cada 5 días, hasta 2 guardados.
+        if (est.racha % 5 === 0 && est.congelados < 2) est.congelados++;
+      }
+      guardar("camino", est);
+    }
+
+    // ---------- Estado por unidad ----------
+    function uEst(slug) {
+      if (!est.u[slug]) est.u[slug] = { nivel: 0, hechas: 0, oroDesde: 0 };
+      return est.u[slug];
+    }
+
+    function rajada(slug) {
+      var e = uEst(slug);
+      return e.nivel >= 3 && e.oroDesde &&
+        (Date.now() - e.oroDesde) > DIAS_ORO * 864e5;
+    }
+
+    function desbloqueada(i) {
+      return i === 0 || uEst(unidades[i - 1].slug).nivel >= 1;
+    }
+
+    /** Primera unidad con algo pendiente. -1 si están todas doradas. */
+    function proxima() {
+      for (var i = 0; i < unidades.length; i++) {
+        if (rajada(unidades[i].slug)) return i;
+      }
+      for (var j = 0; j < unidades.length; j++) {
+        if (uEst(unidades[j].slug).nivel < 3 && desbloqueada(j)) return j;
+      }
+      return -1;
+    }
+
+    /**
+     * Los ejercicios de una lección.
+     *
+     * El nivel de corona ROTA qué grupo le toca a cada lección, así la
+     * segunda vuelta por la unidad no repite el mismo agrupamiento aunque
+     * recorra los mismos ejercicios.
+     */
+    function itemsDeLeccion(u, k, nivel) {
+      var L = u.n_lec;
+      var grupo = u.lecciones[(k + nivel) % L] || u.lecciones[0];
+      return barajar(grupo.slice()).slice(0, POR_LECCION);
+    }
+
+    /** Los peores ejercicios de todo el camino, para el repaso general. */
+    function itemsFlojos(n) {
+      var todos = [];
+      unidades.forEach(function (u) {
+        u.items.forEach(function (x) {
+          var s = est.items[x.id] || { ok: 0, mal: 0 };
+          var tot = s.ok + s.mal;
+          // Sin datos = 0,5: los no vistos compiten con los mediocres, pero
+          // pierden contra los que ya fallaste.
+          var tasa = tot ? s.ok / tot : 0.5;
+          todos.push({ x: x, tasa: tasa, tot: tot, u: u });
+        });
+      });
+      todos.sort(function (a, b) { return a.tasa - b.tasa || b.tot - a.tot; });
+      return todos.slice(0, n).map(function (r) { return r.x; });
+    }
+
+    /**
+     * Historial por ejercicio, lo que alimenta el repaso.
+     *
+     * Se persiste en el acto, no al terminar la lección: si sólo se guardara
+     * al final, una lección perdida por corazones no dejaría rastro, y son
+     * justamente sus ejercicios los que el repaso tiene que traer. De paso,
+     * cerrar la pestaña a mitad de camino ya no borra lo contestado.
+     */
+    function anotarItem(id, bien) {
+      var s = est.items[id] || { ok: 0, mal: 0 };
+      if (bien) s.ok++; else s.mal++;
+      est.items[id] = s;
+      guardar("camino", est);
+    }
+
+    // ---------- Armazón ----------
+    var zona = el("div", "cam");
+    raiz.appendChild(zona);
+
+    function pintar() {
+      abrirDia();
+      zona.textContent = "";
+      zona.appendChild(cabecera());
+      zona.appendChild(tarjetaSeguir());
+      zona.appendChild(sendero());
+    }
+
+    // ---------- Cabecera: racha, XP del día, meta ----------
+    function cabecera() {
+      var c = el("div", "cam-hud");
+
+      var racha = el("div", "cam-hud__it");
+      racha.appendChild(el("span", "cam-hud__ico", "🔥"));
+      racha.appendChild(el("span", "cam-hud__n", String(est.racha)));
+      racha.title = est.congelados
+        ? est.congelados + " protector(es) de racha guardado(s)"
+        : "Días seguidos cumpliendo la meta";
+      if (est.congelados) {
+        racha.appendChild(el("span", "cam-hud__frio", "❄".repeat(est.congelados)));
+      }
+      c.appendChild(racha);
+
+      var xp = el("div", "cam-hud__it");
+      xp.appendChild(el("span", "cam-hud__ico", "⚡"));
+      xp.appendChild(el("span", "cam-hud__n", String(est.xp)));
+      xp.title = "XP total";
+      c.appendChild(xp);
+
+      // Anillo de la meta diaria
+      var pct = Math.min(1, est.meta ? est.xpHoy / est.meta : 0);
+      var anillo = el("div", "cam-meta");
+      var R = 16, C = 2 * Math.PI * R;
+      anillo.innerHTML =
+        '<svg viewBox="0 0 40 40" class="cam-meta__svg" aria-hidden="true">' +
+        '<circle class="cam-meta__base" cx="20" cy="20" r="' + R + '"></circle>' +
+        '<circle class="cam-meta__arco" cx="20" cy="20" r="' + R + '" ' +
+        'stroke-dasharray="' + C.toFixed(1) + '" ' +
+        'stroke-dashoffset="' + (C * (1 - pct)).toFixed(1) + '"></circle>' +
+        "</svg>";
+      var lbl = el("span", "cam-meta__t", est.xpHoy + "/" + est.meta);
+      anillo.appendChild(lbl);
+      if (pct >= 1) anillo.classList.add("cam-meta--llena");
+      anillo.title = "Meta del día. Tocá para cambiarla.";
+      anillo.addEventListener("click", function () {
+        var i = METAS.indexOf(est.meta);
+        est.meta = METAS[(i + 1) % METAS.length];
+        guardar("camino", est);
+        pintar();
+      });
+      c.appendChild(anillo);
+
+      return c;
+    }
+
+    // ---------- Tarjeta "qué hago ahora" ----------
+    function tarjetaSeguir() {
+      var card = el("div", "cam-seguir");
+      var i = proxima();
+      var metaHecha = est.xpHoy >= est.meta;
+
+      if (i < 0) {
+        card.classList.add("cam-seguir--fin");
+        card.appendChild(el("p", "cam-seguir__t", "Camino completo"));
+        card.appendChild(el("p", "cam-seguir__d",
+          "Las " + unidades.length + " unidades en oro. Lo que queda no se " +
+          "juega: se escribe."));
+        card.appendChild(enlace("Ir al simulacro", "practica/simulacro/"));
+        return card;
+      }
+
+      var u = unidades[i];
+      var e = uEst(u.slug);
+      var esRepaso = rajada(u.slug);
+
+      if (metaHecha) {
+        card.classList.add("cam-seguir--meta");
+        card.appendChild(el("p", "cam-seguir__t", "Meta del día cumplida"));
+        card.appendChild(el("p", "cam-seguir__d",
+          "Ganaste " + est.xpHoy + " XP hoy. A partir de acá el camino rinde " +
+          "menos que una hoja en blanco: cerrá el celular y escribí una " +
+          "respuesta a mano."));
+        var fila = el("div", "cam-seguir__botones");
+        fila.appendChild(enlace("Escribir una respuesta", "practica/fichas/"));
+        var igual = el("button", "cam-btn cam-btn--sec", "Seguir jugando igual");
+        igual.addEventListener("click", function () { abrirLeccion(u, e.hechas, false); });
+        fila.appendChild(igual);
+        card.appendChild(fila);
+        return card;
+      }
+
+      card.appendChild(el("p", "cam-seguir__t",
+        esRepaso ? "Repaso: " + u.nombre : u.nombre));
+      card.appendChild(el("p", "cam-seguir__d",
+        esRepaso
+          ? "Hace más de una semana que la tenés en oro. Una lección y vuelve a " +
+            "estar fresca."
+          : "Unidad " + u.n + " · Lección " + (e.hechas + 1) + " de " + u.n_lec +
+            " · corona " + (e.nivel + 1) + " de 3"));
+      var b = el("button", "cam-btn cam-btn--grande",
+        e.hechas || e.nivel ? "Seguir" : "Empezar");
+      b.addEventListener("click", function () { abrirLeccion(u, e.hechas, false); });
+      card.appendChild(b);
+      return card;
+    }
+
+    function enlace(texto, ruta) {
+      var a = el("a", "cam-btn", texto);
+      a.href = datos.base + ruta;
+      return a;
+    }
+
+    // ---------- El sendero ----------
+    function sendero() {
+      var s = el("div", "cam-sendero");
+      var act = proxima();
+
+      unidades.forEach(function (u, i) {
+        var e = uEst(u.slug);
+        var abierta = desbloqueada(i);
+        var uni = el("div", "cam-uni");
+
+        var cab = el("div", "cam-uni__cab");
+        cab.appendChild(el("span", "cam-uni__n", "Unidad " + u.n));
+        cab.appendChild(el("span", "cam-uni__t", u.nombre));
+        var coronas = el("span", "cam-uni__coronas");
+        for (var k = 0; k < 3; k++) {
+          var c = el("span", "cam-corona" + (k < e.nivel ? " cam-corona--on" : ""), "♛");
+          coronas.appendChild(c);
+        }
+        cab.appendChild(coronas);
+        var ficha = el("a", "cam-uni__ficha", "ficha ↗");
+        ficha.href = datos.base + "temas/" + u.slug + "/";
+        cab.appendChild(ficha);
+        uni.appendChild(cab);
+
+        if (!abierta) {
+          uni.classList.add("cam-uni--trabada");
+          var av = el("div", "cam-trabada");
+          av.appendChild(el("span", "cam-trabada__t",
+            "Se abre cuando termines la unidad anterior."));
+          var prueba = el("button", "cam-btn cam-btn--sec", "Ya lo sé, tomame prueba");
+          prueba.addEventListener("click", function () { abrirLeccion(u, 0, true); });
+          av.appendChild(prueba);
+          uni.appendChild(av);
+          s.appendChild(uni);
+          return;
+        }
+
+        var nodos = el("div", "cam-nodos");
+        for (var k2 = 0; k2 < u.n_lec; k2++) {
+          (function (k) {
+            var hecha = e.nivel >= 3 || k < e.hechas || e.nivel > 0;
+            var esActual = i === act && k === e.hechas && e.nivel < 3;
+            var n = el("button", "cam-nodo");
+            n.style.marginLeft = (k % 2 ? "22%" : k % 4 === 0 ? "0" : "11%");
+            if (e.nivel >= 3 && !rajada(u.slug)) n.classList.add("cam-nodo--oro");
+            else if (rajada(u.slug)) n.classList.add("cam-nodo--raja");
+            else if (k < e.hechas) n.classList.add("cam-nodo--hecha");
+            else if (esActual) n.classList.add("cam-nodo--actual");
+            n.appendChild(el("span", "cam-nodo__ico",
+              e.nivel >= 3 ? (rajada(u.slug) ? "⚡" : "♛") : k < e.hechas ? "✓" : "★"));
+            n.appendChild(el("span", "cam-nodo__n", String(k + 1)));
+            n.title = "Lección " + (k + 1) + " de " + u.n_lec;
+            n.addEventListener("click", function () { abrirLeccion(u, k, false); });
+            if (esActual) {
+              var bocadillo = el("span", "cam-globo", "acá vas");
+              n.appendChild(bocadillo);
+            }
+            nodos.appendChild(n);
+          })(k2);
+        }
+        uni.appendChild(nodos);
+        s.appendChild(uni);
+      });
+
+      // Repaso general: los ejercicios que más te cuestan, de todo el camino
+      var rep = el("div", "cam-uni cam-uni--repaso");
+      var cabr = el("div", "cam-uni__cab");
+      cabr.appendChild(el("span", "cam-uni__n", "Extra"));
+      cabr.appendChild(el("span", "cam-uni__t", "Repaso de lo que más fallás"));
+      rep.appendChild(cabr);
+      var vistos = Object.keys(est.items).length;
+      var pr = el("p", "cam-uni__d", vistos
+        ? "5 ejercicios elegidos por tu propio historial, de cualquier unidad."
+        : "Se llena solo a medida que jugás: junta los ejercicios que fallás.");
+      rep.appendChild(pr);
+      var br = el("button", "cam-btn cam-btn--sec", "Repasar");
+      br.addEventListener("click", function () {
+        abrirLeccion({
+          slug: "*", nombre: "Repaso", n: 0, n_lec: 1, items: itemsFlojos(POR_LECCION)
+        }, 0, false, true);
+      });
+      rep.appendChild(br);
+      s.appendChild(rep);
+
+      return s;
+    }
+
+    // =============================================================
+    // La lección
+    // =============================================================
+
+    function abrirLeccion(u, k, esPrueba, esRepaso) {
+      var lista = esRepaso
+        ? u.items.slice()
+        : esPrueba
+        ? barajar(u.items.slice()).slice(0, POR_LECCION)
+        : itemsDeLeccion(u, k, uEst(u.slug).nivel);
+
+      if (!lista.length) return;
+
+      var pos = 0, vidas = CORAZONES, aciertos = 0, xpGanado = 0;
+      var falladas = [];
+
+      zona.textContent = "";
+      var lec = el("div", "cam-lec");
+      zona.appendChild(lec);
+      if (raiz.scrollIntoView) raiz.scrollIntoView({ block: "start" });
+
+      var barra = el("div", "cam-lec__top");
+      var salir = el("button", "cam-x", "✕");
+      salir.setAttribute("aria-label", "Salir de la lección");
+      salir.addEventListener("click", pintar);
+      barra.appendChild(salir);
+      var prog = el("div", "cam-prog");
+      var progB = el("div", "cam-prog__b");
+      prog.appendChild(progB);
+      barra.appendChild(prog);
+      var corazones = el("span", "cam-vidas");
+      barra.appendChild(corazones);
+      lec.appendChild(barra);
+
+      var cuerpo = el("div", "cam-lec__cuerpo");
+      lec.appendChild(cuerpo);
+      var pie = el("div", "cam-pie");
+      lec.appendChild(pie);
+
+      function refrescarTop() {
+        progB.style.width = (100 * pos / lista.length) + "%";
+        corazones.textContent = esPrueba
+          ? aciertos + "/" + PARA_APROBAR
+          : "♥".repeat(Math.max(0, vidas)) + "♡".repeat(CORAZONES - Math.max(0, vidas));
+      }
+
+      function siguiente() {
+        pie.textContent = "";
+        pie.className = "cam-pie";
+        cuerpo.textContent = "";
+        refrescarTop();
+
+        if (pos >= lista.length || (!esPrueba && vidas <= 0)) return terminar();
+
+        var it = lista[pos];
+        var card = el("div", "cam-card");
+        cuerpo.appendChild(card);
+        RENDER[it.t](card, it, resolver);
+
+        function resolver(bien, detalle) {
+          anotarItem(it.id, bien);
+          if (bien) {
+            aciertos++;
+            xpGanado += XP_ACIERTO;
+          } else {
+            if (!esPrueba) vidas--;
+            falladas.push(it);
+          }
+          refrescarTop();
+
+          pie.className = "cam-pie cam-pie--" + (bien ? "ok" : "mal");
+          pie.appendChild(el("p", "cam-pie__t", bien ? "¡Bien!" : "No es esa"));
+          if (detalle) pie.appendChild(el("p", "cam-pie__d", detalle));
+          if (it.fuente) pie.appendChild(fuenteAlPie(it.fuente));
+          var sig = el("button", "cam-btn cam-btn--grande",
+            pos + 1 >= lista.length ? "Terminar" : "Continuar");
+          sig.addEventListener("click", function () { pos++; siguiente(); });
+          pie.appendChild(sig);
+          sig.focus();
+        }
+      }
+
+      function terminar() {
+        cuerpo.textContent = "";
+        pie.textContent = "";
+        pie.className = "cam-pie";
+
+        var perfecta = aciertos === lista.length;
+        var completada = esPrueba ? aciertos >= PARA_APROBAR : vidas > 0;
+        var card = el("div", "cam-card cam-fin");
+
+        if (esPrueba) {
+          card.appendChild(el("p", "cam-fin__t",
+            completada ? "Aprobada" : "No alcanzó"));
+          card.appendChild(el("p", "cam-fin__d",
+            aciertos + " de " + lista.length + ". Hacían falta " + PARA_APROBAR + "."));
+          if (completada) {
+            var e = uEst(u.slug);
+            if (e.nivel < 1) { e.nivel = 1; e.hechas = 0; }
+            sumarXp(XP_LECCION);
+            guardar("camino", est);
+          }
+        } else if (!completada) {
+          card.appendChild(el("p", "cam-fin__t", "Se acabaron los corazones"));
+          card.appendChild(el("p", "cam-fin__d",
+            "Tres errores en una lección no es mala suerte: es que ese punto no " +
+            "está. Abrí la ficha, leé la sección, y volvé."));
+        } else {
+          xpGanado += XP_LECCION;
+          if (perfecta) xpGanado += XP_PERFECTA;
+          sumarXp(xpGanado);
+
+          if (!esRepaso) {
+            var e2 = uEst(u.slug);
+            if (e2.nivel < 3) {
+              if (k === e2.hechas) e2.hechas++;
+              if (e2.hechas >= u.n_lec) {
+                e2.nivel++;
+                e2.hechas = 0;
+                if (e2.nivel >= 3) e2.oroDesde = Date.now();
+              }
+            } else {
+              e2.oroDesde = Date.now();  // el repaso la vuelve a dorar
+            }
+            guardar("camino", est);
+          }
+
+          card.appendChild(el("p", "cam-fin__t",
+            perfecta ? "Lección perfecta" : "Lección terminada"));
+          var marcas = el("div", "cam-marcas");
+          [["+" + xpGanado, "XP"],
+           [aciertos + "/" + lista.length, "aciertos"],
+           ["♥" + vidas, "corazones"]].forEach(function (m) {
+            var b = el("div", "cam-marca");
+            b.appendChild(el("span", "cam-marca__n", m[0]));
+            b.appendChild(el("span", "cam-marca__t", m[1]));
+            marcas.appendChild(b);
+          });
+          card.appendChild(marcas);
+        }
+
+        if (falladas.length) {
+          var r = el("div", "cam-fin__falladas");
+          r.appendChild(el("p", "cam-fin__st", "Para revisar"));
+          falladas.forEach(function (f) {
+            r.appendChild(el("p", "pract-op__exp", f.consigna));
+          });
+          card.appendChild(r);
+        }
+
+        // Si la lección se perdió, la acción principal es ABRIR LA FICHA, no
+        // reintentar: tres errores seguidos significan que falta leer, y
+        // ofrecer "volver al camino" en grande invita a insistir a ciegas.
+        var acciones = el("div", "cam-seguir__botones");
+        var perdida = !completada && u.slug !== "*";
+        if (perdida) {
+          var af = el("a", "cam-btn cam-btn--grande", "Abrir la ficha de " + u.nombre);
+          af.href = datos.base + "temas/" + u.slug + "/";
+          acciones.appendChild(af);
+        } else if (falladas.length && u.slug !== "*") {
+          var a = el("a", "cam-btn cam-btn--sec", "Abrir la ficha de " + u.nombre);
+          a.href = datos.base + "temas/" + u.slug + "/";
+          acciones.appendChild(a);
+        }
+        var vol = el("button",
+          "cam-btn " + (perdida ? "cam-btn--sec" : "cam-btn--grande"),
+          "Volver al camino");
+        vol.addEventListener("click", pintar);
+        acciones.appendChild(vol);
+        card.appendChild(acciones);
+        cuerpo.appendChild(card);
+      }
+
+      siguiente();
+    }
+
+    // =============================================================
+    // Los cuatro tipos de ejercicio dentro de una lección
+    // =============================================================
+
+    var RENDER = {};
+
+    /** Opción múltiple: quiz, afirmaciones falsas y checkpoints inline. */
+    RENDER.op = function (card, it, listo) {
+      var multiple = it.correctas.length > 1;
+      card.appendChild(el("p", "cam-card__consigna", it.consigna));
+      if (multiple) card.appendChild(el("p", "pract-meta", "Más de una correcta."));
+
+      var elegidas = {}, resuelto = false, botones = [];
+      var orden = barajar(it.opciones.map(function (_, i) { return i; }));
+
+      function revelar() {
+        if (resuelto) return;
+        resuelto = true;
+        var bien = it.correctas.length === Object.keys(elegidas).length &&
+          it.correctas.every(function (i) { return elegidas[i]; });
+        botones.forEach(function (b) {
+          var i = Number(b.dataset.i);
+          b.disabled = true;
+          b.classList.remove("pract-op--sel");
+          b.classList.add("pract-op--revelada");
+          if (it.correctas.indexOf(i) >= 0) b.classList.add("pract-op--ok");
+          else if (elegidas[i]) b.classList.add("pract-op--mal");
+        });
+        // La explicación que enseña: si erró, la de lo que eligió; si acertó,
+        // la de la correcta.
+        var iExp = bien ? it.correctas[0] : Number(Object.keys(elegidas)[0]);
+        if (isNaN(iExp)) iExp = it.correctas[0];
+        listo(bien, it.opciones[iExp].explicacion);
+      }
+
+      orden.forEach(function (i, n) {
+        var b = el("button", "pract-op");
+        b.dataset.i = String(i);
+        b.appendChild(el("span", "pract-op__letra", letra(n)));
+        b.appendChild(el("span", null, it.opciones[i].texto));
+        b.addEventListener("click", function () {
+          if (resuelto) return;
+          if (multiple) {
+            elegidas[i] = !elegidas[i];
+            if (!elegidas[i]) delete elegidas[i];
+            b.classList.toggle("pract-op--sel", !!elegidas[i]);
+            conf.disabled = !Object.keys(elegidas).length;
+          } else {
+            elegidas = {};
+            elegidas[i] = true;
+            revelar();
+          }
+        });
+        botones.push(b);
+        card.appendChild(b);
+      });
+
+      var conf;
+      if (multiple) {
+        conf = el("button", "cam-btn", "Confirmar");
+        conf.disabled = true;
+        conf.addEventListener("click", function () { conf.remove(); revelar(); });
+        card.appendChild(conf);
+      }
+    };
+
+    /** Chips: los que van y los que no. Cuenta bien sólo si es perfecto. */
+    RENDER.armar = function (card, it, listo) {
+      card.appendChild(el("p", "cam-card__consigna", it.consigna));
+      card.appendChild(el("p", "pract-meta",
+        "Tocá los que SÍ van. Tocalos de nuevo para sacarlos."));
+
+      card.appendChild(el("p", "pract-rubrica__tit", "Mi respuesta"));
+      var caja = el("div", "pract-zona pract-zona--respuesta");
+      card.appendChild(caja);
+      card.appendChild(el("p", "pract-rubrica__tit", "Disponibles"));
+      var pool = el("div", "pract-zona");
+      card.appendChild(pool);
+
+      var todos = barajar(
+        it.van.map(function (c) { return { c: c, va: true }; })
+          .concat(it.no_van.map(function (c) { return { c: c, va: false }; }))
+      );
+      var resuelto = false;
+
+      todos.forEach(function (x, i) {
+        var chip = el("button", "pract-chip", x.c.chip);
+        chip.dataset.va = x.va ? "1" : "0";
+        chip.dataset.i = String(i);
+        chip.addEventListener("click", function () {
+          if (resuelto) return;
+          (chip.parentNode === caja ? pool : caja).appendChild(chip);
+          conf.disabled = !caja.querySelector(".pract-chip");
+        });
+        pool.appendChild(chip);
+      });
+
+      var conf = el("button", "cam-btn", "Confirmar");
+      conf.disabled = true;
+      conf.addEventListener("click", function () {
+        if (resuelto) return;
+        resuelto = true;
+        conf.remove();
+        var sobran = 0, faltan = 0;
+        [].slice.call(caja.querySelectorAll(".pract-chip")).forEach(function (c) {
+          var ok = c.dataset.va === "1";
+          c.classList.add(ok ? "pract-chip--ok" : "pract-chip--mal");
+          if (!ok) sobran++;
+        });
+        [].slice.call(pool.querySelectorAll(".pract-chip")).forEach(function (c) {
+          if (c.dataset.va === "1") { c.classList.add("pract-chip--falta"); faltan++; }
+          else c.classList.add("pract-chip--bien-fuera");
+        });
+        var perfecto = !sobran && !faltan;
+        listo(perfecto, perfecto
+          ? "Están todos los que van y ninguno de los que no."
+          : "Te faltaron " + faltan + " y pusiste " + sobran + " que no van. " +
+            "Los tachados de arriba no pertenecen a esta respuesta.");
+      });
+      card.appendChild(conf);
+    };
+
+    /** Ordenar la secuencia. Bien sólo si los N pasos quedan en su lugar. */
+    RENDER.ordenar = function (card, it, listo) {
+      card.appendChild(el("p", "cam-card__consigna", it.consigna));
+      card.appendChild(el("p", "pract-meta",
+        "Arrastrá desde el ⠿, o usá las flechas."));
+
+      var lista = el("div", "pract-lista");
+      card.appendChild(lista);
+
+      var orden = it.pasos.map(function (_, i) { return i; });
+      var n = 0;
+      do { barajar(orden); n++; }
+      while (n < 20 && orden.every(function (v, i) { return v === i; }));
+
+      var resuelto = false;
+
+      function renumerar() {
+        [].slice.call(lista.children).forEach(function (f, i) {
+          f.querySelector(".pract-fila__n").textContent = String(i + 1);
+        });
+      }
+
+      orden.forEach(function (idx) {
+        var fila = el("div", "pract-fila");
+        fila.dataset.idx = String(idx);
+        var asa = el("span", "pract-fila__asa", "⠿");
+        asa.setAttribute("aria-hidden", "true");
+        fila.appendChild(asa);
+        fila.appendChild(el("span", "pract-fila__n", "1"));
+        fila.appendChild(el("span", "pract-fila__t", it.pasos[idx]));
+
+        var btns = el("span", "pract-fila__btns");
+        var arr = el("button", "pract-mini", "↑");
+        arr.setAttribute("aria-label", "Subir");
+        var aba = el("button", "pract-mini", "↓");
+        aba.setAttribute("aria-label", "Bajar");
+        arr.addEventListener("click", function () {
+          if (resuelto) return;
+          var p = fila.previousElementSibling;
+          if (p) { lista.insertBefore(fila, p); renumerar(); }
+        });
+        aba.addEventListener("click", function () {
+          if (resuelto) return;
+          var s = fila.nextElementSibling;
+          if (s) { lista.insertBefore(s, fila); renumerar(); }
+        });
+        btns.appendChild(arr);
+        btns.appendChild(aba);
+        fila.appendChild(btns);
+
+        asa.addEventListener("pointerdown", function (e) {
+          if (resuelto) return;
+          e.preventDefault();
+          asa.setPointerCapture(e.pointerId);
+          fila.classList.add("pract-fila--arrastre");
+          function mover(ev) {
+            var bajo = document.elementFromPoint(ev.clientX, ev.clientY);
+            var otra = bajo && bajo.closest ? bajo.closest(".pract-fila") : null;
+            if (!otra || otra === fila || otra.parentNode !== lista) return;
+            var r = otra.getBoundingClientRect();
+            lista.insertBefore(fila,
+              ev.clientY > r.top + r.height / 2 ? otra.nextSibling : otra);
+            renumerar();
+          }
+          function soltar(ev) {
+            fila.classList.remove("pract-fila--arrastre");
+            asa.releasePointerCapture(ev.pointerId);
+            asa.removeEventListener("pointermove", mover);
+            asa.removeEventListener("pointerup", soltar);
+            asa.removeEventListener("pointercancel", soltar);
+          }
+          asa.addEventListener("pointermove", mover);
+          asa.addEventListener("pointerup", soltar);
+          asa.addEventListener("pointercancel", soltar);
+        });
+
+        lista.appendChild(fila);
+      });
+      renumerar();
+
+      var conf = el("button", "cam-btn", "Confirmar");
+      conf.addEventListener("click", function () {
+        if (resuelto) return;
+        resuelto = true;
+        conf.remove();
+        var filas = [].slice.call(lista.children), bien = 0;
+        filas.forEach(function (f, i) {
+          var ok = Number(f.dataset.idx) === i;
+          f.classList.add(ok ? "pract-fila--ok" : "pract-fila--mal");
+          if (ok) bien++;
+          else f.appendChild(el("span", "pract-fila__real",
+            "va " + (Number(f.dataset.idx) + 1) + "º"));
+        });
+        var perfecto = bien === filas.length;
+        listo(perfecto, perfecto
+          ? "Los " + filas.length + " pasos en su lugar."
+          : bien + " de " + filas.length + " bien. El orden correcto es: " +
+            it.pasos.map(function (p, i) { return (i + 1) + ") " + p; }).join(" · "));
+      });
+      card.appendChild(conf);
+    };
+
+    /** Elegí el diagrama correcto. */
+    RENDER.diag = function (card, it, listo) {
+      card.appendChild(el("p", "cam-card__consigna", it.consigna));
+      var grilla = el("div", "pract-difs");
+      var orden = barajar(it.opciones.map(function (_, i) { return i; }));
+      var resuelto = false;
+
+      orden.forEach(function (i, n) {
+        var o = it.opciones[i];
+        var b = el("button", "pract-dif");
+        var img = el("img");
+        img.alt = "Opción " + letra(n);
+        img.addEventListener("error", function () {
+          img.remove();
+          b.insertBefore(el("div", "pract-aviso",
+            "Falta " + o.svg.split("/").pop() + "."), b.firstChild);
+        });
+        img.src = o.svg;
+        b.appendChild(img);
+        b.appendChild(el("span", "pract-dif__n", letra(n) + ")"));
+        b.addEventListener("click", function () {
+          if (resuelto) return;
+          resuelto = true;
+          Array.prototype.forEach.call(grilla.children, function (h, k) {
+            h.disabled = true;
+            if (orden[k] === it.correcta) h.classList.add("pract-dif--ok");
+            else if (orden[k] === i) h.classList.add("pract-dif--mal");
+          });
+          listo(i === it.correcta, it.explicacion);
+        });
+        grilla.appendChild(b);
+      });
+      card.appendChild(grilla);
+    };
+
+    pintar();
+  }
+
   var TIPOS = {
     simulacro: montarSimulacro,
     fichas: montarFichas,
@@ -1681,7 +2498,8 @@
     plan: montarPlan,
     juego: montarJuego,
     armar: montarArmar,
-    ordenar: montarOrdenar
+    ordenar: montarOrdenar,
+    camino: montarCamino
   };
 
   function iniciar() {

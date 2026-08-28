@@ -578,6 +578,156 @@ def main() -> int:
     )
 
     # ------------------------------------------------------------------
+    # 8) EL CAMINO — la ruta de unidades, estilo Duolingo
+    # ------------------------------------------------------------------
+    # No agrega contenido nuevo: junta TODO lo que ya existe (quiz,
+    # afirmaciones, chips, secuencias, diagramas y los checkpoints que hasta
+    # ahora sólo vivían dentro de las fichas) y lo reparte en unidades y
+    # lecciones cortas.
+    #
+    # El orden de las unidades NO es criterio propio: sale de data/plan.yml,
+    # que a su vez ordena por frecuencia real en el banco de finales. Lo más
+    # tomado se estudia primero, así que también se juega primero.
+    plan = cargar("plan.yml")
+    orden_temas: list[str] = []
+    for b in plan["bloques"]:
+        for s in b.get("temas") or []:
+            if s in temas and s not in orden_temas:
+                orden_temas.append(s)
+    for s in temas:  # por si un tema quedara fuera del plan
+        if s not in orden_temas:
+            orden_temas.append(s)
+
+    inline = cargar("inline.yml")
+
+    # Los checkpoints inline son opción múltiple igual que el quiz, pero
+    # hasta ahora sólo se veían leyendo la ficha. Acá entran al mazo.
+    tareas_por_tema: dict[str, list[dict]] = defaultdict(list)
+
+    for it in multiples + falsas:
+        tareas_por_tema[it["tema"]].append({
+            "t": "op",
+            "id": it["id"],
+            "consigna": it["consigna"],
+            "opciones": it["opciones"],
+            "correctas": it["correctas"],
+            "fuente": it["fuente"],
+        })
+
+    for bloque in inline["checkpoints"]:
+        for n, p in enumerate(bloque["preguntas"]):
+            tareas_por_tema[bloque["tema"]].append({
+                "t": "op",
+                "id": f"{bloque['id']}.{n}",
+                "consigna": " ".join(p["consigna"].split()),
+                "opciones": [
+                    {
+                        "texto": " ".join(o["texto"].split()),
+                        "explicacion": " ".join(o["explicacion"].split()),
+                    }
+                    for o in p["opciones"]
+                ],
+                "correctas": p["correctas"],
+                "fuente": p.get("fuente", ""),
+            })
+
+    for a in armar:
+        tareas_por_tema[a["tema"]].append({
+            "t": "armar",
+            "id": a["id"],
+            "consigna": a["pregunta"],
+            "van": a["van"],
+            "no_van": a["no_van"],
+            "fuente": a["fuente"],
+        })
+
+    for o in ordenar:
+        tareas_por_tema[o["tema"]].append({
+            "t": "ordenar",
+            "id": o["id"],
+            "consigna": o["consigna"],
+            "pasos": o["pasos"],
+            "fuente": o["fuente"],
+        })
+
+    for d in difs:
+        tareas_por_tema[d["tema"]].append({
+            "t": "diag",
+            "id": d["id"],
+            "consigna": d["consigna"],
+            "opciones": d["opciones"],
+            "correcta": d["correcta"],
+            "explicacion": d["explicacion"],
+            "fuente": d["fuente"],
+        })
+
+    POR_LECCION = 5
+    unidades = []
+    for n, s in enumerate(orden_temas, 1):
+        pool = tareas_por_tema[s]
+        if not pool:
+            continue
+        # El reparto en lecciones se hace ACÁ y va explícito en el JSON.
+        #
+        # La primera versión lo hacía en el JS repartiendo por salto
+        # (i, i+L, i+2L…) sobre un pool intercalado por tipo, y se degradaba
+        # justo en el caso más común: cuando la cantidad de lecciones coincide
+        # con la cantidad de tipos disponibles, el salto cae siempre sobre el
+        # mismo tipo y una lección sale entera de chips. Repartir con un
+        # contador único que recorre tipo por tipo balancea las dos cosas a la
+        # vez: el tamaño de cada lección y su mezcla de formatos.
+        por_tipo: dict[str, list[dict]] = defaultdict(list)
+        for x in pool:
+            por_tipo[x["t"]].append(x)
+
+        n_lec = max(2, round(len(pool) / POR_LECCION))
+        cubos: list[list[dict]] = [[] for _ in range(n_lec)]
+        i = 0
+        for t in ("op", "armar", "ordenar", "diag"):
+            for x in por_tipo[t]:
+                cubos[i % n_lec].append(x)
+                i += 1
+
+        unidades.append({
+            "n": n,
+            "slug": s,
+            "nombre": temas[s],
+            "lecciones": cubos,
+        })
+
+    n_tareas = sum(len(l) for u in unidades for l in u["lecciones"])
+    n_lecciones = sum(len(u["lecciones"]) for u in unidades)
+
+    (OUT / "camino.md").write_text(
+        AVISO
+        + "# El camino\n\n"
+        f"**{len(unidades)} unidades, {n_lecciones} lecciones, {n_tareas} "
+        "ejercicios.** Una lección son 4 o 5 ejercicios y dura **2 o 3 "
+        "minutos**. Terminás una, y el camino ya sabe cuál sigue.\n\n"
+        '!!! tip "Para qué está esto"\n'
+        "    El resto de la práctica te hace **elegir**: qué tema, qué formato, "
+        "cuánto. Elegir cansa, y el día que cansa no abrís nada. Acá hay **un "
+        "solo botón**: seguir. El orden de las unidades sale del "
+        "[plan de estudio](../plan.md), que ordena por "
+        "[frecuencia real en los finales](../finales/frecuencia.md).\n\n"
+        '!!! warning "Lo que el camino NO entrena"\n'
+        "    **Redactar.** Acá reconocés y ordenás; el final se aprueba "
+        "**escribiendo cinco respuestas a mano en 3 horas**. Por eso, cuando "
+        "cumplís la meta del día, el camino deja de pedirte lecciones y te manda "
+        "a [escribir](simulacro.md). Hacele caso.\n\n"
+        + widget("camino", "d-camino", {
+            "unidades": unidades,
+            "base": "../../",
+        })
+        + "\n"
+        '<p class="fuentes">Fuente: los mismos <code>data/ejercicios.yml</code>, '
+        "<code>data/conceptos.yml</code> e <code>data/inline.yml</code> del resto "
+        "de la práctica. Cada ejercicio cita al pie su filmina. El orden de las "
+        "unidades: <code>data/plan.yml</code>.</p>\n",
+        encoding="utf-8",
+    )
+
+    # ------------------------------------------------------------------
     # Portada de la sección
     # ------------------------------------------------------------------
     faltantes = ""
@@ -598,7 +748,14 @@ def main() -> int:
         "La parte del sitio donde **producís** en vez de leer. Todo corre en el "
         "navegador y el progreso se guarda **en este dispositivo**: si abrís el "
         "sitio en la compu, arrancás de cero.\n\n"
+        '!!! tip "Si no sabés por dónde empezar, empezá por El camino"\n'
+        "    Es la misma práctica de siempre repartida en **lecciones cortas**: "
+        f"{len(unidades)} unidades, {n_lecciones} lecciones y {n_tareas} "
+        "ejercicios. Tiene un solo botón, y él sabe cuál sigue.\n\n"
         '<div class="grid cards" markdown>\n\n'
+        "- :material-map-marker-path: **[El camino](camino.md)**\n\n"
+        f"    {n_lecciones} lecciones cortas con corazones, XP, racha y coronas. "
+        "El orden de las unidades lo pone el plan de estudio.\n\n"
         "- :material-shape-plus: **[¿Qué no puede faltar?](conceptos.md)**\n\n"
         f"    {len(armar)} respuestas para armar con chips y {len(ordenar)} "
         "secuencias para ordenar arrastrando.\n\n"
@@ -640,7 +797,8 @@ def main() -> int:
     print(
         f"OK  {len(sims)} simulacros ({n_incisos} incisos) · {len(fichas)} fichas "
         f"({con_rub} con rúbrica) · {len(multiples)} quiz · {len(falsas)} falsas · "
-        f"{len(difs)} diagramas"
+        f"{len(difs)} diagramas · camino: {len(unidades)} unidades, "
+        f"{n_lecciones} lecciones, {n_tareas} ejercicios"
     )
     if sin_rubrica:
         print("    sin rúbrica todavía: " + ", ".join(sin_rubrica))

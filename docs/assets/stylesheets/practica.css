@@ -785,3 +785,553 @@
   font-size: 0.8rem;
   font-weight: 600;
 }
+
+/* ==================================================================
+   EL CAMINO — unidades, lecciones, corazones, XP y racha
+
+   Mismo criterio que el resto: CSS plano sobre las variables de
+   Material, así que el modo oscuro sale solo. Los colores propios
+   (verde de acierto, rojo de error, dorado de corona) se declaran
+   como variables acá arriba y se reajustan en oscuro más abajo, que
+   es el único lugar donde hace falta.
+   ================================================================== */
+
+.cam {
+  --cam-ok: #2e7d32;
+  --cam-ok-suave: #e8f5e9;
+  --cam-mal: #c62828;
+  --cam-mal-suave: #ffebee;
+  --cam-oro: #e6a700;
+  --cam-oro-suave: #fff8e1;
+  --cam-nodo: var(--md-default-fg-color--lightest);
+}
+
+[data-md-color-scheme="slate"] .cam {
+  --cam-ok: #66bb6a;
+  --cam-ok-suave: rgba(102, 187, 106, 0.14);
+  --cam-mal: #ef5350;
+  --cam-mal-suave: rgba(239, 83, 80, 0.14);
+  --cam-oro: #ffca28;
+  --cam-oro-suave: rgba(255, 202, 40, 0.14);
+}
+
+/* ---------- Cabecera pegajosa: racha, XP, meta del día ---------- */
+
+.cam-hud {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.5rem 0.7rem;
+  margin-bottom: 0.9rem;
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 10px;
+}
+
+.cam-hud__it {
+  display: flex;
+  gap: 0.25rem;
+  align-items: baseline;
+}
+
+.cam-hud__ico {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.cam-hud__n {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.cam-hud__frio {
+  font-size: 0.65rem;
+  opacity: 0.75;
+}
+
+.cam-meta {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.cam-meta__svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.cam-meta__base,
+.cam-meta__arco {
+  fill: none;
+  stroke-width: 4;
+}
+
+.cam-meta__base {
+  stroke: var(--md-default-fg-color--lightest);
+}
+
+.cam-meta__arco {
+  stroke: var(--cam-ok);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.4s ease;
+}
+
+.cam-meta--llena .cam-meta__arco {
+  stroke: var(--cam-oro);
+}
+
+.cam-meta__t {
+  position: relative;
+  font-size: 0.55rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ---------- Tarjeta "qué hago ahora" ---------- */
+
+.cam-seguir {
+  padding: 1rem;
+  margin-bottom: 1.4rem;
+  background: var(--md-code-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left: 4px solid var(--md-primary-fg-color);
+  border-radius: 10px;
+}
+
+.cam-seguir--meta {
+  border-left-color: var(--cam-oro);
+  background: var(--cam-oro-suave);
+}
+
+.cam-seguir--fin {
+  border-left-color: var(--cam-ok);
+  background: var(--cam-ok-suave);
+}
+
+.cam-seguir__t {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.cam-seguir__d {
+  margin: 0 0 0.8rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.cam-seguir__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---------- Botones del camino ---------- */
+
+.cam-btn {
+  display: inline-block;
+  min-height: 2.7em;
+  padding: 0.5em 1.2em;
+  font-size: 0.72rem;
+  font-family: inherit;
+  font-weight: 700;
+  color: var(--md-primary-bg-color);
+  text-align: center;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  background: var(--md-primary-fg-color);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.cam-btn:hover {
+  text-decoration: none;
+}
+
+.cam-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cam-btn--grande {
+  width: 100%;
+  padding: 0.75em 1.2em;
+  font-size: 0.8rem;
+}
+
+.cam-btn--sec {
+  color: var(--md-default-fg-color);
+  background: transparent;
+  border: 2px solid var(--md-default-fg-color--lighter);
+}
+
+/* ---------- El sendero de unidades ---------- */
+
+.cam-uni {
+  padding: 0.9rem 0 0.4rem;
+  margin-bottom: 1.6rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.cam-uni--trabada {
+  opacity: 0.72;
+}
+
+.cam-uni__cab {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  align-items: baseline;
+  margin-bottom: 0.7rem;
+}
+
+.cam-uni__n {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+}
+
+.cam-uni__t {
+  flex: 1 1 auto;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cam-uni__d {
+  margin: 0 0 0.7rem;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.cam-uni__ficha {
+  font-size: 0.62rem;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+.cam-uni__coronas {
+  display: inline-flex;
+  gap: 0.1rem;
+}
+
+.cam-corona {
+  font-size: 0.8rem;
+  line-height: 1;
+  color: var(--md-default-fg-color--lightest);
+}
+
+.cam-corona--on {
+  color: var(--cam-oro);
+}
+
+.cam-trabada {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.7rem 0.9rem;
+  background: var(--md-code-bg-color);
+  border-radius: 8px;
+}
+
+.cam-trabada__t {
+  flex: 1 1 12rem;
+  font-size: 0.68rem;
+  opacity: 0.85;
+}
+
+/* ---------- Los nodos: la serpentina ---------- */
+
+.cam-nodos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  align-items: flex-start;
+  padding-left: 8%;
+}
+
+.cam-nodo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  font-family: inherit;
+  color: var(--md-default-fg-color);
+  background: var(--cam-nodo);
+  border: none;
+  border-bottom: 5px solid rgba(0, 0, 0, 0.16);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+
+.cam-nodo:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+.cam-nodo__ico {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.cam-nodo__n {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 50%;
+}
+
+.cam-nodo--hecha {
+  color: #fff;
+  background: var(--cam-ok);
+}
+
+.cam-nodo--actual {
+  color: var(--md-primary-bg-color);
+  background: var(--md-primary-fg-color);
+  animation: cam-latido 1.8s ease-in-out infinite;
+}
+
+.cam-nodo--oro {
+  color: #4a3600;
+  background: var(--cam-oro);
+}
+
+.cam-nodo--raja {
+  color: #fff;
+  background: var(--cam-mal);
+}
+
+@keyframes cam-latido {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.18); }
+  50% { box-shadow: 0 0 0 9px rgba(0, 0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cam-nodo--actual { animation: none; }
+}
+
+.cam-globo {
+  position: absolute;
+  left: 68px;
+  padding: 0.25em 0.7em;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--md-primary-bg-color);
+  white-space: nowrap;
+  background: var(--md-primary-fg-color);
+  border-radius: 999px;
+}
+
+/* ---------- La lección ---------- */
+
+.cam-lec__top {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  background: var(--md-default-bg-color);
+}
+
+.cam-x {
+  padding: 0.2em 0.5em;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--md-default-fg-color--light);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.cam-prog {
+  flex: 1 1 auto;
+  height: 12px;
+  overflow: hidden;
+  background: var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+}
+
+.cam-prog__b {
+  width: 0;
+  height: 100%;
+  background: var(--cam-ok);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.cam-vidas {
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: var(--cam-mal);
+}
+
+.cam-card {
+  padding: 0.9rem 0 0;
+}
+
+.cam-card__consigna {
+  margin: 0 0 0.9rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* El pie de resultado, pegado abajo como en una lección de verdad */
+
+.cam-pie {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 0;
+  margin-top: 1rem;
+  background: var(--md-default-bg-color);
+}
+
+.cam-pie--ok,
+.cam-pie--mal {
+  padding: 0.9rem;
+  border-radius: 10px 10px 0 0;
+}
+
+.cam-pie--ok {
+  background: var(--cam-ok-suave);
+  border-top: 3px solid var(--cam-ok);
+}
+
+.cam-pie--mal {
+  background: var(--cam-mal-suave);
+  border-top: 3px solid var(--cam-mal);
+}
+
+.cam-pie__t {
+  margin: 0 0 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.cam-pie--ok .cam-pie__t { color: var(--cam-ok); }
+.cam-pie--mal .cam-pie__t { color: var(--cam-mal); }
+
+.cam-pie__d {
+  margin: 0 0 0.7rem;
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+.cam-pie .pract-fuente {
+  display: block;
+  margin-bottom: 0.7rem;
+}
+
+/* ---------- Fin de lección ---------- */
+
+.cam-fin {
+  text-align: center;
+}
+
+.cam-fin__t {
+  margin: 0.6rem 0 0.3rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.cam-fin__d {
+  margin: 0 0 0.9rem;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  opacity: 0.85;
+}
+
+.cam-marcas {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.cam-marca {
+  flex: 1 1 0;
+  padding: 0.6rem 0.3rem;
+  background: var(--md-code-bg-color);
+  border-radius: 10px;
+}
+
+.cam-marca__n {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.cam-marca__t {
+  display: block;
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.65;
+}
+
+.cam-fin__falladas {
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  text-align: left;
+  background: var(--md-code-bg-color);
+  border-radius: 10px;
+}
+
+.cam-fin__st {
+  margin: 0 0 0.4rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+
+/* ---------- Pantallas anchas: la serpentina se hace más ancha ---------- */
+
+@media (min-width: 45em) {
+  .cam-nodos {
+    padding-left: 18%;
+  }
+
+  .cam-nodo {
+    width: 66px;
+    height: 66px;
+  }
+
+  .cam-globo {
+    left: 78px;
+  }
+}

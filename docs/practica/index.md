@@ -4,7 +4,14 @@
 
 La parte del sitio donde **producís** en vez de leer. Todo corre en el navegador y el progreso se guarda **en este dispositivo**: si abrís el sitio en la compu, arrancás de cero.
 
+!!! tip "Si no sabés por dónde empezar, empezá por El camino"
+    Es la misma práctica de siempre repartida en **lecciones cortas**: 11 unidades, 30 lecciones y 150 ejercicios. Tiene un solo botón, y él sabe cuál sigue.
+
 <div class="grid cards" markdown>
+
+- :material-map-marker-path: **[El camino](camino.md)**
+
+    30 lecciones cortas con corazones, XP, racha y coronas. El orden de las unidades lo pone el plan de estudio.
 
 - :material-shape-plus: **[¿Qué no puede faltar?](conceptos.md)**
 
