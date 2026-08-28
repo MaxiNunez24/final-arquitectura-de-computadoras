@@ -20,8 +20,8 @@ Sitio de estudio para el final de **Arquitectura de Computadoras** (UNLP).
 
 - :material-map-marker-path: **[El camino](practica/camino.md)**
 
-    11 unidades, 30 lecciones de 5 ejercicios, corazones y racha diaria. Un
-    solo botón: él sabe cuál sigue. Empezá por acá.
+    11 unidades, 30 lecciones cortas, corazones y racha diaria. Un solo
+    botón: él sabe cuál sigue. Empezá por acá.
 
 - :material-calendar-check: **[Plan de estudio](plan.md)**
 
