@@ -79,6 +79,19 @@ def main() -> int:
             "Actualizá la fecha de la mesa en data/plan.yml."
         )
 
+    # El plan no puede arrancar en el pasado. CLAUDE.md venía afirmando que
+    # este chequeo existía y en realidad no estaba: sólo se validaba que la
+    # fecha del final no hubiera pasado. Es justo el error que deja un bloque
+    # entero vencido el día que se acorta el calendario.
+    arranque = max(b["desde"] for b in plan["bloques"])
+    dias = (final - hoy).days
+    if arranque > dias:
+        fallos.append(
+            f"el plan arranca {arranque} días antes del final, pero hoy "
+            f"faltan {dias}: el primer bloque ya nacería vencido. Achicá los "
+            f"'desde'/'hasta' de data/plan.yml para que entren en {dias} días."
+        )
+
     vistos: set[str] = set()
     for b in plan["bloques"]:
         if b["desde"] < b["hasta"]:
@@ -202,8 +215,14 @@ def main() -> int:
 
     cuerpo.append("## Todos los días\n")
     for d in plan.get("diario") or []:
+        # El `enlace` del YAML se venía ignorando y las tareas diarias salían
+        # sin link, que es justo lo que hace falta para empezarlas. El `../`
+        # es el mismo prefijo que usan las tareas de los bloques: la página se
+        # sirve en /plan/, así que sin él el link cuelga de ahí.
+        titulo = (f"[{d['titulo']}](../{d['enlace']})" if d.get("enlace")
+                  else d["titulo"])
         cuerpo.append(
-            f"- **{d['titulo']}** ({d['minutos']} min) — "
+            f"- **{titulo}** ({d['minutos']} min) — "
             f"{' '.join(d['detalle'].split())}"
         )
     cuerpo.append("")
@@ -242,8 +261,11 @@ def main() -> int:
                 f"[Ver el plan de estudio](plan.md).\n"
             )
         else:
+            # El mes salía hardcodeado como "septiembre" y sobrevivió a dos
+            # cambios de mesa. Sale de la fecha.
+            mes = MESES_ES[final.month - 1]
             bloque = (
-                '!!! warning "Mesa de septiembre — fecha sin confirmar"\n'
+                f'!!! warning "Mesa de {mes} — fecha sin confirmar"\n'
                 f"    El sitio trabaja con el **{fecha_larga(final)}** como "
                 f"fecha provisoria (faltarían {faltan_dias} días). "
                 "En cuanto se sepa la definitiva se actualiza y el plan entero "

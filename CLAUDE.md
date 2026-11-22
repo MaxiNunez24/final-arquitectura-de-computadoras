@@ -8,25 +8,48 @@ Sitio MkDocs Material para estudiar el **final de Arquitectura de Computadoras**
 (UNLP). El material fuente vive en `./fuentes/` y **no está versionado**
 (está en `.gitignore`: son PDFs pesados y material de cátedra).
 
-**Fecha del final: mesa de septiembre, PROVISORIA (ver aviso).** Se lee principalmente
-desde el celular → el diseño es mobile-first y eso no es negociable.
+**Fecha del final: 2º llamado de diciembre, DEDUCIDA (ver aviso).** Se lee
+principalmente desde el celular → el diseño es mobile-first y eso no es
+negociable.
 
-!!! danger "No se presentó al 19/8: la mesa pasa a septiembre"
-    Actualizado el **18/8/2026**. La fecha nueva está **sin confirmar**:
-    `data/plan.yml` tiene `meta.final: 2026-09-16` y
-    `meta.fecha_confirmada: false`, lo que hace que el sitio muestre un aviso
-    rojo. **En cuanto se sepa la fecha real, cambiar esa línea y correr
-    `python3 scripts/gen_plan.py`**: el calendario entero se recalcula.
+!!! danger "Va al 2º llamado de diciembre. La fecha es deducida, no publicada"
+    Actualizado el **22/11/2026**. `data/plan.yml` tiene
+    `meta.final: 2026-12-16` y `meta.fecha_confirmada: false`.
 
-    Con un mes por delante la vara para agregar cosas vuelve a ser normal, y
-    se completó lo que había quedado afuera por tiempo (checkpoints inline).
+    **Lo confirmado:**
+
+    | Dato | Fuente |
+    |---|---|
+    | 2º llamado de diciembre: semana del **14/12 al 19/12** | Calendario de la facultad |
+    | Inscripción al 2º llamado: **07/12 al 13/12** | Calendario de la facultad |
+    | *«Los alumnos podrán rendir la misma asignatura SOLO en uno de los dos llamados»* | Calendario de la facultad, textual |
+    | Única mesa publicada: **1º llamado, miércoles 02/12, 10:00 h, Aula 5** | `weblidi.info.unlp.edu.ar/catedras/arquitectura/`, act. 2026-11-21 |
+
+    **Lo deducido:** la cátedra toma los finales los **miércoles a las 10:00 en
+    el Aula 5** —es su día y su aula de teoría, y el 02/12 es miércoles—. El
+    único miércoles de la semana del 2º llamado es el **16/12**. La cátedra
+    **todavía no publicó esa mesa**: sólo muestra «Mesa siguiente» con la del
+    1º llamado.
+
+    **Cuando la publiquen:** corregir `meta.final`, poner
+    `fecha_confirmada: true` y correr `python3 scripts/gen_plan.py`. El
+    calendario entero y la portada se recalculan solos.
+
+    **El plan se reescaló de 28 a 24 días** (7 + 6 + 6 + 5). No alcanza con
+    cambiar la fecha: los bloques declaran `desde`/`hasta` en días antes del
+    final, y los viejos empezaban 4 días en el pasado.
 
 !!! warning "Mirá el reloj, no las notas viejas"
     El plan de estudio se armó una vez sobre una fecha **supuesta**, sacada de
     una nota de este mismo archivo en vez del reloj del sistema, y quedó
     corrido dos días. Antes de tocar `data/plan.yml` o cualquier cosa con
-    fechas: `date`. `scripts/gen_plan.py` ahora **aborta** si el plan arranca
-    antes de hoy.
+    fechas: `date`.
+
+    `scripts/gen_plan.py` **aborta** en dos casos: si `meta.final` ya pasó, y
+    si el bloque más temprano arranca antes de hoy. El segundo chequeo recién
+    existe desde el **22/11/2026**: este archivo venía afirmando que estaba y
+    en realidad no, así que un plan de 28 días sobre 24 disponibles pasaba
+    limpio y publicaba una semana 1 ya vencida.
 
 ## Contexto del examen
 

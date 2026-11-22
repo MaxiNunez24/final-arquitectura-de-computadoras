@@ -3,8 +3,8 @@
 Sitio de estudio para el final de **Arquitectura de Computadoras** (UNLP).
 
 <!-- plan:fecha -->
-!!! warning "Mesa de septiembre — fecha sin confirmar"
-    El sitio trabaja con el **miércoles 16 de septiembre** como fecha provisoria (faltarían 22 días). En cuanto se sepa la definitiva se actualiza y el plan entero se recalcula. [Ver el plan de estudio](plan.md).
+!!! warning "Mesa de diciembre — fecha sin confirmar"
+    El sitio trabaja con el **miércoles 16 de diciembre** como fecha provisoria (faltarían 24 días). En cuanto se sepa la definitiva se actualiza y el plan entero se recalcula. [Ver el plan de estudio](plan.md).
 <!-- /plan:fecha -->
 
 !!! info "Formato del examen"
