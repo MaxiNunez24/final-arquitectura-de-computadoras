@@ -362,9 +362,21 @@ Las políticas son **distintas en aciertos que en fallos**.
 
 ### Las 3 correspondencias de caché
 
+Ésta es **la pregunta más tomada del tema** y el dibujo que peor sale de
+memoria. Mirala animada antes de ver el esquema estático: son los mismos datos
+de la filmina —MP de 2 GB, bloques de 1 KB, caché de 4 bloques— pero viendo a
+dónde va a parar el bloque en cada política.
+
+<motor-leccion escena="cache-correspondencias" paso-a-paso></motor-leccion>
+
+!!! tip "Cómo usarla"
+    El botón **⏭** avanza de a un paso, y la barra espaciadora reproduce y
+    pausa. Frena sola para preguntarte dos cosas: contestalas antes de seguir,
+    que es donde se fija.
+
 ![Las tres correspondencias de caché](../diagramas/correspondencias-cache.svg)
 
-<p class="fuentes">Fuente: <code>Teorías/07 Arq clase7 Memoria.pdf</code>, fil. 8–15 (jerarquía) y fil. 42–55 (correspondencias).</p>
+<p class="fuentes">Fuente: <code>Teorías/07 Arq clase7 Memoria.pdf</code>, fil. 8–15 (jerarquía) y fil. 42–55 (correspondencias). La animación usa el ejemplo numérico de la fil. 42–55, sin agregar datos.</p>
 
 ## Ventajas y desventajas o comparaciones
 
