@@ -71,13 +71,48 @@ jobs:
       - name: Renderizar diagramas PlantUML a SVG
         run: bash scripts/render_puml.sh
 
-      - name: Build del sitio
-        run: mkdocs build --strict
+      # ---- Astro: es el sitio entero desde el 10/12/2026 ----------------
+      # MkDocs ya no se construye. El último estado con MkDocs publicado está
+      # en el tag `mkdocs-v1`.
+      #
+      # Python y PlantUML siguen haciendo falta: los generadores escriben
+      # docs/, `a_astro.py` lo traduce a Starlight, y los 13 SVG alimentan el
+      # ejercicio de "elegí el diagrama correcto".
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Instalar dependencias de Astro
+        run: npm ci
+        working-directory: web
+
+      # Traduce docs/ (MkDocs) a web/src/content/docs (Starlight) y copia los
+      # SVG ya renderizados a web/public. Tiene que ir DESPUÉS de
+      # render_puml.sh y del build de MkDocs.
+      - name: Convertir el contenido a Starlight
+        run: python scripts/a_astro.py
+
+      - name: Build del sitio (Astro)
+        run: npm run build
+        working-directory: web
+
+      # Red de seguridad mínima: si el build se vaciara por un error
+      # silencioso, mejor que falle acá y no que publique un sitio en blanco
+      # encima del que funcionaba.
+      - name: Comprobar que el build no salió vacío
+        run: |
+          test -f web/dist/index.html
+          n=$(find web/dist -name '*.html' | wc -l)
+          echo "$n páginas construidas"
+          test "$n" -ge 35
 
       - name: Subir artefacto de Pages
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: web/dist
 
   deploy:
     needs: build

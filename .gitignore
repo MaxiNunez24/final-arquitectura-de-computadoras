@@ -30,3 +30,12 @@ Thumbs.db
 *.swp
 .idea/
 .vscode/
+
+# Astro (rama astro)
+web/node_modules/
+web/dist/
+web/.astro/
+# Lo escribe scripts/a_astro.py desde docs/ en cada build, igual que `site/`.
+# No se versiona: duplicaría las 40 páginas y daría dos fuentes de verdad.
+# (web/src/sidebar.json SÍ se versiona: sin él `astro build` ni arranca.)
+web/src/content/docs/

@@ -531,8 +531,12 @@ def main() -> int:
         })
         + "\n"
         '<p class="fuentes">Fuente: <code>data/ejercicios.yml</code>, los mismos '
-        "ítems de <a href=\"quiz/\">quiz</a> y "
-        "<a href=\"afirmaciones/\">afirmaciones falsas</a>, con cita al pie en "
+        # Ojo con el `../`: esta página se sirve en /practica/juego/, así que
+        # un href="quiz/" a secas cuelga de ahí y da 404. Estuvo roto en el
+        # sitio publicado hasta que lo encontró el barrido de links de la
+        # migración a Astro.
+        "ítems de <a href=\"../quiz/\">quiz</a> y "
+        "<a href=\"../afirmaciones/\">afirmaciones falsas</a>, con cita al pie en "
         "cada uno.</p>\n",
         encoding="utf-8",
     )

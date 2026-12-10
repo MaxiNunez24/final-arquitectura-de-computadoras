@@ -1,0 +1,146 @@
+/* ------------------------------------------------------------------
+   Estilos que sólo existen en el sitio de Astro.
+
+   `practica.css` se COPIA desde docs/ en cada corrida de
+   scripts/a_astro.py, así que no se puede editar acá: se pisa. Todo lo
+   propio de Starlight va en este archivo.
+
+   Se apoya en las variables de Starlight (--sl-color-*) igual que
+   practica.css se apoyaba en las de Material, así que el modo oscuro
+   sale solo.
+   ------------------------------------------------------------------ */
+
+/* ---------- Pestañas (ver public/pestanas.js) ---------- */
+
+.pest {
+  margin: 1.2rem 0;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.pest__barra {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  background: var(--sl-color-gray-6);
+  border-bottom: 1px solid var(--sl-color-gray-5);
+  /* En el celular las etiquetas largas se desbordan: que scrollee la barra
+     y no la página. */
+  scrollbar-width: thin;
+}
+
+.pest__tab {
+  flex: 0 0 auto;
+  min-height: 2.75em;
+  padding: 0.5em 1em;
+  font-family: inherit;
+  font-size: var(--sl-text-sm);
+  font-weight: 600;
+  color: var(--sl-color-gray-2);
+  white-space: nowrap;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+
+.pest__tab:hover {
+  color: var(--sl-color-white);
+}
+
+.pest__tab[aria-selected="true"] {
+  color: var(--sl-color-text-accent);
+  border-bottom-color: var(--sl-color-text-accent);
+}
+
+.pest__panel {
+  padding: 0.2rem 1rem 1rem;
+}
+
+/* Sin JS no hay barra de pestañas, así que cada panel se anuncia con su
+   etiqueta y se ven todos. Es la red de seguridad: el contenido nunca
+   desaparece. Con JS montado, esta cabecera sobra. */
+.pest__panel::before {
+  content: attr(data-et);
+  display: block;
+  padding: 0.6rem 0 0.3rem;
+  font-size: var(--sl-text-sm);
+  font-weight: 700;
+  color: var(--sl-color-text-accent);
+}
+
+.pest[data-montado] .pest__panel::before {
+  display: none;
+}
+
+/* ---------- Grilla de tarjetas (reemplaza al `grid cards` de Material) ---------- */
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+
+.tarjetas > ul {
+  display: contents;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tarjetas > ul > li {
+  padding: 1rem;
+  margin: 0;
+  background: var(--sl-color-gray-6);
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 8px;
+}
+
+.tarjetas > ul > li > p:first-child {
+  margin-top: 0;
+}
+
+.tarjetas > ul > li > p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Puentes entre practica.css y Starlight ----------
+
+   practica.css está escrito contra las variables de Material
+   (--md-default-fg-color y compañía). En Starlight no existen, así que los
+   widgets saldrían sin color. Se mapean acá en vez de tocar practica.css,
+   que es un archivo copiado y compartido con el sitio de MkDocs.           */
+
+:root {
+  --md-default-fg-color: var(--sl-color-white);
+  --md-default-fg-color--light: var(--sl-color-gray-2);
+  --md-default-fg-color--lighter: var(--sl-color-gray-4);
+  --md-default-fg-color--lightest: var(--sl-color-gray-5);
+  --md-default-bg-color: var(--sl-color-bg);
+  --md-primary-fg-color: var(--sl-color-accent);
+  --md-primary-bg-color: var(--sl-color-white);
+  --md-accent-fg-color: var(--sl-color-text-accent);
+  --md-code-bg-color: var(--sl-color-gray-6);
+  --md-typeset-del-color: #f5504e;
+  --md-code-font-family: var(--sl-font-mono, monospace);
+}
+
+/* El camino define sus propios colores para el modo oscuro con el selector
+   de Material. Starlight marca el tema en <html data-theme>, no con
+   data-md-color-scheme, así que hay que repetir el bloque. */
+:root[data-theme="dark"] .cam {
+  --cam-ok: #66bb6a;
+  --cam-ok-suave: rgba(102, 187, 106, 0.14);
+  --cam-mal: #ef5350;
+  --cam-mal-suave: rgba(239, 83, 80, 0.14);
+  --cam-oro: #ffca28;
+  --cam-oro-suave: rgba(255, 202, 40, 0.14);
+}
+
+/* La cita al pie de cada sección. */
+.fuentes {
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-3);
+}

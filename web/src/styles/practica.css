@@ -1,0 +1,1337 @@
+/* ------------------------------------------------------------------
+   Widgets de práctica interactiva.
+
+   Todo es CSS plano sobre las variables de Material, así que el modo
+   oscuro sale solo. Mobile-first: los targets táctiles no bajan de
+   44 px y nada depende de :hover, que en el celular no existe.
+   ------------------------------------------------------------------ */
+
+.pract {
+  margin: 1.2rem 0;
+}
+
+/* ---------- Barra de controles (filtros, contadores, botones) ---------- */
+
+.pract-barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.pract-barra select {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 2.6em;
+  padding: 0.3em 0.6em;
+  font-size: 0.75rem;
+  font-family: inherit;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 4px;
+}
+
+/* ---------- Botones ---------- */
+
+.pract-btn {
+  min-height: 2.6em;
+  padding: 0.45em 1em;
+  font-size: 0.72rem;
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--md-primary-bg-color);
+  background: var(--md-primary-fg-color);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.pract-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pract-btn--sec {
+  color: var(--md-default-fg-color);
+  background: transparent;
+  border: 1px solid var(--md-default-fg-color--lighter);
+}
+
+.pract-btn--peligro {
+  color: #fff;
+  background: var(--md-typeset-del-color, #f5504e);
+}
+
+/* ---------- Tarjeta genérica ---------- */
+
+.pract-card {
+  padding: 0.9rem 1rem;
+  background: var(--md-code-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+}
+
+.pract-card + .pract-card {
+  margin-top: 0.8rem;
+}
+
+.pract-enunciado {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin: 0 0 0.8rem;
+}
+
+.pract-meta {
+  font-size: 0.65rem;
+  opacity: 0.75;
+  margin: 0.5rem 0 0;
+}
+
+.pract-tema {
+  display: inline-block;
+  padding: 0.1em 0.55em;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--md-primary-bg-color);
+  background: var(--md-primary-fg-color);
+  border-radius: 3px;
+}
+
+/* ---------- Reloj del simulacro ---------- */
+
+.pract-reloj {
+  position: sticky;
+  top: 2.4rem;
+  z-index: 3;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.8rem;
+  margin-bottom: 1rem;
+  font-variant-numeric: tabular-nums;
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
+}
+
+.pract-reloj__t {
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-family: var(--md-code-font-family, monospace);
+}
+
+/* Última media hora: el reloj avisa sin ser un susto */
+.pract-reloj--poco .pract-reloj__t {
+  color: #e8590c;
+}
+
+.pract-reloj--fin .pract-reloj__t {
+  color: var(--md-typeset-del-color, #f5504e);
+}
+
+/* ---------- Respuesta escrita del simulacro ---------- */
+
+.pract-resp {
+  display: block;
+  width: 100%;
+  min-height: 8em;
+  padding: 0.6em 0.7em;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  font-family: inherit;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 4px;
+  resize: vertical;
+}
+
+.pract-resp:focus {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: -1px;
+}
+
+.pract-punto {
+  margin: 1.4rem 0;
+}
+
+.pract-punto__tit {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--md-primary-fg-color);
+}
+
+/* ---------- Rúbrica de autocorrección ---------- */
+
+.pract-rubrica {
+  margin-top: 0.9rem;
+  padding: 0.8rem 0.9rem;
+  background: var(--md-default-bg-color);
+  border-left: 4px solid var(--md-accent-fg-color);
+  border-radius: 0 4px 4px 0;
+}
+
+.pract-rubrica__tit {
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin: 0 0 0.6rem;
+}
+
+.pract-clave {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.45rem 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  cursor: pointer;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.pract-clave input {
+  flex: 0 0 auto;
+  width: 1.15em;
+  height: 1.15em;
+  margin-top: 0.2em;
+  accent-color: var(--md-primary-fg-color);
+}
+
+.pract-clave--ok {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.pract-puntaje {
+  margin-top: 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* ---------- Opciones (quiz, afirmación falsa, diagramas) ---------- */
+
+.pract-op {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  font-family: inherit;
+  text-align: left;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.pract-op__letra {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid currentcolor;
+  border-radius: 50%;
+}
+
+.pract-op--sel {
+  border-color: var(--md-accent-fg-color);
+  box-shadow: inset 0 0 0 1px var(--md-accent-fg-color);
+}
+
+.pract-op--ok {
+  border-color: #2e7d32;
+  background: rgb(46 125 50 / 12%);
+}
+
+.pract-op--mal {
+  border-color: #c62828;
+  background: rgb(198 40 40 / 12%);
+}
+
+.pract-op--revelada {
+  cursor: default;
+}
+
+.pract-op__exp {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  opacity: 0.9;
+}
+
+/* ---------- Grilla de diagramas ---------- */
+
+.pract-difs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+
+.pract-dif {
+  padding: 0.4rem;
+  background: #fff;
+  border: 2px solid var(--md-default-fg-color--lighter);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.pract-dif img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Miniatura alta: los diagramas son angostos y verticales */
+  max-height: 15rem;
+  object-fit: contain;
+}
+
+.pract-dif__n {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #333;
+  text-align: center;
+  padding-top: 0.25rem;
+}
+
+.pract-dif--sel {
+  border-color: var(--md-accent-fg-color);
+}
+
+.pract-dif--ok {
+  border-color: #2e7d32;
+}
+
+.pract-dif--mal {
+  border-color: #c62828;
+}
+
+@media screen and (max-width: 30em) {
+  .pract-difs {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Barra de progreso / veredicto ---------- */
+
+.pract-prog {
+  height: 5px;
+  margin: 0.7rem 0;
+  overflow: hidden;
+  background: var(--md-default-fg-color--lightest);
+  border-radius: 3px;
+}
+
+.pract-prog__b {
+  height: 100%;
+  background: var(--md-primary-fg-color);
+  transition: width 0.25s;
+}
+
+.pract-veredicto {
+  padding: 0.7rem 0.9rem;
+  margin-top: 0.9rem;
+  font-size: 0.8rem;
+  border-radius: 5px;
+}
+
+.pract-veredicto--ok {
+  background: rgb(46 125 50 / 14%);
+  border-left: 4px solid #2e7d32;
+}
+
+.pract-veredicto--medio {
+  background: rgb(239 154 0 / 16%);
+  border-left: 4px solid #ef9a00;
+}
+
+.pract-veredicto--mal {
+  background: rgb(198 40 40 / 12%);
+  border-left: 4px solid #c62828;
+}
+
+/* ---------- Fichas de recuperación activa ---------- */
+
+.pract-ficha {
+  min-height: 11rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pract-ficha__dorso {
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--md-default-fg-color--lighter);
+}
+
+.pract-autoeval {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+
+.pract-autoeval .pract-btn {
+  padding: 0.5em 0.3em;
+  font-size: 0.66rem;
+}
+
+/* ---------- Nota al pie de fuente dentro de un widget ---------- */
+
+.pract-fuente {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.62rem;
+  opacity: 0.75;
+}
+
+/* ---------- Plan de estudio ---------- */
+
+.pract-dia__cab {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.pract-dia__tit {
+  margin: 0.3rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.pract-dia__horas {
+  flex: 0 0 auto;
+  padding: 0.15em 0.5em;
+  font-size: 0.65rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 3px;
+}
+
+/* El día de hoy salta a la vista al abrir la página desde el celular */
+.pract-dia--hoy {
+  border-color: var(--md-accent-fg-color);
+  box-shadow: inset 0 0 0 1px var(--md-accent-fg-color);
+}
+
+.pract-dia--pasado {
+  opacity: 0.55;
+}
+
+.pract-min {
+  font-size: 0.65rem;
+  font-weight: 700;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+/* ---------- Contrarreloj (modo arcade) ---------- */
+
+.pract-juego__tit {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.pract-btn--grande {
+  flex: 1 1 auto;
+  min-height: 3.1em;
+  font-size: 0.82rem;
+}
+
+/* Marcador de récords / resultado */
+.pract-marcas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr));
+  gap: 0.5rem;
+  margin: 0.8rem 0;
+}
+
+.pract-marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem 0.3rem;
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 5px;
+}
+
+.pract-marca__n {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.pract-marca__t {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+  text-align: center;
+}
+
+/* HUD pegajoso durante la partida */
+.pract-hud {
+  position: sticky;
+  top: 2.4rem;
+  z-index: 3;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.8rem;
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
+}
+
+.pract-hud__vidas {
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: #e5484d;
+}
+
+/* Sacudida corta al perder una vida: el golpe se siente sin marear */
+.pract-hud__vidas--golpe {
+  animation: pract-golpe 0.35s ease;
+}
+
+@keyframes pract-golpe {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.pract-hud__combo {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--md-accent-fg-color);
+}
+
+.pract-hud__pts {
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reloj de la pregunta, pegado abajo del HUD */
+.pract-reloj-barra {
+  position: sticky;
+  top: 4.55rem;
+  z-index: 3;
+  height: 5px;
+  overflow: hidden;
+  background: var(--md-default-fg-color--lightest);
+}
+
+.pract-reloj-barra__b {
+  width: 100%;
+  height: 100%;
+  background: var(--md-accent-fg-color);
+  transition: width 0.1s linear;
+}
+
+.pract-reloj-barra__b--poco {
+  background: #e5484d;
+}
+
+/* Dominio acumulado por tema */
+.pract-dom {
+  margin-bottom: 0.55rem;
+}
+
+.pract-dom__cab {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  margin-bottom: 0.15rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pract-hud__vidas--golpe { animation: none; }
+  .pract-reloj-barra__b { transition: none; }
+}
+
+/* ---------- Armá la respuesta: chips y zonas ---------- */
+
+.pract-zona {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-content: flex-start;
+  min-height: 3.4rem;
+  padding: 0.5rem;
+  margin-bottom: 0.7rem;
+  background: var(--md-default-bg-color);
+  border: 1px dashed var(--md-default-fg-color--lighter);
+  border-radius: 6px;
+}
+
+.pract-zona--respuesta {
+  min-height: 5rem;
+  border-style: solid;
+  border-color: var(--md-accent-fg-color);
+}
+
+.pract-zona--sobre {
+  background: var(--md-code-bg-color);
+}
+
+.pract-chip {
+  padding: 0.45em 0.75em;
+  font-size: 0.72rem;
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--md-default-fg-color);
+  background: var(--md-code-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.pract-chip--arrastre { opacity: 0.5; }
+
+.pract-chip--ok {
+  color: #1b5e20;
+  background: rgb(46 125 50 / 20%);
+  border-color: #2e7d32;
+}
+
+.pract-chip--mal {
+  color: #b71c1c;
+  background: rgb(198 40 40 / 20%);
+  border-color: #c62828;
+}
+
+/* El que faltaba: quedó en el pool y sí tenía que ir */
+.pract-chip--falta {
+  border-color: #ef9a00;
+  border-style: dashed;
+  background: rgb(239 154 0 / 18%);
+}
+
+.pract-chip--bien-fuera { opacity: 0.45; }
+
+:root:not([data-theme="light"]) .pract-chip--ok,
+[data-md-color-scheme="slate"] .pract-chip--ok { color: #a5d6a7; }
+
+[data-md-color-scheme="slate"] .pract-chip--mal { color: #ef9a9a; }
+
+.pract-op__exp--fuera { opacity: 0.75; }
+
+/* ---------- Ordená la secuencia ---------- */
+
+.pract-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0.6rem 0;
+}
+
+.pract-fila {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 5px;
+}
+
+.pract-fila__asa {
+  flex: 0 0 auto;
+  padding: 0.2em 0.15em;
+  font-size: 1rem;
+  cursor: grab;
+  opacity: 0.55;
+  /* Sin esto, arrastrar con el dedo scrollea la página en vez de mover */
+  touch-action: none;
+}
+
+.pract-fila__n {
+  flex: 0 0 1.4em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.pract-fila__t { flex: 1 1 auto; }
+
+.pract-fila__btns {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 0.2rem;
+}
+
+.pract-mini {
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.8rem;
+  color: var(--md-default-fg-color);
+  background: transparent;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pract-fila--arrastre {
+  opacity: 0.85;
+  border-color: var(--md-accent-fg-color);
+  box-shadow: 0 3px 10px rgb(0 0 0 / 22%);
+}
+
+.pract-fila--ok { border-color: #2e7d32; background: rgb(46 125 50 / 12%); }
+.pract-fila--mal { border-color: #c62828; background: rgb(198 40 40 / 12%); }
+
+.pract-fila__real {
+  flex: 0 0 auto;
+  font-size: 0.62rem;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+/* ---------- Bloque de repaso al pie de cada ficha ---------- */
+
+.md-typeset .pract-repaso {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0;
+  margin: 0.6rem 0;
+  list-style: none;
+}
+
+.md-typeset .pract-repaso li {
+  margin: 0;
+}
+
+.md-typeset .pract-repaso a {
+  display: block;
+  padding: 0.65em 0.9em;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: var(--md-code-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-left: 3px solid var(--md-accent-fg-color);
+  border-radius: 4px;
+}
+
+/* ---------- Aviso cuando falta el SVG (build local sin PlantUML) ---------- */
+
+.pract-aviso {
+  padding: 0.7rem 0.9rem;
+  font-size: 0.72rem;
+  background: rgb(239 154 0 / 14%);
+  border-left: 4px solid #ef9a00;
+  border-radius: 0 4px 4px 0;
+}
+
+/* ---------- Checkpoint dentro de una ficha ---------- */
+
+/* Más compacto que un widget de página completa: interrumpe la lectura lo
+   justo y no compite con el texto de la ficha. */
+.pract--inline {
+  margin: 0.4rem 0 1.4rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--md-accent-fg-color);
+}
+
+.pract--inline .pract-card {
+  padding: 0.7rem 0.8rem;
+}
+
+.pract--inline .pract-barra,
+.pract--inline > .pract-meta:first-of-type {
+  display: none;  /* sin selector de tema: el checkpoint ya es de este tema */
+}
+
+.pract--inline .pract-tema {
+  display: none;  /* redundante: estás leyendo la ficha de ese tema */
+}
+
+.pract--inline .pract-enunciado {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ==================================================================
+   EL CAMINO — unidades, lecciones, corazones, XP y racha
+
+   Mismo criterio que el resto: CSS plano sobre las variables de
+   Material, así que el modo oscuro sale solo. Los colores propios
+   (verde de acierto, rojo de error, dorado de corona) se declaran
+   como variables acá arriba y se reajustan en oscuro más abajo, que
+   es el único lugar donde hace falta.
+   ================================================================== */
+
+.cam {
+  --cam-ok: #2e7d32;
+  --cam-ok-suave: #e8f5e9;
+  --cam-mal: #c62828;
+  --cam-mal-suave: #ffebee;
+  --cam-oro: #e6a700;
+  --cam-oro-suave: #fff8e1;
+  --cam-nodo: var(--md-default-fg-color--lightest);
+}
+
+[data-md-color-scheme="slate"] .cam {
+  --cam-ok: #66bb6a;
+  --cam-ok-suave: rgba(102, 187, 106, 0.14);
+  --cam-mal: #ef5350;
+  --cam-mal-suave: rgba(239, 83, 80, 0.14);
+  --cam-oro: #ffca28;
+  --cam-oro-suave: rgba(255, 202, 40, 0.14);
+}
+
+/* ---------- Cabecera pegajosa: racha, XP, meta del día ---------- */
+
+.cam-hud {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.5rem 0.7rem;
+  margin-bottom: 0.9rem;
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 10px;
+}
+
+.cam-hud__it {
+  display: flex;
+  gap: 0.25rem;
+  align-items: baseline;
+}
+
+.cam-hud__ico {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.cam-hud__n {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.cam-hud__frio {
+  font-size: 0.65rem;
+  opacity: 0.75;
+}
+
+.cam-meta {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.cam-meta__svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.cam-meta__base,
+.cam-meta__arco {
+  fill: none;
+  stroke-width: 4;
+}
+
+.cam-meta__base {
+  stroke: var(--md-default-fg-color--lightest);
+}
+
+.cam-meta__arco {
+  stroke: var(--cam-ok);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.4s ease;
+}
+
+.cam-meta--llena .cam-meta__arco {
+  stroke: var(--cam-oro);
+}
+
+.cam-meta__t {
+  position: relative;
+  font-size: 0.55rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ---------- Tarjeta "qué hago ahora" ---------- */
+
+.cam-seguir {
+  padding: 1rem;
+  margin-bottom: 1.4rem;
+  background: var(--md-code-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left: 4px solid var(--md-primary-fg-color);
+  border-radius: 10px;
+}
+
+.cam-seguir--meta {
+  border-left-color: var(--cam-oro);
+  background: var(--cam-oro-suave);
+}
+
+.cam-seguir--fin {
+  border-left-color: var(--cam-ok);
+  background: var(--cam-ok-suave);
+}
+
+.cam-seguir__t {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.cam-seguir__d {
+  margin: 0 0 0.8rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.cam-seguir__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---------- Botones del camino ---------- */
+
+.cam-btn {
+  display: inline-block;
+  min-height: 2.7em;
+  padding: 0.5em 1.2em;
+  font-size: 0.72rem;
+  font-family: inherit;
+  font-weight: 700;
+  color: var(--md-primary-bg-color);
+  text-align: center;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  background: var(--md-primary-fg-color);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.cam-btn:hover {
+  text-decoration: none;
+}
+
+.cam-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cam-btn--grande {
+  width: 100%;
+  padding: 0.75em 1.2em;
+  font-size: 0.8rem;
+}
+
+.cam-btn--sec {
+  color: var(--md-default-fg-color);
+  background: transparent;
+  border: 2px solid var(--md-default-fg-color--lighter);
+}
+
+/* ---------- El sendero de unidades ---------- */
+
+.cam-uni {
+  padding: 0.9rem 0 0.4rem;
+  margin-bottom: 1.6rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.cam-uni--trabada {
+  opacity: 0.72;
+}
+
+.cam-uni__cab {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  align-items: baseline;
+  margin-bottom: 0.7rem;
+}
+
+.cam-uni__n {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+}
+
+.cam-uni__t {
+  flex: 1 1 auto;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cam-uni__d {
+  margin: 0 0 0.7rem;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.cam-uni__ficha {
+  font-size: 0.62rem;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+.cam-uni__coronas {
+  display: inline-flex;
+  gap: 0.1rem;
+}
+
+.cam-corona {
+  font-size: 0.8rem;
+  line-height: 1;
+  color: var(--md-default-fg-color--lightest);
+}
+
+.cam-corona--on {
+  color: var(--cam-oro);
+}
+
+.cam-trabada {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.7rem 0.9rem;
+  background: var(--md-code-bg-color);
+  border-radius: 8px;
+}
+
+.cam-trabada__t {
+  flex: 1 1 12rem;
+  font-size: 0.68rem;
+  opacity: 0.85;
+}
+
+/* ---------- Los nodos: la serpentina ---------- */
+
+.cam-nodos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  align-items: flex-start;
+  padding-left: 8%;
+}
+
+.cam-nodo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  font-family: inherit;
+  color: var(--md-default-fg-color);
+  background: var(--cam-nodo);
+  border: none;
+  border-bottom: 5px solid rgba(0, 0, 0, 0.16);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+
+.cam-nodo:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+.cam-nodo__ico {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.cam-nodo__n {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 50%;
+}
+
+.cam-nodo--hecha {
+  color: #fff;
+  background: var(--cam-ok);
+}
+
+.cam-nodo--actual {
+  color: var(--md-primary-bg-color);
+  background: var(--md-primary-fg-color);
+  animation: cam-latido 1.8s ease-in-out infinite;
+}
+
+.cam-nodo--oro {
+  color: #4a3600;
+  background: var(--cam-oro);
+}
+
+.cam-nodo--raja {
+  color: #fff;
+  background: var(--cam-mal);
+}
+
+@keyframes cam-latido {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.18); }
+  50% { box-shadow: 0 0 0 9px rgba(0, 0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cam-nodo--actual { animation: none; }
+}
+
+.cam-globo {
+  position: absolute;
+  left: 68px;
+  padding: 0.25em 0.7em;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--md-primary-bg-color);
+  white-space: nowrap;
+  background: var(--md-primary-fg-color);
+  border-radius: 999px;
+}
+
+/* ---------- La lección ---------- */
+
+.cam-lec__top {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  background: var(--md-default-bg-color);
+}
+
+.cam-x {
+  padding: 0.2em 0.5em;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--md-default-fg-color--light);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.cam-prog {
+  flex: 1 1 auto;
+  height: 12px;
+  overflow: hidden;
+  background: var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+}
+
+.cam-prog__b {
+  width: 0;
+  height: 100%;
+  background: var(--cam-ok);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.cam-vidas {
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: var(--cam-mal);
+}
+
+.cam-card {
+  padding: 0.9rem 0 0;
+}
+
+.cam-card__consigna {
+  margin: 0 0 0.9rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* El pie de resultado, pegado abajo como en una lección de verdad */
+
+.cam-pie {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 0;
+  margin-top: 1rem;
+  background: var(--md-default-bg-color);
+}
+
+.cam-pie--ok,
+.cam-pie--mal {
+  padding: 0.9rem;
+  border-radius: 10px 10px 0 0;
+}
+
+.cam-pie--ok {
+  background: var(--cam-ok-suave);
+  border-top: 3px solid var(--cam-ok);
+}
+
+.cam-pie--mal {
+  background: var(--cam-mal-suave);
+  border-top: 3px solid var(--cam-mal);
+}
+
+.cam-pie__t {
+  margin: 0 0 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.cam-pie--ok .cam-pie__t { color: var(--cam-ok); }
+.cam-pie--mal .cam-pie__t { color: var(--cam-mal); }
+
+.cam-pie__d {
+  margin: 0 0 0.7rem;
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+.cam-pie .pract-fuente {
+  display: block;
+  margin-bottom: 0.7rem;
+}
+
+/* ---------- Fin de lección ---------- */
+
+.cam-fin {
+  text-align: center;
+}
+
+.cam-fin__t {
+  margin: 0.6rem 0 0.3rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.cam-fin__d {
+  margin: 0 0 0.9rem;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  opacity: 0.85;
+}
+
+.cam-marcas {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.cam-marca {
+  flex: 1 1 0;
+  padding: 0.6rem 0.3rem;
+  background: var(--md-code-bg-color);
+  border-radius: 10px;
+}
+
+.cam-marca__n {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.cam-marca__t {
+  display: block;
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.65;
+}
+
+.cam-fin__falladas {
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  text-align: left;
+  background: var(--md-code-bg-color);
+  border-radius: 10px;
+}
+
+.cam-fin__st {
+  margin: 0 0 0.4rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+
+/* ---------- Pantallas anchas: la serpentina se hace más ancha ---------- */
+
+@media (min-width: 45em) {
+  .cam-nodos {
+    padding-left: 18%;
+  }
+
+  .cam-nodo {
+    width: 66px;
+    height: 66px;
+  }
+
+  .cam-globo {
+    left: 78px;
+  }
+}
