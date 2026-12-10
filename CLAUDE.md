@@ -4,9 +4,40 @@ Contexto para futuras sesiones. Leer entero antes de tocar contenido.
 
 ## Qué es esto
 
-Sitio MkDocs Material para estudiar el **final de Arquitectura de Computadoras**
-(UNLP). El material fuente vive en `./fuentes/` y **no está versionado**
-(está en `.gitignore`: son PDFs pesados y material de cátedra).
+Sitio **Astro + Starlight** para estudiar el **final de Arquitectura de
+Computadoras** (UNLP). El material fuente vive en `./fuentes/` y **no está
+versionado** (está en `.gitignore`: son PDFs pesados y material de cátedra).
+
+!!! danger "El 10/12/2026 MkDocs dejó de construirse"
+    Astro es el sitio entero. **Punto de retorno: el tag `mkdocs-v1`.**
+
+    **`docs/` sigue siendo la fuente de verdad.** Los 5 generadores de siempre
+    escriben ahí, y `scripts/a_astro.py` lo traduce a
+    `web/src/content/docs/` en cada build. Esa carpeta **está en
+    `.gitignore`**: no se versiona ni se edita a mano.
+
+    | | Dónde |
+    |---|---|
+    | Contenido | `docs/` (igual que siempre) |
+    | Config de Astro | `web/astro.config.mjs` |
+    | Conversor | `scripts/a_astro.py` |
+    | Motor de widgets | `web/public/practica.js` (copiado de `docs/assets/`) |
+    | Animaciones | `web/public/escenas/*.js` + `web/public/motor.min.js` |
+    | Estilos propios de Starlight | `web/src/styles/astro.css` |
+
+    **TODO EL CONTENIDO VA EN `.md`, NUNCA EN `.mdx`.** Los 46 widgets llevan
+    su JSON embebido en un `<script>`, y MDX lee esa `{` como expresión JSX y
+    **rompe el build** (`Could not parse expression with acorn`). Por eso no se
+    pueden usar los componentes de Starlight, y las pestañas y las grillas de
+    tarjetas se emiten como HTML propio que levantan `pestanas.js` y el CSS.
+
+    Flujo local:
+
+    ```bash
+    python3 scripts/gen_practica.py   # como siempre, escribe docs/
+    python3 scripts/a_astro.py        # traduce docs/ -> web/src/content/docs/
+    cd web && npm run build           # o npm run dev
+    ```
 
 **Fecha del final: miércoles 16/12/2026, 10:00, Aula 5. CONFIRMADA.** Se lee
 principalmente desde el celular → el diseño es mobile-first y eso no es
@@ -251,6 +282,20 @@ No volver a investigar esto, ya está confirmado con `sha256sum` y análisis de 
   llama NUMA al SGI Origin dentro del apartado de clusters. **Prevalece fil. 6/17/26**;
   ya está documentado con un `!!! warning` en la ficha de `paralelismo`.
 
+- **CLASE 4 Y CLASE 5 SE CONTRADICEN EN LOS CICLOS DE PARADA.** Verificado en
+  los PDF originales el 10/12/2026, con la **misma justificación del medio
+  ciclo** en las dos:
+
+    - **Clase 4, fil. 62:** *«Se retrasa la decodificación D de la instrucción
+      `ADD R3,R1,R4` **3 ciclos**»*.
+    - **Clase 5, fil. 10:** *«…entonces agregando **2 ciclos de parada**, como
+      se muestra…»* —y es la que trae el cronograma dibujado—.
+
+    **No es un error de transcripción del sitio.** Documentado con un aviso en
+    la ficha de `segmentacion`. Por eso la animación del cauce **no anima ese
+    ejemplo**: anima el forwarding `LW`→`SW`, que las filminas dan sin
+    contradicción. No "arreglar" ninguno de los dos números.
+
 - **Erratas de las propias filminas ya detectadas.** `09 Arq clase9` fil. 14 dice
   *"no cumplen los requisitos para ser exactamente tipo **SIMD**"* hablando de MISD.
   Marcado con `[sic]` en la ficha.
@@ -356,6 +401,32 @@ transfieren son todos los que dependen de ejecutar código.
 
 `quiz.md`, `afirmaciones.md` y `diagramas.md` comparten el mismo motor: una
 consigna, N opciones, una o varias correctas y explicación por opción.
+
+### Las animaciones (`web/public/escenas/`)
+
+Usan **`motor-animaciones`** (el motor propio del usuario, v0.12.1): animaciones
+deterministas, sin dependencias, con capa pedagógica. Se insertan en el markdown
+de `docs/` como `<motor-leccion escena="nombre" paso-a-paso>`, y cada archivo de
+`web/public/escenas/` registra su escena con `Motor.registrar`. El orden de carga
+lo fija `ESCENAS` en `web/astro.config.mjs`: **el motor va antes que las
+escenas**.
+
+Al 10/12/2026 hay **4**, en el orden del plan de estudio:
+
+| Escena | Ficha | Qué anima |
+|---|---|---|
+| `cache-correspondencias` | memoria-cache | Las 3 correspondencias, con el ejemplo de la fil. 42–55 (MP 2 GB, caché de 4 bloques) |
+| `pic-dialogo` | interrupciones | Los 4 pasos del diálogo PIC↔CPU y los 3 registros |
+| `es-tres-tecnicas` | entrada-salida **y** dma | Qué hace la CPU en cada una de las 3 técnicas |
+| `cauce-nanomips` | segmentacion | Las 5 etapas, el solapamiento y el forwarding LW→SW |
+
+**La regla número uno rige igual acá.** Cada escena arranca con un comentario
+que dice de qué filmina sale cada número, y la cita va dentro del dibujo. Si un
+dato no está en la fuente, no se anima.
+
+!!! warning "SVG colapsa los espacios repetidos"
+    `"IRR   0000 0001"` sale como `IRR00000001`. Usar un separador visible
+    (`·`) y agrupar los bits de a 4.
 
 ### El camino (`practica/camino.md`)
 
