@@ -4,14 +4,38 @@
     {
       "name": "mkdocs",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "mkdocs", "serve", "-a", "127.0.0.1:8000"],
+      "runtimeArgs": [
+        "-m",
+        "mkdocs",
+        "serve",
+        "-a",
+        "127.0.0.1:8000"
+      ],
       "port": 8000
     },
     {
       "name": "site",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8010", "--directory", "site"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8010",
+        "--directory",
+        "site"
+      ],
       "port": 8010
+    },
+    {
+      "name": "astro",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "astro",
+        "preview",
+        "--port",
+        "4321"
+      ],
+      "cwd": "web",
+      "port": 4321
     }
   ]
 }
