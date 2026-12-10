@@ -43,20 +43,49 @@ Y ahí aparece el conflicto real de esta migración: **las 50 pestañas
 La 3 es la más correcta en Astro y además mejora el diseño actual, pero implica
 reescribir los 5 generadores de Python, no sólo traducir sintaxis.
 
-## Lo que falta para la paridad, medido
+## Estado: paridad alcanzada (10/12/2026)
 
-| Qué | Cuánto hay | Estimado |
+`scripts/a_astro.py` traduce `docs/` a `web/src/content/docs/` en cada build.
+**`docs/` sigue siendo la fuente de verdad** y la editan los generadores de
+siempre; esto es un paso de build, no una migración de una sola vez. Mientras
+los dos sitios convivan, un arreglo de contenido se hace una vez y sale en los
+dos.
+
+| | MkDocs | Astro |
 |---|---|---|
-| Admoniciones a convertir | 152 | 1–2 h (scriptable; MkDocs tiene 12 tipos y Starlight 4, hace falta un mapeo) |
-| **Pestañas** | 50 | **2–4 h** (es el problema de arriba) |
-| Iconos `:material-*:` | 189 | 30 min |
-| `grid cards` | 4 | 30 min |
-| Reescribir los 5 generadores | 1.569 líneas de Python | 3–4 h |
-| Nav de `mkdocs.yml` → sidebar | 40 páginas | 1 h |
-| Diagramas PlantUML y CI | 13 `.puml` + workflow | 2 h |
-| Verificación completa (11 fichas, 6 formatos, el camino, móvil) | — | 2–3 h |
+| Páginas | 40 | **40** |
+| Widgets | 46 | **46** |
+| Bloques JSON | 46 | **46** |
+| Tipos de widget | plan, opciones ×38, camino, armar, ordenar, diagramas, fichas, juego, simulacro | **idéntico** |
 
-**Total: 12 a 18 h de trabajo cuidadoso.** Dos o tres días con foco.
+Verificado en el navegador, no sólo en el build:
+
+- **261 links internos, 0 rotos** (barrido de las 40 páginas).
+- **El camino**: lección completa con los 4 tipos de ejercicio, +90 XP, corona
+  guardada en `localStorage`.
+- **Quiz**: 50/50 contestando con lo declarado en el YAML, igual que MkDocs.
+- **Pestañas**: las 18 agrupaciones, 7 etiquetas en la más larga, una visible
+  por vez, con flechas del teclado.
+- **121 admoniciones** renderizadas como asides de Starlight.
+- Sin desborde horizontal a 375 px.
+
+### Qué resolvió cada choque
+
+| Problema | Solución |
+|---|---|
+| El JSON de los widgets rompe `.mdx` | Todo el contenido sale en `.md` |
+| Las pestañas necesitan un componente, que sólo existe en `.mdx` | HTML propio + `public/pestanas.js`. Sin JS los paneles se ven todos con su etiqueta: el contenido no se pierde |
+| `grid cards` de Material | `<div class="tarjetas">` + CSS grid |
+| `practica.css` usa variables de Material | Se mapean a las de Starlight en `src/styles/astro.css`, sin tocar el archivo compartido |
+| Astro resuelve los `.svg` del markdown como assets de build | El conversor los reescribe a `/public` con el `base` adelante, leído del propio `astro.config.mjs` |
+| Los links `.md` de MkDocs | Reescritos según cómo se sirve la página que los contiene: un `index.md` es su propio directorio y NO lleva `../`; una página normal sí. Confundirlos rompió 34 links en la primera corrida |
+
+### Un bug que esto destapó en el sitio viejo
+
+El barrido de links encontró que la página **Contrarreloj** tiene
+`<a href="quiz/">`, que desde `/practica/juego/` resuelve a
+`/practica/juego/quiz/` y da **404 en el sitio publicado**, no sólo en Astro.
+Arreglado en `scripts/gen_practica.py`, así que se corrige en los dos.
 
 ## Dos cosas que conviene saber antes de decidir
 

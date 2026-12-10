@@ -1,0 +1,182 @@
+[
+  {
+    "label": "Inicio",
+    "link": "/"
+  },
+  {
+    "label": "Plan de estudio",
+    "link": "/plan/"
+  },
+  {
+    "label": "Temas",
+    "items": [
+      {
+        "label": "Todos",
+        "link": "/temas/"
+      },
+      {
+        "label": "Interrupciones",
+        "link": "/temas/interrupciones/"
+      },
+      {
+        "label": "Entrada/Salida",
+        "link": "/temas/entrada-salida/"
+      },
+      {
+        "label": "DMA",
+        "link": "/temas/dma/"
+      },
+      {
+        "label": "Memoria caché",
+        "link": "/temas/memoria-cache/"
+      },
+      {
+        "label": "Segmentación de cauce",
+        "link": "/temas/segmentacion/"
+      },
+      {
+        "label": "Soluciones a la segmentación",
+        "link": "/temas/soluciones-segmentacion/"
+      },
+      {
+        "label": "RISC vs CISC",
+        "link": "/temas/risc-cisc/"
+      },
+      {
+        "label": "Superescalares",
+        "link": "/temas/superescalares/"
+      },
+      {
+        "label": "Paralelismo",
+        "link": "/temas/paralelismo/"
+      },
+      {
+        "label": "Buses",
+        "link": "/temas/buses/"
+      },
+      {
+        "label": "Von Neumann y pila",
+        "link": "/temas/von-neumann-y-pila/"
+      }
+    ]
+  },
+  {
+    "label": "Práctica",
+    "items": [
+      {
+        "label": "Todos",
+        "link": "/practica/"
+      },
+      {
+        "label": "El camino",
+        "link": "/practica/camino/"
+      },
+      {
+        "label": "¿Qué no puede faltar?",
+        "link": "/practica/conceptos/"
+      },
+      {
+        "label": "Contrarreloj",
+        "link": "/practica/juego/"
+      },
+      {
+        "label": "Simulacro cronometrado",
+        "link": "/practica/simulacro/"
+      },
+      {
+        "label": "Fichas de recuperación activa",
+        "link": "/practica/fichas/"
+      },
+      {
+        "label": "Quiz conceptual",
+        "link": "/practica/quiz/"
+      },
+      {
+        "label": "Detectá la afirmación falsa",
+        "link": "/practica/afirmaciones/"
+      },
+      {
+        "label": "Elegí el diagrama correcto",
+        "link": "/practica/diagramas/"
+      }
+    ]
+  },
+  {
+    "label": "Finales",
+    "items": [
+      {
+        "label": "Todos",
+        "link": "/finales/"
+      },
+      {
+        "label": "Frecuencia de temas",
+        "link": "/finales/frecuencia/"
+      },
+      {
+        "label": "Simulacros",
+        "link": "/finales/simulacros/"
+      },
+      {
+        "label": "Banco por tema",
+        "items": [
+          {
+            "label": "Todos",
+            "link": "/finales/por-tema/"
+          },
+          {
+            "label": "Interrupciones",
+            "link": "/finales/temas/interrupciones/"
+          },
+          {
+            "label": "Entrada/Salida",
+            "link": "/finales/temas/entrada-salida/"
+          },
+          {
+            "label": "DMA",
+            "link": "/finales/temas/dma/"
+          },
+          {
+            "label": "Memoria caché",
+            "link": "/finales/temas/memoria-cache/"
+          },
+          {
+            "label": "Segmentación de cauce",
+            "link": "/finales/temas/segmentacion/"
+          },
+          {
+            "label": "Soluciones a la segmentación",
+            "link": "/finales/temas/soluciones-segmentacion/"
+          },
+          {
+            "label": "RISC vs CISC",
+            "link": "/finales/temas/risc-cisc/"
+          },
+          {
+            "label": "Superescalares",
+            "link": "/finales/temas/superescalares/"
+          },
+          {
+            "label": "Paralelismo",
+            "link": "/finales/temas/paralelismo/"
+          },
+          {
+            "label": "Buses",
+            "link": "/finales/temas/buses/"
+          },
+          {
+            "label": "Von Neumann y pila",
+            "link": "/finales/temas/von-neumann-y-pila/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Diagramas",
+    "link": "/diagramas/"
+  },
+  {
+    "label": "TODOs",
+    "link": "/todos/"
+  }
+]

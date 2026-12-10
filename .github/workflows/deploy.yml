@@ -71,8 +71,48 @@ jobs:
       - name: Renderizar diagramas PlantUML a SVG
         run: bash scripts/render_puml.sh
 
-      - name: Build del sitio
+      - name: Build del sitio (MkDocs)
         run: mkdocs build --strict
+
+      # ---- Astro, en /v2 ----------------------------------------------
+      # Los dos sitios comparten el mismo Pages, igual que en
+      # pensamiento-computacional-testing-2026:
+      #   /final-arquitectura-de-computadoras/     → MkDocs
+      #   /final-arquitectura-de-computadoras/v2/  → Astro
+      #
+      # Mientras falte poco para el final, el que se usa para estudiar es el
+      # de MkDocs y NO se toca. Cuando Astro pase a ser el sitio entero: sacar
+      # el '/v2' del base en web/astro.config.mjs, borrar los dos pasos de
+      # MkDocs de arriba y subir web/dist como artefacto único.
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Instalar dependencias de Astro
+        run: npm ci
+        working-directory: web
+
+      # Traduce docs/ (MkDocs) a web/src/content/docs (Starlight) y copia los
+      # SVG ya renderizados a web/public. Tiene que ir DESPUÉS de
+      # render_puml.sh y del build de MkDocs.
+      - name: Convertir el contenido a Starlight
+        run: python scripts/a_astro.py
+
+      - name: Build del sitio (Astro)
+        run: npm run build
+        working-directory: web
+
+      - name: Juntar los dos sitios
+        run: |
+          mkdir -p site/v2
+          cp -r web/dist/. site/v2/
+          test -f site/index.html
+          test -f site/v2/index.html
+          echo "MkDocs: $(find site -maxdepth 1 -name '*.html' | wc -l) en la raíz"
+          echo "Astro:  $(find site/v2 -name '*.html' | wc -l) páginas en /v2"
 
       - name: Subir artefacto de Pages
         uses: actions/upload-pages-artifact@v3
