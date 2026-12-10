@@ -14,7 +14,7 @@ const base = '/final-arquitectura-de-computadoras'
 // Las escenas del motor de animaciones, en el orden del plan de estudio.
 // Cada archivo de public/escenas/ registra una o más escenas; el markdown las
 // usa con <motor-leccion escena="nombre">.
-const ESCENAS = ['memoria-cache', 'interrupciones', 'segmentacion']
+const ESCENAS = ['memoria-cache', 'interrupciones', 'entrada-salida', 'segmentacion']
 
 export default defineConfig({
   site: 'https://maxinunez24.github.io',

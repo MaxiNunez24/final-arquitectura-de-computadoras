@@ -207,6 +207,11 @@ datos**:
 
 ### El DMA frente a las otras 2 técnicas de gestión de E/S
 
+El DMA es la tercera de las tres técnicas, y se entiende por contraste con las
+otras dos: mirá qué hace la CPU en cada una y dónde deja de intervenir.
+
+<motor-leccion escena="es-tres-tecnicas" paso-a-paso></motor-leccion>
+
 ![Comparación de las tres técnicas de gestión de E/S](../diagramas/tecnicas-es.svg)
 
 <p class="fuentes">Fuente: <code>Teorías/03 Arq clase3 EntradaSalida.pdf</code>, fil. 24–28 y 44–52.</p>

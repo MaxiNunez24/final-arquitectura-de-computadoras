@@ -320,6 +320,11 @@ de DMA: [ver la ficha de DMA](dma.md).
 
 ### Las 3 técnicas de gestión de la transferencia
 
+Lo que hay que poder contar es **qué hace la CPU en cada una**. Mirá el lazo de
+espera primero: es el que explica por qué existen las otras dos.
+
+<motor-leccion escena="es-tres-tecnicas" paso-a-paso></motor-leccion>
+
 ![Comparación de las tres técnicas de gestión de E/S](../diagramas/tecnicas-es.svg)
 
 <p class="fuentes">Fuente: <code>Teorías/03 Arq clase3 EntradaSalida.pdf</code>, fil. 10–13 (módulo) y fil. 24–28, 44–52 (técnicas).</p>
