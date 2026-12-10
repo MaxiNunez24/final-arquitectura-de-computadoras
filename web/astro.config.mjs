@@ -3,15 +3,13 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import sidebar from './src/sidebar.json' with { type: 'json' };
 
-// Durante la convivencia, las dos mitades comparten el mismo GitHub Pages,
-// igual que en pensamiento-computacional-testing-2026:
-//   /final-arquitectura-de-computadoras/     → MkDocs (el sitio con el que se
-//                                              estudia hoy; no se toca)
-//   /final-arquitectura-de-computadoras/v2/  → esto
+// Astro es el sitio entero desde el 10/12/2026. Antes convivía con MkDocs en
+// /v2; el último estado con MkDocs quedó en el tag `mkdocs-v1`.
 //
-// Si en algún momento Astro pasa a ser el sitio entero, acá se saca el '/v2'
-// y se cambia el `publish_dir` del workflow. Nada más.
-const base = '/final-arquitectura-de-computadoras/v2';
+// El `base` es el nombre del repo porque GitHub Pages sirve los proyectos en
+// un subdirectorio. Sin él, todos los links y assets apuntarían a la raíz del
+// dominio y darían 404 en producción.
+const base = '/final-arquitectura-de-computadoras'
 
 export default defineConfig({
   site: 'https://maxinunez24.github.io',

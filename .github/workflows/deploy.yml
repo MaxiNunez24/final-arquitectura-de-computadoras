@@ -71,19 +71,13 @@ jobs:
       - name: Renderizar diagramas PlantUML a SVG
         run: bash scripts/render_puml.sh
 
-      - name: Build del sitio (MkDocs)
-        run: mkdocs build --strict
-
-      # ---- Astro, en /v2 ----------------------------------------------
-      # Los dos sitios comparten el mismo Pages, igual que en
-      # pensamiento-computacional-testing-2026:
-      #   /final-arquitectura-de-computadoras/     → MkDocs
-      #   /final-arquitectura-de-computadoras/v2/  → Astro
+      # ---- Astro: es el sitio entero desde el 10/12/2026 ----------------
+      # MkDocs ya no se construye. El último estado con MkDocs publicado está
+      # en el tag `mkdocs-v1`.
       #
-      # Mientras falte poco para el final, el que se usa para estudiar es el
-      # de MkDocs y NO se toca. Cuando Astro pase a ser el sitio entero: sacar
-      # el '/v2' del base en web/astro.config.mjs, borrar los dos pasos de
-      # MkDocs de arriba y subir web/dist como artefacto único.
+      # Python y PlantUML siguen haciendo falta: los generadores escriben
+      # docs/, `a_astro.py` lo traduce a Starlight, y los 13 SVG alimentan el
+      # ejercicio de "elegí el diagrama correcto".
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -105,19 +99,20 @@ jobs:
         run: npm run build
         working-directory: web
 
-      - name: Juntar los dos sitios
+      # Red de seguridad mínima: si el build se vaciara por un error
+      # silencioso, mejor que falle acá y no que publique un sitio en blanco
+      # encima del que funcionaba.
+      - name: Comprobar que el build no salió vacío
         run: |
-          mkdir -p site/v2
-          cp -r web/dist/. site/v2/
-          test -f site/index.html
-          test -f site/v2/index.html
-          echo "MkDocs: $(find site -maxdepth 1 -name '*.html' | wc -l) en la raíz"
-          echo "Astro:  $(find site/v2 -name '*.html' | wc -l) páginas en /v2"
+          test -f web/dist/index.html
+          n=$(find web/dist -name '*.html' | wc -l)
+          echo "$n páginas construidas"
+          test "$n" -ge 35
 
       - name: Subir artefacto de Pages
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: web/dist
 
   deploy:
     needs: build
