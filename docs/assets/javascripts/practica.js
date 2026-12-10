@@ -840,7 +840,7 @@
       var quedan = datos.bloques.filter(function (b) { return !b.vencido; }).length;
       resumen.textContent =
         n + " de " + todas.length + " tareas hechas · " +
-        (quedan ? quedan + " semana(s) por delante" : "se terminó el plan");
+        (quedan ? quedan + " bloque(s) por delante" : "se terminó el plan");
     }
 
     function pintar() {
@@ -860,7 +860,7 @@
 
         if (b.actual) {
           card.appendChild(
-            el("p", "pract-veredicto pract-veredicto--medio", "Es esta semana.")
+            el("p", "pract-veredicto pract-veredicto--medio", "Es ahora.")
           );
         }
 
@@ -882,7 +882,7 @@
             guardar(estadoClave, hechas);
             lab.classList.toggle("pract-clave--ok", chk.checked);
             hechasBloque += chk.checked ? 1 : -1;
-            marcador.textContent = hechasBloque + " de " + b.tareas.length + " de la semana";
+            marcador.textContent = hechasBloque + " de " + b.tareas.length + " de este bloque";
             refrescar();
           });
 
@@ -901,12 +901,12 @@
           card.appendChild(lab);
         });
 
-        marcador.textContent = hechasBloque + " de " + (b.tareas || []).length + " de la semana";
+        marcador.textContent = hechasBloque + " de " + (b.tareas || []).length + " de este bloque";
         card.appendChild(marcador);
 
         if (b.metas && b.metas.length) {
           var m = el("div", "pract-rubrica");
-          m.appendChild(el("p", "pract-rubrica__tit", "Metas de la semana"));
+          m.appendChild(el("p", "pract-rubrica__tit", "Metas de este bloque"));
           b.metas.forEach(function (x) {
             m.appendChild(el("p", "pract-op__exp", "· " + x));
           });

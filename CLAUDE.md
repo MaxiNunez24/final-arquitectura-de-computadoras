@@ -8,36 +8,36 @@ Sitio MkDocs Material para estudiar el **final de Arquitectura de Computadoras**
 (UNLP). El material fuente vive en `./fuentes/` y **no está versionado**
 (está en `.gitignore`: son PDFs pesados y material de cátedra).
 
-**Fecha del final: 2º llamado de diciembre, DEDUCIDA (ver aviso).** Se lee
+**Fecha del final: miércoles 16/12/2026, 10:00, Aula 5. CONFIRMADA.** Se lee
 principalmente desde el celular → el diseño es mobile-first y eso no es
 negociable.
 
-!!! danger "Va al 2º llamado de diciembre. La fecha es deducida, no publicada"
-    Actualizado el **22/11/2026**. `data/plan.yml` tiene
-    `meta.final: 2026-12-16` y `meta.fecha_confirmada: false`.
+!!! danger "Quedan 6 días: el plan está en modo examen"
+    Actualizado el **10/12/2026**. `data/plan.yml` tiene
+    `meta.final: 2026-12-16` y **`fecha_confirmada: true`**.
 
-    **Lo confirmado:**
+    **La cátedra publicó la mesa el 8/12** en
+    `weblidi.info.unlp.edu.ar/catedras/arquitectura/`, bajo «Mesa siguiente»:
+    *Día: Miércoles 16 de Diciembre · Horario: 10:00 h · Aula: 5*. Coincide con
+    la fecha que se había deducido del calendario de la facultad en noviembre.
 
-    | Dato | Fuente |
-    |---|---|
-    | 2º llamado de diciembre: semana del **14/12 al 19/12** | Calendario de la facultad |
-    | Inscripción al 2º llamado: **07/12 al 13/12** | Calendario de la facultad |
-    | *«Los alumnos podrán rendir la misma asignatura SOLO en uno de los dos llamados»* | Calendario de la facultad, textual |
-    | Única mesa publicada: **1º llamado, miércoles 02/12, 10:00 h, Aula 5** | `weblidi.info.unlp.edu.ar/catedras/arquitectura/`, act. 2026-11-21 |
+    **La inscripción al 2º llamado cerraba el 13/12.** Si esto se lee después
+    de esa fecha, ya no hay nada que hacer al respecto.
 
-    **Lo deducido:** la cátedra toma los finales los **miércoles a las 10:00 en
-    el Aula 5** —es su día y su aula de teoría, y el 02/12 es miércoles—. El
-    único miércoles de la semana del 2º llamado es el **16/12**. La cátedra
-    **todavía no publicó esa mesa**: sólo muestra «Mesa siguiente» con la del
-    1º llamado.
+    **El plan se reescaló de 24 días a 6** y cambió de forma: los bloques ya no
+    son semanas sino días, y dos duran un solo día. Reparto por peso en el
+    banco, que es lo que decide qué se recorta si falta tiempo:
 
-    **Cuando la publiquen:** corregir `meta.final`, poner
-    `fecha_confirmada: true` y correr `python3 scripts/gen_plan.py`. El
-    calendario entero y la portada se recalculan solos.
+    | Bloque | Cuándo | Qué | Peso |
+    |---|---|---|---|
+    | D1 | jue 10 – vie 11 | caché, interrupciones, E/S, DMA | **48 %** |
+    | D2 | sáb 12 | segmentación, soluciones, superescalares | 28 % |
+    | D3 | dom 13 | paralelismo, buses, RISC, von Neumann | 24 % |
+    | D4 | lun 14 – mar 15 | un simulacro y el repaso por errores | — |
 
-    **El plan se reescaló de 28 a 24 días** (7 + 6 + 6 + 5). No alcanza con
-    cambiar la fecha: los bloques declaran `desde`/`hasta` en días antes del
-    final, y los viejos empezaban 4 días en el pasado.
+    **La rutina por tema bajó de 1 h 40 a 1 h.** Se recortaron los chips y 15
+    min de lectura; **no** se tocaron escribir a mano ni corregirse con la
+    rúbrica, que es lo único que entrena lo que se evalúa.
 
 !!! warning "Mirá el reloj, no las notas viejas"
     El plan de estudio se armó una vez sobre una fecha **supuesta**, sacada de
@@ -46,7 +46,12 @@ negociable.
     fechas: `date`.
 
     `scripts/gen_plan.py` **aborta** en dos casos: si `meta.final` ya pasó, y
-    si el bloque más temprano arranca antes de hoy. El segundo chequeo recién
+    si el bloque más temprano arranca antes de hoy. Desde el **10/12/2026** el
+    generador también escribe los bloques de un solo día con una sola fecha
+    («12/12», no «12/12 al 12/12»), dice «bloque» en vez de «semana» —en la
+    página y en el widget— y respeta `primero: true` en una tarea `extra`, que
+    la pone al principio del bloque. Lo último hizo falta para la inscripción:
+    es una tarea con fecha de cierre y quedaba última, detrás de cuatro temas. El segundo chequeo recién
     existe desde el **22/11/2026**: este archivo venía afirmando que estaba y
     en realidad no, así que un plan de 28 días sobre 24 disponibles pasaba
     limpio y publicaba una semana 1 ya vencida.

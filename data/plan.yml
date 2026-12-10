@@ -23,60 +23,60 @@
 # =============================================================================
 
 meta:
-  # ⚠️ SEGUNDO LLAMADO DE DICIEMBRE. La fecha es DEDUCIDA, no publicada.
-  #
-  # Qué está confirmado (22/11/2026):
-  #   · Calendario de la facultad: el 2º llamado de diciembre cae en la semana
-  #     del 14/12 al 19/12, y la inscripción va del 07/12 al 13/12.
-  #   · Sitio de la cátedra: la única mesa publicada es la del 1º llamado,
-  #     "Miércoles 02 de Diciembre, 10:00 h, Aula 5".
-  #
-  # Qué se dedujo: la cátedra toma los finales los MIÉRCOLES a las 10:00 en el
-  # Aula 5 (es su día y su aula de teoría, y el 02/12 es miércoles). El único
-  # miércoles de la semana del 2º llamado es el 16/12. De ahí sale esta fecha.
-  #
-  # Mientras `fecha_confirmada` sea false el sitio muestra el aviso amarillo.
-  # Cuando la cátedra publique la mesa: corregir acá y correr gen_plan.py.
+  # CONFIRMADO POR LA CÁTEDRA el 8/12/2026.
+  # weblidi.info.unlp.edu.ar/catedras/arquitectura/ publica en "Mesa siguiente":
+  #   Día: Miércoles 16 de Diciembre · Horario: 10:00 h · Aula: 5
+  # Coincide con la fecha que se había deducido del calendario de la facultad.
   final: "2026-12-16"
   hora: "10:00"
   aula: "5"
-  fecha_confirmada: false
-  # 24 días por delante y ~36 h de trabajo real (11 temas × 1 h 40, 3 simulacros
-  # con su corrección, y 15 min diarios de fichas). Con 2 h entre semana y 3 a 4
-  # el fin de semana sobran unas 19 h: el plan entra con margen para perder días.
-  horas_por_dia: "2 h"
-  horas_finde: "3 a 4 h"
+  fecha_confirmada: true
+  # ---------------------------------------------------------------------------
+  # PLAN DE 6 DÍAS. Reescalado el 10/12/2026, con la mesa encima.
+  # ---------------------------------------------------------------------------
+  # El trabajo real son ~17 h 30: los 11 temas con la rutina corta (~1 h cada
+  # uno, von Neumann el doble porque su ficha mide 8.500 palabras contra las
+  # ~4.300 del resto), un simulacro completo con su corrección, y el repaso
+  # final. Sobre 6 días da 3 h por día, 4 a 5 el fin de semana.
+  #
+  # Ya NO hay margen para perder días. Si se pierde uno, lo que se saltea es un
+  # tema del bloque de menor peso (el del domingo), no el simulacro.
+  horas_por_dia: "3 h"
+  horas_finde: "4 a 5 h"
 
 # La rutina que se repite en CADA tema. El orden importa: las preguntas van
 # ANTES que la ficha, y la teoría al final y sólo como parche.
+#
+# VERSIÓN CORTA, de 1 h. La de 1 h 40 era para un plan de cuatro semanas; con
+# seis días no entra. Lo que se recortó es lo que se puede recortar: los chips
+# (reconocer conceptos sueltos) y diez minutos de lectura. Lo que NO se tocó es
+# escribir a mano y corregirse con la rúbrica, porque es lo único que entrena
+# exactamente lo que se evalúa.
 rutina:
   - paso: "Leé los enunciados reales del tema en el banco"
-    minutos: 5
+    minutos: 3
     detalle: >-
       No para contestarlos: para saber qué te van a pedir. Vas a leer distinto
       sabiendo que el enunciado dice «esquematice la estructura interna del PIC».
   - paso: "Leé la ficha, parando en cada «Comprobación rápida»"
-    minutos: 40
-    detalle: >-
-      Los checkpoints están puestos justo donde se pierde el concepto. Si fallás
-      uno, releé esa sección antes de seguir: es más barato ahí que en la hoja.
-  - paso: "Armá la respuesta con los chips"
-    minutos: 10
-    detalle: >-
-      En «¿Qué no puede faltar?», filtrado por el tema. Sirve para fijar qué
-      conceptos entran antes de tener que producirlos de memoria.
-  - paso: "Cerrá todo y escribí UNA respuesta a mano"
     minutos: 25
     detalle: >-
+      Rápido, pero parando en los checkpoints: están puestos justo donde se
+      pierde el concepto. Si fallás uno, releé ESA sección y seguí. A esta
+      altura no hay tiempo de releer fichas enteras.
+  - paso: "Cerrá todo y escribí UNA respuesta a mano"
+    minutos: 20
+    detalle: >-
       Sin material, sin buscar nada, cronometrado. Éste es el paso que cuenta y
-      es el primero que se cae cuando falta tiempo. Defendelo.
+      es el primero que se cae cuando falta tiempo. Defendelo: es literalmente
+      lo que vas a hacer el miércoles.
   - paso: "Corregite con la rúbrica"
-    minutos: 10
+    minutos: 7
     detalle: >-
       Tildá punto por punto lo que sí escribiste. Lo que quedó sin tildar es tu
-      lista de repaso, y casi nunca es lo que esperabas.
+      lista de repaso del martes, y casi nunca es lo que esperabas.
   - paso: "Quiz y afirmaciones falsas del tema"
-    minutos: 10
+    minutos: 5
     detalle: "Para pescar lo que no sabías que no sabías."
 
 # Lo que se hace TODOS los días, aparte del bloque de la semana.
@@ -84,8 +84,8 @@ diario:
   - titulo: "Fichas de recuperación activa"
     minutos: 15
     detalle: >-
-      De los temas ya vistos, no del de hoy. Es lo que evita que lo de la semana
-      1 se borre para la semana 4.
+      De los temas que ya viste, no del de hoy. Es lo que evita que lo del
+      jueves se te haya borrado para el martes.
     enlace: "practica/fichas/"
   - titulo: "Una lección de El camino"
     minutos: 10
@@ -97,123 +97,117 @@ diario:
 
 bloques:
 
-  - id: S1
-    desde: 24
-    hasta: 18
-    titulo: "Semana 1 — Los cuatro más tomados"
+  - id: D1
+    desde: 6
+    hasta: 5
+    titulo: "Jueves y viernes — Los cuatro más tomados"
     porque: >-
-      Caché, interrupciones, E/S y DMA suman casi la mitad del banco. Van
-      primero porque son los que más veces vas a necesitar y porque así tienen
-      tres semanas para decantar. Un tema por día, con dos días de aire.
+      Caché, interrupciones, E/S y DMA son el 48 % del banco. Si el miércoles
+      sólo te entraran cuatro temas, querés que sean éstos. Van primero y en
+      días hábiles porque son dos por día y entran en tres horas: caché e
+      interrupciones el jueves, E/S y DMA el viernes, que es la ficha más corta
+      de las once.
     temas: [memoria-cache, interrupciones, entrada-salida, dma]
     extra:
-      - titulo: "NO te inscribas al 1º llamado (se cierra el 29/11)"
+      - titulo: "INSCRIBIRME — la ventana cierra el domingo 13/12"
+        primero: true
         detalle: >-
-          La inscripción al 1º llamado —la mesa del miércoles 02/12— está
-          abierta hasta el 29/11, y el calendario dice que se puede rendir la
-          misma asignatura SOLO en uno de los dos llamados. Si el plan es ir al
-          2º, dejá pasar esta inscripción. Si tenés dudas de si anotarse y no
-          presentarse quema el llamado, preguntá en Alumnos antes del 29.
+          Si todavía no lo hiciste, es lo primero del plan y va HOY. Abrió el
+          07/12 y cierra el 13. Es el único punto de esta página que no se
+          arregla estudiando más, y sin él lo demás no sirve de nada.
     metas:
-      - "Los 4 temas leídos con TODOS sus checkpoints contestados bien."
-      - "4 respuestas completas escritas a mano, una por tema, cronometradas."
-      - "El esquema del PIC y la estructura del módulo de E/S dibujados de memoria."
-      - "Quiz de los 4 temas al 100 %."
+      - "INSCRIPCIÓN HECHA. Verificada en Guaraní, no «me parece que sí»."
+      - "Los 4 temas leídos con sus checkpoints contestados."
+      - "4 respuestas a mano, una por tema, cronometradas y corregidas."
+      - "El esquema del PIC y el del módulo de E/S dibujados de memoria."
     aviso: >-
-      No arranques por el simulacro. Esta semana es para construir material
-      propio: cada respuesta escrita a mano es la que vas a repasar en la
-      semana 4.
+      Estos cuatro son los que más veces vas a necesitar y los que más tiempo
+      tienen para decantar. No los apures para «llegar a ver todo»: es mejor
+      tener cuatro temas sólidos y uno flojo que once a medias.
 
-  - id: S2
-    desde: 17
-    hasta: 12
-    titulo: "Semana 2 — El bloque del cauce"
+  - id: D2
+    desde: 4
+    hasta: 4
+    titulo: "Sábado — El bloque del cauce"
     porque: >-
-      Segmentación, sus soluciones y superescalares son un solo hilo: los
-      riesgos no se entienden sin las soluciones, y el superescalar es la
-      evolución de los dos. Es el bloque más pesado del programa y conviene
-      darle una semana entera.
+      Segmentación, sus soluciones y superescalares son un solo hilo y suman el
+      28 % del banco: los riesgos no se entienden sin las soluciones, y el
+      superescalar es la evolución de los dos. Son tres temas en un día, pero es
+      sábado y van juntos, que es como mejor entran.
     temas: [segmentacion, soluciones-segmentacion, superescalares]
     metas:
       - "El cauce de 5 etapas dibujado de memoria con los 3 riesgos marcados."
       - "3 respuestas a mano: los riesgos, las soluciones y las políticas de emisión."
       - "Poder explicar en voz alta de dónde sale el dato en el forwarding LW→SW."
-      - "Las secuencias de estos temas ordenadas sin errores."
     aviso: >-
       El punto que más se pierde: la segmentación NO acelera cada instrucción,
       mejora el throughput. Si no lo escribís con esas palabras, lo perdés.
 
-  - id: S3
-    desde: 11
-    hasta: 6
-    titulo: "Semana 3 — Los que faltan, la inscripción y el primer simulacro"
+  - id: D3
+    desde: 3
+    hasta: 3
+    titulo: "Domingo — Los cuatro que faltan"
     porque: >-
-      Paralelismo, buses, RISC y von Neumann completan el programa. Son cuatro
-      temas en seis días, pero tres tienen fichas cortas; el pesado es von
-      Neumann, que creció con la clase 1. A mitad de bloque entra el primer
-      simulacro: con los 11 temas vistos, es el momento de descubrir si el
-      problema va a ser de tiempo. Y en el medio cae la inscripción.
+      Paralelismo, buses, RISC y von Neumann cierran el programa. Son cuatro en
+      un día, pero tres tienen las fichas más cortas del sitio y es el bloque de
+      menor peso del banco (24 %). Si el plan se atrasa, ES ACÁ donde se recorta
+      —nunca en el simulacro del lunes—.
     temas: [paralelismo, buses, risc-cisc, von-neumann-y-pila]
-    extra:
-      - titulo: "INSCRIBIRME al 2º llamado — del 07/12 al 13/12"
-        detalle: >-
-          Sin esto no hay examen. La ventana abre el lunes 07/12 y cierra el
-          domingo 13/12, tres días antes de la mesa. Hacelo el primer día y
-          sacate el tema de encima: es el único punto del plan que no se puede
-          recuperar estudiando más.
-      - titulo: "Primer simulacro completo, 3 horas, a mano"
-        detalle: >-
-          Elegí uno del banco. No importa el puntaje: importa si llegás a
-          contestar los 5 puntos. Corregilo con las rúbricas y anotá los huecos.
-        enlace: "practica/simulacro/"
     metas:
       - "Los 11 temas con al menos una respuesta escrita a mano."
-      - "INSCRIPCIÓN HECHA. Sin esto, lo demás no sirve."
-      - "Primer simulacro entregado dentro de las 3 horas y corregido."
-      - "Lista escrita de los huecos que dejó el simulacro."
+      - "La taxonomía de Flynn y la jerarquía de buses dibujadas de memoria."
+      - "Las características RISC vs CISC enumeradas sin mirar."
     aviso: >-
-      Von Neumann y pila dejó de ser el tema flojo: apareció la clase 1 del
-      sitio oficial (131 filminas) y ahora pila, subrutinas, pasaje de
-      parámetros y anidamiento salen de cátedra. Lo único que sigue viniendo de
-      resúmenes son la palabra «cabecera» y los registros de base y límite.
+      Von Neumann tiene la ficha más larga del sitio (8.500 palabras, el doble
+      que cualquier otra) porque absorbió la clase 1 entera. Con un día de por
+      medio NO la leas completa: andá a pila, subrutinas, pasaje de parámetros y
+      máquinas de N direcciones, que es lo que aparece en los finales. Ciclo de
+      instrucción, decisiones de diseño, endianness y modos de direccionamiento
+      son material nuevo de la clase 1 y no figuran en el banco: pasalos por
+      arriba y volvé el martes si sobra tiempo.
 
-  - id: S4
-    desde: 5
+  - id: D4
+    desde: 2
     hasta: 1
-    titulo: "Semana 4 — Sólo simulacros y errores"
+    titulo: "Lunes y martes — El simulacro y los errores"
     porque: >-
-      Nada nuevo. Estos cinco días comprueban que podés escribir 5 puntos en 3
-      horas, que es lo que realmente se evalúa. Dos simulacros más —en días
-      distintos— y el resto del tiempo repasando SOLAMENTE lo que falló.
+      Nada nuevo. Estos dos días comprueban que podés escribir 5 puntos en 3
+      horas, que es lo que realmente se evalúa. UN simulacro completo el lunes
+      —no dos: el martes hace más falta para tapar lo que el simulacro
+      destape— y el martes sólo lo que falló.
     temas: []
     extra:
-      - titulo: "Dos simulacros completos más, en días distintos"
+      - titulo: "Lunes: un simulacro completo, 3 horas reloj, a mano"
         detalle: >-
-          A mano, con reloj, sin material. Usá finales que no hayas hecho.
+          Elegí uno del banco y hacelo en serio: sin material, con reloj, en
+          hoja. No importa el puntaje, importa si llegás a contestar los 5
+          puntos. Después corregilo con las rúbricas y anotá los huecos.
         enlace: "practica/simulacro/"
-      - titulo: "Repaso dirigido por errores"
+      - titulo: "Martes: repaso dirigido SÓLO por errores"
         detalle: >-
-          Sólo los puntos que las rúbricas dejaron sin tildar. No abras un tema
-          que salió bien: a esta altura eso es ansiedad disfrazada de estudio.
-      - titulo: "Una vuelta completa de fichas de recuperación activa"
+          Los puntos que la rúbrica dejó sin tildar, y nada más. No abras un
+          tema que salió bien: a esta altura eso es ansiedad disfrazada de
+          estudio.
+      - titulo: "Martes: una vuelta de fichas de recuperación activa"
         detalle: >-
-          Los 44 enunciados del banco, de memoria. Es el repaso más eficiente
-          que hay a esta altura.
+          Los 44 enunciados del banco, de memoria, sin escribir la respuesta
+          entera: sólo decir en voz alta qué tiene que aparecer. Es el repaso
+          más eficiente que hay a esta altura.
         enlace: "practica/fichas/"
     metas:
-      - "3 simulacros completos hechos en total, los 5 puntos contestados."
+      - "Simulacro completo entregado dentro de las 3 horas y corregido."
       - "Hoja única con los errores recurrentes."
-      - "Las 44 fichas en el cajón «la sabía»."
+      - "Las 44 fichas pasadas al menos una vez."
     aviso: >-
-      El día anterior: cerrá la carpeta temprano. Dormir bien rinde más que la
-      última hora de repaso.
+      El martes cerrá la carpeta temprano. Dormir bien rinde más que la última
+      hora de repaso, y el examen es a las 10 de la mañana.
 
-# Qué NO hacer. En un mes se pueden cometer errores que en una semana no.
+# Qué NO hacer. Con seis días, cada uno de éstos cuesta un tema entero.
 no_hacer:
+  - "No abras el Stallings. Es el texto base de la cátedra, pero son 823 páginas y el final se toma de las filminas. Lo poco que el sitio tomó del libro —temporización asíncrona, SCSI y los modos de direccionamiento— ya está en las fichas y marcado como tal. Abrirlo ahora es cambiar seis horas de estudio dirigido por seis horas de lectura."
   - "No releas las teorías completas. Son 12 PDFs de ~50 filminas. Las fichas ya son esa condensación con la cita al pie; la teoría se abre sólo para el punto que falló."
-  - "No dejes «escribir a mano» para la última semana. Es el error que hunde este plan: entendés leyendo y no podés redactar."
-  - "No estudies los TODOs como si fueran tuyos. Quedan tres huecos reales: el Intel Core i7 (ninguna fuente lo desarrolla, ni siquiera Stallings, que es de 2006), el ejemplo numérico de DMA y el protocolo de SCSI. Si caen, se contesta lo que sí está y se aclara el límite."
-  - "No dejes la inscripción para el 13/12. La ventana abre el 07/12 y es lo único de esta lista que no se arregla estudiando más."
-  - "No confundas el juego con estudiar. Contrarreloj y el quiz entrenan reconocer; el examen te pide producir. Sirven de entrada en calor, no de reemplazo."
-  - "No hagas los 3 simulacros la misma semana que leés temas nuevos. Se pisan y ninguno rinde."
-  - "No arranques un tema nuevo en la semana 4."
+  - "No dejes «escribir a mano» para el final. Es el error que hunde este plan: entendés leyendo y no podés redactar. Si un día tenés que elegir, salteá la lectura y escribí igual."
+  - "No estudies los TODOs como si fueran tuyos. Quedan tres huecos reales: el Intel Core i7 (ninguna fuente lo desarrolla), el ejemplo numérico de DMA y el protocolo de SCSI. Si caen, se contesta lo que sí está y se aclara el límite."
+  - "No confundas el juego con estudiar. El camino y el quiz entrenan reconocer; el examen te pide producir. A seis días son entrada en calor, no reemplazo."
+  - "No hagas dos simulacros. El segundo te come el martes, que es el día que tapa lo que el primero destape."
+  - "No arranques un tema nuevo el martes."

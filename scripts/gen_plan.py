@@ -60,6 +60,15 @@ def corto(f: dt.date) -> str:
     return f"{f.day}/{f.month}"
 
 
+def rango(ini: dt.date, fin: dt.date, union: str = " al ") -> str:
+    """Un bloque de un solo día se escribe una sola vez, no «12/12 al 12/12».
+
+    Hace falta desde que los bloques dejaron de ser semanas: con el plan de 6
+    días hay dos que duran un día.
+    """
+    return corto(ini) if ini == fin else corto(ini) + union + corto(fin)
+
+
 def main() -> int:
     plan = cargar("plan.yml")
     banco = cargar("banco-finales.yml")
@@ -131,16 +140,24 @@ def main() -> int:
                            "chips → respuesta a mano → rúbrica → quiz.",
                 "enlace": f"../temas/{slug}/",
             })
+        # Las `extra` van después de los temas, salvo las marcadas con
+        # `primero: true`. Hizo falta para la inscripción al final: es una
+        # tarea con fecha de cierre, y ofrecerla al final de la lista de un
+        # bloque de cuatro temas es ofrecerla cuando ya venció.
         for e in b.get("extra") or []:
-            tareas.append({
+            tarea = {
                 "titulo": e["titulo"],
                 "detalle": " ".join(e["detalle"].split()),
                 "enlace": f"../{e['enlace']}" if e.get("enlace") else "",
-            })
+            }
+            if e.get("primero"):
+                tareas.insert(0, tarea)
+            else:
+                tareas.append(tarea)
 
         bloques.append({
             "id": b["id"],
-            "rango": f"{corto(ini)} al {corto(fin)}",
+            "rango": rango(ini, fin),
             "titulo": b["titulo"],
             "porque": " ".join(b["porque"].split()),
             "tareas": tareas,
@@ -152,7 +169,7 @@ def main() -> int:
 
         nombres = ", ".join(temas[s] for s in (b.get("temas") or [])) or "—"
         filas.append(
-            f"| **{corto(ini)} – {corto(fin)}** | {b['titulo'].split('—')[0].strip()} "
+            f"| **{rango(ini, fin, ' – ')}** | {b['titulo'].split('—')[0].strip()} "
             f"| {nombres} | {pct:.0f} % |"
         )
 
@@ -180,11 +197,11 @@ def main() -> int:
         aviso_fecha,
         '!!! tip "Cómo usar esta página"\n'
         "    Tildá las tareas a medida que las hacés: **se guardan en este "
-        "dispositivo**. La semana en curso aparece resaltada y las que ya "
+        "dispositivo**. El bloque en curso aparece resaltado y los que ya "
         f"pasaron se atenúan. Dedicación: **{meta['horas_por_dia']} por día** "
         f"entre semana, **{meta['horas_finde']} el fin de semana**.\n",
         "## De un vistazo\n",
-        "| Semana | Foco | Temas | Peso en el banco |",
+        "| Cuándo | Foco | Temas | Peso en el banco |",
         "|---|---|---|---:|",
         *filas,
         "",
@@ -192,7 +209,7 @@ def main() -> int:
         "    El **orden de los temas no es criterio propio**: sale de la "
         "[tabla de frecuencia](finales/frecuencia.md), que cuenta apariciones "
         "reales en los finales relevados. Lo que más se tomó va primero, con "
-        "más semanas por delante para que decante.\n\n"
+        "más días por delante para que decante.\n\n"
         "    **Las horas sí son una estimación**, hecha sobre el tamaño de cada "
         "ficha más el tiempo de escribir a mano y corregir.\n",
         "## La rutina de cada tema\n",
@@ -227,7 +244,7 @@ def main() -> int:
         )
     cuerpo.append("")
 
-    cuerpo.append("## Semana por semana\n")
+    cuerpo.append("## Día por día\n")
     cuerpo.append(
         f'<div class="pract" data-tipo="plan" data-datos="d-plan"></div>\n'
         f'<script type="application/json" id="d-plan">{crudo}</script>\n'
