@@ -270,6 +270,13 @@ Además tiene los registros **INT0…INT7**, con el vector de cada interrupción
 
 ### Estructura y conexionado del PIC
 
+*«Esquematice la estructura interna del PIC»* es de los enunciados que más
+aparecen. Mirá primero el diálogo completo —de dónde sale el pedido hasta que
+la CPU encuentra el servicio—, que es lo que hay que poder contar, y después
+quedate con el esquema para copiarlo.
+
+<motor-leccion escena="pic-dialogo" paso-a-paso></motor-leccion>
+
 ![Interrupciones vectorizadas con el PIC](../diagramas/pic.svg)
 
 <p class="fuentes">Fuente: <code>Teorías/02 Arq clase2 Interrupciones.pdf</code>, fil. 22–23, 26–27 (ciclo) y fil. 33–36, 43–45 (PIC), más <code>Prácticas/Practica 3 - Interrupciones por Hardware - Resolución - AC25.pdf</code>, p. 1–2 (funciones y direcciones de los registros).</p>

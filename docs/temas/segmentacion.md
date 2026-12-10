@@ -382,6 +382,24 @@ La clase 4 muestra la solución elemental —**parar el cauce**— para los tres
   **3 ciclos** para esperar a tener disponible el dato de `LW R1,100(R2)`. Se
   considera que la **escritura W de LW se hace en el primer medio ciclo** y se
   puede **leer por ADD en el segundo semiciclo**.
+
+    !!! warning "Las filminas dicen 3 acá y 2 en la clase 5"
+        Verificado en los PDF originales el 10/12/2026. Con la **misma
+        justificación del medio ciclo**, las dos clases dan números distintos
+        para el mismo ejemplo:
+
+        - **Clase 4, fil. 62:** *«Se retrasa la decodificación D de la
+          instrucción ADD R3,R1,R4 **3 ciclos**»*.
+        - **Clase 5, fil. 10:** *«…entonces agregando **2 ciclos de parada**,
+          como se muestra…»* —y es la que trae el cronograma dibujado—.
+
+        **No es un error de transcripción del sitio: está así en la cátedra.**
+        Si el enunciado pide contar ciclos de parada, conviene escribir el
+        razonamiento —W escribe en el primer medio ciclo, D lee en el segundo—
+        y no sólo el número, que es lo que las dos clases comparten.
+
+        Por eso la animación de arriba **no anima este ejemplo**: anima el
+        forwarding de `LW` → `SW`, que las filminas dan sin contradicción.
 - **Dependencia de control:** se retrasan **3 ciclos** la próxima instrucción,
   hasta que se resuelva el cálculo de la instrucción de salto.
 
@@ -393,6 +411,11 @@ Las soluciones más elaboradas están en la clase 5:
 ## Diagrama
 
 ### Cauce de 5 etapas del nanoMIPS con los 3 tipos de riesgo
+
+Es el diagrama que hay que poder dibujar de memoria. Mirá primero cómo se
+solapan las instrucciones y de dónde sale el dato en el adelantamiento:
+
+<motor-leccion escena="cauce-nanomips" paso-a-paso></motor-leccion>
 
 ![Cauce de 5 etapas del nanoMIPS y los tres tipos de riesgo](../diagramas/cauce-nanomips.svg)
 
