@@ -100,6 +100,7 @@ nav:
   - Inicio: index.md
   - Plan de estudio: plan.md
   - Audiolibro: audio.md
+  - Videos: video.md
   - Qué leer de Stallings: stallings.md
   - Temas:
       - temas/index.md

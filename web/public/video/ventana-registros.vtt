@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.400
+La ventana de registros consiste en asignarle a cada subrutina un banco de registros propio, partido en cuatro.
+
+2
+00:00:07.400 --> 00:00:23.533
+Erre cero a erre siete son los datos globales. Erre ocho a erre quince, los parámetros que la subrutina recibió. Erre dieciséis a erre veintitrés, sus variables locales. Y erre veinticuatro a erre treinta y uno, los argumentos que va a pasar.
+
+3
+00:00:24.033 --> 00:00:31.767
+Los registros erre ocho a erre treinta y uno son los accesibles por la subrutina. Los globales los ve todo el mundo.
+
+4
+00:00:32.067 --> 00:00:37.867
+Ahora la subrutina j llama a otra, la j más uno. Mirá dónde cae su banco de parámetros.
+
+5
+00:00:39.267 --> 00:00:51.400
+Los registros de argumentos a pasar del nivel j y los de parámetros recibidos del nivel j más uno son físicamente los mismos. No se copia nada: son el mismo hardware con dos nombres.
+
+6
+00:00:52.000 --> 00:00:59.267
+En cambio los registros locales sí son físicamente distintos para cada subrutina, y sólo accesibles por ella.
+
+7
+00:00:59.267 --> 00:01:04.733
+Una pregunta: cuando j le pasa un argumento a j más uno, ¿qué pasa en el hardware?
+
+8
+00:01:05.233 --> 00:01:13.233
+Y todo esto se implementa con un buffer circular: las ventanas se solapan de a pares y, cuando se acaban, dan la vuelta.
+
+9
+00:01:13.833 --> 00:01:21.167
+Si no se copia nada, el pasaje de parámetros entre subrutinas sale gratis. Ése es el punto de toda la ventana.

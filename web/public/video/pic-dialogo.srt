@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:08,800
+La CPU tiene UNA sola entrada de pedido de interrupción, y hay varios periféricos que piden atención. Alguien tiene que ordenar eso.
+
+2
+00:00:09,400 --> 00:00:14,867
+Ése es el PIC: genera el vector, administra prioridades y habilita interrupciones.
+
+3
+00:00:16,667 --> 00:00:23,000
+El IRR contiene los pedidos de los periféricos, e indica con bit en 1. Acá pidió el de la INT0.
+
+4
+00:00:23,900 --> 00:00:31,367
+El IMR enmascara CON 1. Este valor —FEh— tiene el bit 0 en cero: deja pasar sólo la INT0 y tapa las otras siete.
+
+5
+00:00:32,567 --> 00:00:35,967
+El PIC le pide atención a la CPU con la señal IntR.
+
+6
+00:00:36,867 --> 00:00:42,267
+Cuando la CPU está lista, contesta con IntA. Recién entonces el PIC puede hablar.
+
+7
+00:00:42,767 --> 00:00:49,700
+El ISR marca cuál está EN SERVICIO. Ojo: el IRR guarda los pedidos, el ISR lo que ya se está atendiendo.
+
+8
+00:00:51,200 --> 00:00:58,800
+El PIC pone el número de interrupción en el bus de datos. La CPU lo lee y busca en memoria el vector del servicio.

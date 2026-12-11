@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.867
+Toda instrucción pasa por las mismas 5 fases: Búsqueda, Decodificación, Ejecución, Memoria y Escritura.
+
+2
+00:00:06.867 --> 00:00:16.267
+La LW tarda sus 5 ciclos igual que antes. La segmentación no acelera una instrucción: lo que mejora es cuántas terminan por unidad de tiempo.
+
+3
+00:00:17.617 --> 00:00:23.817
+La SW arranca en el ciclo 2, apenas la LW libera la unidad de búsqueda. Ése es el throughput.
+
+4
+00:00:25.317 --> 00:00:33.783
+Las dos usan R1. La SW lo necesita en su etapa M, pero la LW recién lo escribe en el registro en su etapa W, que viene después.
+
+5
+00:00:34.383 --> 00:00:41.583
+Pero el dato YA está disponible a la salida de la etapa M de la LW, aunque todavía no se haya cargado en R1.

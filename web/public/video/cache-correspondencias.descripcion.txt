@@ -1,0 +1,10 @@
+Las 3 correspondencias de caché
+
+
+
+0:00 El problema
+0:06 Correspondencia directa
+0:27 Totalmente asociativa
+0:51 Asociativa por conjuntos (2 vías)
+
+Voz: Piper, es_AR-daniela (datos de OpenSLR 61, CC BY-SA 4.0).

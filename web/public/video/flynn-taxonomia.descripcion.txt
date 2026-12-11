@@ -1,0 +1,11 @@
+La taxonomía de Flynn
+
+
+
+0:00 De qué se trata
+0:10 SISD
+0:22 SIMD
+0:39 MISD
+0:53 MIMD
+
+Voz: Piper, es_AR-daniela (datos de OpenSLR 61, CC BY-SA 4.0).

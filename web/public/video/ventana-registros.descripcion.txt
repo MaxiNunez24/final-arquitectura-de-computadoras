@@ -1,0 +1,9 @@
+La ventana de registros
+
+
+
+0:00 Un banco por subrutina
+0:31 El solapamiento
+1:04 El buffer circular
+
+Voz: Piper, es_AR-daniela (datos de OpenSLR 61, CC BY-SA 4.0).

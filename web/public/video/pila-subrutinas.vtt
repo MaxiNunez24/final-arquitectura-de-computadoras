@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.200
+Apilar y desapilar requieren siempre dos acciones que se ejecutan secuencialmente: un movimiento de datos y una operación del puntero de pila, el ese pe.
+
+2
+00:00:10.200 --> 00:00:17.200
+Y el orden de esas dos acciones NO es el mismo en todos los procesadores. Ésa es la pregunta que se toma.
+
+3
+00:00:17.900 --> 00:00:25.767
+En un Intel, el PUSH primero decrementa el ese pe y después guarda el dato. Primero se hace lugar, después se escribe.
+
+4
+00:00:25.767 --> 00:00:30.967
+Ahora el segundo: PUSH CX. Otra vez, primero baja el ese pe y después escribe.
+
+5
+00:00:32.167 --> 00:00:40.300
+El POP es al revés: primero extrae el dato y después incrementa el ese pe. Y acá viene lo que hace el ejemplo de la clase.
+
+6
+00:00:40.300 --> 00:00:44.633
+La instrucción que sigue es POP AX. Mirá bien qué valor se lleva.
+
+7
+00:00:46.633 --> 00:00:52.700
+POP AX se lleva el dos mil doscientos cuarenta y cuatro, que lo había puesto el PUSH de CX.
+
+8
+00:00:55.200 --> 00:01:04.333
+Los dos registros quedaron intercambiados y la pila volvió a quedar como estaba. Eso es LIFO: lo último que entra es lo primero que sale.
+
+9
+00:01:05.033 --> 00:01:16.167
+Algunos procesadores la administran distinto. En la familia Motorola, el POP primero incrementa el ese pe y después extrae el dato: el orden es el opuesto al de Intel.
+
+10
+00:01:16.767 --> 00:01:25.767
+Pero en las dos familias los datos se almacenan en posiciones decrecientes de memoria. Lo único que cambia es cuándo se toca el ese pe.
+
+11
+00:01:26.467 --> 00:01:35.867
+Y todo esto no es sólo para guardar datos. Cada vez que se ejecuta un CALL se guarda en la pila el valor actual del pe ce, para poder volver.
+
+12
+00:01:37.067 --> 00:01:50.467
+Cuando se ejecuta el RET, el pe ce se carga con ese valor y el programa sigue en la instrucción siguiente al CALL. Por eso las subrutinas se pueden anidar: cada una deja su dirección de vuelta apilada.

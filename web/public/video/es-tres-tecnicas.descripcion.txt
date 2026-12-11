@@ -1,0 +1,9 @@
+Las 3 técnicas de gestión de la E/S
+
+
+
+0:00 1 · Programada con espera
+0:15 2 · Administrada por interrupción
+0:30 3 · DMA
+
+Voz: Piper, es_AR-daniela (datos de OpenSLR 61, CC BY-SA 4.0).

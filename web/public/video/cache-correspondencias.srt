@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:06,133
+La caché entra 4 bloques. La memoria principal tiene millones. ¿Dónde se guarda el bloque 6?
+
+2
+00:00:07,033 --> 00:00:13,367
+La dirección se parte en 3 campos. Los 2 bits del medio dicen la línea: no hay nada que elegir.
+
+3
+00:00:15,567 --> 00:00:20,567
+El bloque 6 sólo puede ir a la línea 2. Simple y barata, pero sin libertad.
+
+4
+00:00:20,567 --> 00:00:27,167
+Si un programa usa el 6 y el 10 alternadamente, cada acceso saca al otro. Las pérdidas son enormes.
+
+5
+00:00:28,367 --> 00:00:33,767
+Ahora son 2 campos. Desaparece el campo que fijaba la posición: ya no hace falta.
+
+6
+00:00:35,067 --> 00:00:40,533
+El bloque va a cualquier línea libre. Libertad absoluta para asignar y reemplazar.
+
+7
+00:00:41,133 --> 00:00:50,533
+El precio: para buscarlo hay que comparar el tag contra TODAS las etiquetas a la vez. Eso pide una memoria asociativa (CAM): compleja y cara.
+
+8
+00:00:51,733 --> 00:00:57,333
+Vuelven los 3 campos, pero el del medio es más chico: con 2 conjuntos alcanza 1 bit.
+
+9
+00:00:59,733 --> 00:01:08,467
+El conjunto es fijo, como en la directa. La línea dentro del conjunto es libre, como en la asociativa. Combina lo mejor de las dos.

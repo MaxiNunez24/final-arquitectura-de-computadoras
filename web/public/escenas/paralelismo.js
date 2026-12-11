@@ -55,20 +55,22 @@
         alto: angosta ? 92 : 100, radio: 14, texto: "", tamano: angosta ? 21 : 26,
         peso: 700, opacidad: 0, relleno: "superficie", color: "texto",
       }),
+      // La referencia de las siglas va ABAJO, pegada a la fuente. Arriba
+      // caía justo sobre la fila de UC y se leía encima de las cajas.
       refs: texto({
-        x: angosta ? 450 : 850, y: angosta ? 232 : 240,
+        x: angosta ? 450 : 850, y: angosta ? 900 : 902,
         texto: "UC unidad de control · EP elemento de proceso · " +
                "UM unidad de memoria · SI secuencia de instrucciones · " +
                "SD secuencia de datos",
         tamano: angosta ? 15 : 19, color: "suave", anchoMax: angosta ? 840 : 1500,
       }),
       nota: texto({
-        x: angosta ? 450 : 850, y: angosta ? 880 : 880, texto: "",
+        x: angosta ? 450 : 850, y: angosta ? 846 : 846, texto: "",
         tamano: angosta ? 19 : 24, color: "acento", peso: 600, opacidad: 0,
         anchoMax: angosta ? 840 : 1500,
       }),
       fuente: texto({
-        x: angosta ? 450 : 850, y: angosta ? 950 : 950,
+        x: angosta ? 450 : 850, y: angosta ? 962 : 962,
         texto: "Teorías/09 Arq clase9 Procesamiento paralelo.pdf, fil. 6, 7, 9, 12, 14 y 15",
         tamano: 16, color: "suave",
       }),

@@ -62,6 +62,7 @@ export default defineConfig({
         // Reproductor del audiolibro: velocidad, capítulos y retomar donde se
         // dejó. Sin él queda el <audio> nativo, que reproduce igual.
         { tag: 'script', attrs: { src: `${base}/audio.js`, defer: true } },
+        { tag: 'script', attrs: { src: `${base}/video.js`, defer: true } },
         // El motor va ANTES que las escenas: con `defer` se ejecutan en orden,
         // y cada escena llama a Motor.registrar() al cargarse.
         { tag: 'script', attrs: { src: `${base}/motor.min.js`, defer: true } },

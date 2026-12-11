@@ -39,3 +39,9 @@ web/.astro/
 # No se versiona: duplicaría las 40 páginas y daría dos fuentes de verdad.
 # (web/src/sidebar.json SÍ se versiona: sin él `astro build` ni arranca.)
 web/src/content/docs/
+
+# Caché de la voz de los videos: son los WAV por frase que deja
+# motor-animaciones al narrar. Se regeneran solos y pesan más que los
+# propios videos. Los .mp4/.srt/.vtt SÍ se versionan: son lo que publica
+# GitHub Pages y lo que se mira desde el celular.
+web/public/video/.voz/

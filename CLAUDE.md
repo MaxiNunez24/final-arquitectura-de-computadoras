@@ -645,6 +645,44 @@ Detalles que conviene no deshacer:
 - Los MP3 son **32 kbps mono**: ~48 MB en total. A más bitrate el repo se va de
   escala sin que una voz sintética suene mejor.
 
+### Los videos (`scripts/gen_videos.py`)
+
+Las mismas animaciones de las fichas, **grabadas y narradas**, para mirar
+sin tocar nada. Agregado el 11/12/2026.
+
+Cómo funciona: el generador escribe una **página suelta por escena** en
+`web/public/video/<escena>.html` —con el atributo `video`, que hace que
+las preguntas no pausen— y después corre
+`node herramientas/video.js` de `motor-animaciones`, que la graba cuadro
+por cuadro y narra con Piper. Salen el `.mp4`, el `.srt`, el `.vtt` y un
+`.descripcion.txt` con los capítulos. Con eso, `pagina()` escribe
+`docs/video.md`.
+
+| | Dónde |
+|---|---|
+| Páginas de render, mp4, subtítulos | `web/public/video/` — **versionados** (menos `.voz/`) |
+| Saltos por capítulo | `web/public/video.js` + la sección «Los videos» de `astro.css` |
+| Página con todo junto | `docs/video.md` — **generada**, no editar |
+
+!!! danger "El render necesita el dev server andando"
+    `video.js` de `motor-animaciones` carga la página por **HTTP**, no por
+    `file://`: con una ruta absoluta le pone `http://localhost:4173/`
+    adelante y falla con `ERR_CONNECTION_REFUSED`. Por eso se le pasa
+    `--base http://localhost:4321/final-arquitectura-de-computadoras` y un
+    `--url` **relativo**. Levantá Astro antes (`.claude/launch.json` tiene
+    la configuración `astro`).
+
+!!! warning "Sólo se narran los `subtitulo`"
+    Un `nota` dibujado en la escena **no se lee**, y una `pregunta`
+    tampoco. La primera versión del video de superescalares narraba 3 de
+    9 pasos por esto: se veía el remate escrito y no se escuchaba nada.
+    La regla es que **cada conclusión va como `subtitulo`** y el `nota`
+    dibujado queda como refuerzo, no como único portador.
+
+!!! warning "`.voz/` está en `.gitignore`"
+    Son los WAV por frase que deja la narración. Pesan más que los propios
+    videos y se regeneran solos.
+
 ### Las barras laterales se pueden achicar
 
 Portado del sitio de Pensamiento Computacional

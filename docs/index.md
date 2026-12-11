@@ -37,6 +37,11 @@ Sitio de estudio para el final de **Arquitectura de Computadoras** (UNLP).
     Las 11 fichas leídas en voz alta, con capítulos y velocidad ajustable.
     Para el viaje a la facultad.
 
+- :material-play-box: **[Videos](video.md)**
+
+    Las animaciones de los temas más difíciles, grabadas y narradas, con
+    subtítulos y capítulos. Lo mismo que está en las fichas, para mirar.
+
 - :material-file-document-multiple: **[Fichas por tema](temas/index.md)**
 
     Los 11 temas del programa, cada uno con definición, desarrollo, diagrama,

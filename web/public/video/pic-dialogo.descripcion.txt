@@ -1,0 +1,11 @@
+El PIC y su diálogo con la CPU
+
+
+
+0:00 El escenario
+0:15 1 · Llega el pedido
+0:23 2 · El IMR decide si pasa
+0:31 3 · IntR y IntA
+0:42 4 · El vector
+
+Voz: Piper, es_AR-daniela (datos de OpenSLR 61, CC BY-SA 4.0).

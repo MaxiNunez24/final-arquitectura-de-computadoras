@@ -105,6 +105,103 @@ def escenas_registradas() -> set:
     return set(re.findall(r"'([^']+)'", m.group(1))) if m else set()
 
 
+def capitulos(escena: str) -> list[tuple[int, str]]:
+    """Los capítulos que el motor dejó en el .descripcion.txt.
+
+    Vienen como «0:15 Supersegmentada», una por línea, entre el título y
+    el crédito de la voz. Son los `capitulo:` de la escena, así que salen
+    del mismo archivo que la animación y no hay que escribirlos de nuevo.
+    """
+    f = SALIDA / f"{escena}.descripcion.txt"
+    if not f.exists():
+        return []
+    out = []
+    for linea in f.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^(\d+):(\d{2})\s+(.+)$", linea.strip())
+        if m:
+            out.append((int(m.group(1)) * 60 + int(m.group(2)), m.group(3)))
+    return out
+
+
+def duracion(escena: str) -> int:
+    """El último final del .srt. No es la duración exacta del mp4 —el video
+    sigue un poco después del último subtítulo—, pero para una etiqueta de
+    «cuánto dura» alcanza y no hace falta llamar a ffprobe."""
+    f = SALIDA / f"{escena}.srt"
+    if not f.exists():
+        return 0
+    ms = re.findall(r"--> (\d{2}):(\d{2}):(\d{2})", f.read_text(encoding="utf-8"))
+    if not ms:
+        return 0
+    h, m, s = ms[-1]
+    return int(h) * 3600 + int(m) * 60 + int(s)
+
+
+def pagina() -> None:
+    """Escribe docs/video.md: todos los videos en una página.
+
+    Los videos son la misma animación que ya está en la ficha, pero
+    grabada y narrada: sirven para ver en el celular sin tocar nada,
+    yendo a la facultad. Está GENERADA: no editarla a mano.
+    """
+    base = base_del_config()
+    hay = [(e, ESCENAS[e]) for e in ESCENAS if (SALIDA / f"{e}.mp4").exists()]
+    if not hay:
+        print("AVISO  no hay ningún .mp4 todavía: no escribo docs/video.md",
+              file=sys.stderr)
+        return
+
+    total = sum(duracion(e) for e, _ in hay)
+    lineas = [
+        "# Videos",
+        "",
+        f"Las **{len(hay)} animaciones grabadas y narradas**, para mirar sin "
+        "tocar nada. Son **las mismas que están en las fichas**: lo que cambia "
+        "es que acá se reproducen solas y con voz.",
+        "",
+        '!!! info "Cómo están hechos"',
+        "    La voz es **Piper** (`es_AR-daniela`), la misma del audiolibro, y",
+        "    corre en la máquina. Cada video sale de su escena de",
+        "    `web/public/escenas/`, así que **cada número que aparece tiene su",
+        "    filmina citada dentro del dibujo**.",
+        "",
+        "    Tienen **subtítulos** (el botón CC del reproductor) y **capítulos**:",
+        f"    tocá un tiempo de la lista y salta ahí. En total son **{total // 60} min**.",
+        "",
+    ]
+    for escena, (ficha, titulo) in hay:
+        d = duracion(escena)
+        caps = capitulos(escena)
+        vtt = (SALIDA / f"{escena}.vtt").exists()
+        pista = (f'<track kind="captions" srclang="es" label="Español" default '
+                 f'src="{base}/video/{escena}.vtt">') if vtt else ""
+        saltos = "".join(
+            f'<button type="button" class="vd__cap" data-t="{t}">'
+            f'<span class="vd__t">{t // 60}:{t % 60:02d}</span> {nombre}</button>'
+            for t, nombre in caps
+        )
+        lineas += [
+            f"## {titulo}",
+            "",
+            f'<div class="vd" data-escena="{escena}">'
+            f'<video class="vd__el" controls preload="none" playsinline '
+            f'src="{base}/video/{escena}.mp4">{pista}</video>'
+            + (f'<div class="vd__caps">{saltos}</div>' if saltos else "")
+            + f'<p class="vd__pie">{d // 60}:{d % 60:02d}'
+              f' · <a href="../temas/{ficha}/">ver la ficha de este tema</a></p>'
+            + "</div>",
+            "",
+        ]
+    lineas += [
+        "---",
+        "",
+        "Voz: **Piper**, `es_AR-daniela` (datos de OpenSLR 61, CC BY-SA 4.0).",
+        "",
+    ]
+    (RAIZ / "docs" / "video.md").write_text("\n".join(lineas), encoding="utf-8")
+    print(f"   + docs/video.md ({len(hay)} videos, {total // 60} min)")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -113,6 +210,8 @@ def main() -> None:
     ap.add_argument("--solo-paginas", action="store_true",
                     help="escribir las páginas y no grabar")
     ap.add_argument("--quitar", action="store_true", help="borrar páginas y videos")
+    ap.add_argument("--solo-pagina", action="store_true",
+                    help="rehacer docs/video.md con lo que ya esté grabado")
     ap.add_argument("--host", default="http://localhost:4321")
     ap.add_argument("--ancho", type=int, default=1280)
     ap.add_argument("--alto", type=int, default=720)
@@ -122,7 +221,15 @@ def main() -> None:
         if PAGINAS.exists():
             shutil.rmtree(PAGINAS)
             print(f"   - {PAGINAS.relative_to(RAIZ)}")
+        pag = RAIZ / "docs" / "video.md"
+        if pag.exists():
+            pag.unlink()
+            print("   - docs/video.md (acordate de sacarla del nav)")
         print("OK  borrado")
+        return
+
+    if args.solo_pagina:
+        pagina()
         return
 
     base = base_del_config()
@@ -181,6 +288,7 @@ def main() -> None:
     if args.solo_paginas:
         print(f"OK  {len(pedidas)} página(s)")
         return
+    pagina()
     print(f"OK  {hechos} grabado(s) · {saltados} ya estaban · {len(fallados)} fallaron")
     if fallados:
         print("   fallaron: " + ", ".join(fallados), file=sys.stderr)

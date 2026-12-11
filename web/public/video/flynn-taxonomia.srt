@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:10,133
+Flynn clasifica por dos cosas, y nada más que por dos: cuántas secuencias de instrucciones y cuántas secuencias de datos se transfieren simultáneamente.
+
+2
+00:00:10,533 --> 00:00:21,733
+SISD: una secuencia de instrucciones y una de datos. Es el monoprocesador. La unidad de control captura, el elemento de proceso ejecuta y la unidad de memoria almacena.
+
+3
+00:00:23,333 --> 00:00:35,067
+SIMD: la unidad de control sigue siendo UNA y lee una única secuencia de instrucciones, pero varios elementos de proceso la resuelven a la vez, cada uno sobre su memoria local.
+
+4
+00:00:35,667 --> 00:00:39,667
+Una pregunta: en una SIMD, ¿cuántas unidades de control hay?
+
+5
+00:00:40,667 --> 00:00:52,733
+MISD: se da vuelta. Ahora hay una unidad de control por cada elemento de proceso, cada una con su propia secuencia de instrucciones, y UNA sola secuencia de datos que los atraviesa.
+
+6
+00:00:54,333 --> 00:01:05,200
+MIMD: múltiples unidades de control ejecutando múltiples secuencias de instrucciones sobre múltiples secuencias de datos. Acá está el modelo de memoria compartida.
+
+7
+00:01:05,800 --> 00:01:09,667
+La pregunta del final: ¿en qué se diferencian SIMD y MIMD?
+
+8
+00:01:10,267 --> 00:01:19,200
+Para recordarla: la primera letra cuenta las instrucciones y la segunda cuenta los datos. Con eso sola se reconstruye la tabla entera.

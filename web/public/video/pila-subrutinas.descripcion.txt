@@ -1,0 +1,11 @@
+La pila: PUSH, POP y el intercambio
+
+
+
+0:00 Dos acciones, siempre
+0:17 PUSH en un i80x86
+0:31 POP, y el intercambio
+1:04 Intel contra Motorola
+1:25 Y el CALL usa lo mismo
+
+Voz: Piper, es_AR-daniela (datos de OpenSLR 61, CC BY-SA 4.0).

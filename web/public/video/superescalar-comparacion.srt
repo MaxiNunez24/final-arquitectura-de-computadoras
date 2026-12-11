@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:07,267
+Arrancamos por la máquina base segmentada: seis etapas, y en cada ciclo de reloj entra una instrucción nueva.
+
+2
+00:00:07,667 --> 00:00:15,667
+Mirá la escalera: cada instrucción arranca un ciclo después que la anterior. En cada ciclo entra una, y se resuelve una.
+
+3
+00:00:15,967 --> 00:00:23,900
+La supersegmentada parte el ciclo en fracciones más chicas. De grado 2, acepta una instrucción nueva en cada semiciclo.
+
+4
+00:00:24,300 --> 00:00:35,233
+La escalera es la misma, pero los escalones son la mitad de altos. El tiempo de cada instrucción no cambia: lo que aumenta es el paralelismo temporal de la máquina.
+
+5
+00:00:35,233 --> 00:00:40,633
+Una pregunta: en la supersegmentada, ¿una instrucción tarda menos que en la base?
+
+6
+00:00:40,933 --> 00:00:48,333
+La superescalar no parte el ciclo: arranca más de una instrucción en el MISMO ciclo. De grado 2, dos por ciclo.
+
+7
+00:00:48,733 --> 00:00:59,667
+Ya no hay escalera de a una: hay dos instrucciones arrancando a la par. Eso necesita múltiples unidades funcionales, cada una implementada como un cauce segmentado.
+
+8
+00:00:59,667 --> 00:01:05,800
+La pregunta del final: ¿cuál es la diferencia de fondo entre supersegmentada y superescalar?
+
+9
+00:01:06,300 --> 00:01:11,900
+Una subdivide el tiempo; la otra replica el hardware. Ésa es la frase para el final.

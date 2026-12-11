@@ -1440,3 +1440,54 @@ body.ac-arrastrando * {
 .dg__marca { margin: 0.5rem 0 0; font-weight: 700; }
 .dg__marca.es-ok { color: var(--sl-color-green-high, var(--sl-color-green)); }
 .dg__marca.es-mal { color: var(--sl-color-orange-high, var(--sl-color-orange)); }
+
+/* ---- Los videos --------------------------------------------------------
+   Mismas animaciones que las fichas, pero grabadas. El reproductor es el
+   nativo: trae pantalla completa, velocidad y subtítulos sin código.
+   ------------------------------------------------------------------------ */
+
+.vd { margin: 0.8rem 0 1.6rem; }
+
+.vd__el {
+  width: 100%;
+  border-radius: 12px;
+  background: #000;
+  display: block;
+}
+
+.vd__caps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.vd__cap {
+  font: inherit;
+  font-size: var(--sl-text-xs);
+  cursor: pointer;
+  padding: 0.35rem 0.6rem;
+  border-radius: 7px;
+  border: 1px solid var(--sl-color-gray-5);
+  background: var(--sl-color-gray-6);
+  color: var(--sl-color-gray-2);
+  /* Que el dedo no falle. */
+  min-height: 2.4rem;
+}
+
+.vd__cap.es-ahora {
+  border-color: var(--sl-color-text-accent);
+  color: var(--sl-color-white);
+}
+
+.vd__t {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--sl-color-text-accent);
+}
+
+.vd__pie {
+  margin: 0.4rem 0 0;
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-3);
+}
