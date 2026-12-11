@@ -391,6 +391,13 @@ ejemplo, operaciones de E/S—:
 
 ### Segmentada vs. supersegmentada vs. superescalar
 
+Es la comparación de la fil. 18, y la pregunta que más vuelve. Mirala correr:
+las tres máquinas con las mismas 6 etapas, y la única diferencia es **cuándo
+entra la instrucción siguiente**.
+
+<motor-leccion escena="superescalar-comparacion" paso-a-paso></motor-leccion>
+
+
 | | **Segmentada (máquina base)** | **Supersegmentada** | **Superescalar** |
 |---|---|---|---|
 | **Idea** | Solapar etapas de instrucciones sucesivas | **Subdividir cada segmento en partes más pequeñas** | **Iniciar más de 1 instrucción por ciclo** |
