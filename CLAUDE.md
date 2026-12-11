@@ -331,6 +331,7 @@ scripts/gen_plan.py        Genera docs/plan.md desde plan.yml + banco-finales.ym
 scripts/gen_inline.py      Inyecta checkpoints en las fichas (idempotente, --quitar)
 scripts/gen_diagramas.py   Inyecta los diagramas en las fichas (idempotente, --quitar)
 scripts/gen_audio.py       Audiolibro con Piper: MP3 por tema + reproductor (--quitar)
+scripts/gen_videos.py      Videos narrados de cada escena (pág. suelta + motor-animaciones)
 scripts/render_puml.sh     Pre-renderiza docs/diagramas/*.puml a SVG
 scripts/gen_stallings.py   Mapa de lectura del libro (idempotente, --quitar)
 scripts/chequear_links.py  Links internos rotos en web/dist/ (Astro NO avisa)
@@ -356,6 +357,7 @@ python3 scripts/gen_inline.py --quitar   # saca los checkpoints de las fichas
 python3 scripts/gen_diagramas.py # tras editar data/diagramas.yml
 python3 scripts/gen_stallings.py # tras editar data/stallings.yml
 python3 scripts/gen_audio.py     # tras cambiar el texto de una ficha (lento: ~40 min todo)
+python3 scripts/gen_videos.py    # graba los videos (necesita el dev server en :4321)
 bash scripts/render_puml.sh      # tras editar cualquier .puml
 python3 scripts/chequear_links.py  # DESPUÉS de npm run build, antes de publicar
 mkdocs build --strict            # tiene que pasar limpio
@@ -421,7 +423,7 @@ de `docs/` como `<motor-leccion escena="nombre" paso-a-paso>`, y cada archivo de
 lo fija `ESCENAS` en `web/astro.config.mjs`: **el motor va antes que las
 escenas**.
 
-Al 10/12/2026 hay **4**, en el orden del plan de estudio:
+Al 11/12/2026 hay **7**, en el orden del plan de estudio:
 
 | Escena | Ficha | Qué anima |
 |---|---|---|
@@ -429,6 +431,20 @@ Al 10/12/2026 hay **4**, en el orden del plan de estudio:
 | `pic-dialogo` | interrupciones | Los 4 pasos del diálogo PIC↔CPU y los 3 registros |
 | `es-tres-tecnicas` | entrada-salida **y** dma | Qué hace la CPU en cada una de las 3 técnicas |
 | `cauce-nanomips` | segmentacion | Las 5 etapas, el solapamiento y el forwarding LW→SW |
+| `superescalar-comparacion` | superescalares | Segmentada, supersegmentada y superescalar sobre el mismo cronograma (fil. 9, 10, 12, 18) |
+| `flynn-taxonomia` | paralelismo | Las 4 estructuras funcionales de Flynn, una por una (fil. 7, 9, 12, 15) |
+| `ventana-registros` | risc-cisc | Los 4 bancos y el solapamiento entre j y j+1 (fil. 32, 34) |
+| `pila-subrutinas` | von-neumann-y-pila | PUSH/POP en i80x86, el intercambio AX↔CX de la fil. 84, Motorola y el CALL |
+
+**`ESCENAS` en `web/astro.config.mjs` fija el orden de carga, y el motor va
+primero.** Una escena que no esté en esa lista no se carga: `gen_videos.py`
+lo chequea y avisa.
+
+!!! warning "El motor valida las propiedades y la escena no dibuja nada"
+    Una `caja` lleva `grosorBorde`, no `grosor` —`grosor` sí existe, pero en
+    `flecha`—. Con una propiedad que no conoce, el motor **reemplaza el dibujo
+    por un cartel de aviso** en vez de ignorarla. Si una escena nueva sale en
+    blanco o con un triángulo amarillo, es esto: el cartel dice cuáles acepta.
 
 **La regla número uno rige igual acá.** Cada escena arranca con un comentario
 que dice de qué filmina sale cada número, y la cita va dentro del dibujo. Si un
@@ -477,6 +493,35 @@ Cómo está armado:
 | Generador | `scripts/gen_diagramas.py` (idempotente, `--quitar`) |
 | Plegado | `web/public/diagramas.js` |
 | Estilos | la sección «Diagramas mnemotécnicos» de `web/src/styles/astro.css` |
+
+#### «Armá el diagrama»: el modo de arrastrar
+
+Pedido el 11/12/2026. Cada diagrama de 3 rótulos o más gana un tercer
+botón: **borra los rótulos**, los tira mezclados en una bandeja y hay que
+volver a ponerlos en su lugar. **No hay contenido nuevo** —son los mismos
+nodos del YAML—, lo que cambia es que se recupera en vez de reconocerse,
+que es lo que entrena un escrito.
+
+| | Dónde |
+|---|---|
+| Comportamiento | `web/public/armar.js` |
+| Estilos | la sección «Armá el diagrama» de `astro.css` |
+
+`armar.js` se carga **después** de `diagramas.js`: se cuelga de la barra
+`.dg__ctrl` que aquél crea.
+
+!!! warning "Cuatro decisiones que no conviene deshacer"
+    - **Tocar y tocar, no arrastrar.** Se lee desde el celular y arrastrar
+      con el dedo pelea con el scroll. La interacción principal es tocar
+      la ficha y después tocar el hueco; el arrastre HTML5 es un extra de
+      escritorio.
+    - **Se comparan TEXTOS, no posiciones.** Varios diagramas repiten un
+      rótulo. Comparando por identidad de ficha, poner la «F» de una fila
+      en la otra daría error sin estar mal.
+    - **La chapita (`.dg__c`) se queda.** «SRAM · 1's–10's ns · KB–MB» es
+      la pista con la que se reconstruye la pirámide; sin ella es adivinar.
+    - **El eco gigante se esconde.** Es la marca de agua con la sigla:
+      dejarla puesta es dar la respuesta en 3 rem de alto.
 
 El HTML se **escribe dentro de la ficha**, entre `<!-- diagrama:inicio N -->` y
 `<!-- diagrama:fin N -->`, igual que `gen_inline.py`. Sin JS el diagrama se ve
@@ -551,10 +596,34 @@ contenido inventado con otro nombre. Lo único que se toca son unas pocas
 sustituciones de **pronunciación** (`E/S` → «entrada salida», `n.º` →
 «número»), que están en la constante `PRONUNCIACION` y no cambian lo que dice.
 
-Lo que no se puede decir en voz alta se saltea: **tablas** (se avisa con «acá
-va una tabla: está en la ficha», que es lo único que el audio dice y la ficha
-no), **widgets de práctica**, **código** y **pies de fuente**. Los
-**diagramas sí se narran**, desde `data/diagramas.yml`.
+Lo que no se puede decir en voz alta se saltea, pero **numerado**: el audio
+dice «**ver la tabla 3 en el anexo**» y debajo del reproductor queda el
+**anexo**, con qué columnas tiene cada tabla y en qué sección está. Antes
+decía «acá va una tabla» a secas y, con diez tablas por ficha, escuchando no
+había forma de saber a cuál mandaba. Los **widgets de práctica** y los **pies
+de fuente** se saltean sin más; los **diagramas sí se narran**, desde
+`data/diagramas.yml`.
+
+!!! danger "Dos trampas de la narración que ya se escucharon"
+    - **Una negrita no puede cruzar un salto de línea.** Las fichas vienen
+      cortadas a 79 columnas, así que un ítem de lista largo ocupa dos
+      líneas. Emitiendo cada línea por separado, «un `**`pedido de /
+      interrupción`**`» se leía como DOS frases y encima con los asteriscos
+      adentro, porque una negrita partida al medio ya no matchea. Ahora un
+      ítem **abre un párrafo** y sus líneas de continuación se le pegan. Es
+      la misma trampa que en `rico()` de `gen_diagramas.py`.
+    - **El anexo se LEE, así que no pasa por `PRONUNCIACION`.** Hay dos
+      limpiezas: `sin_marcado()` saca el marcado y nada más (es lo que va al
+      anexo) y `limpiar_linea()` además aplica la pronunciación (es lo que va
+      a la voz). Mezclarlas deja «IPL» escrito «i pe ele» en la página.
+
+**Las siglas se deletrean en castellano.** Piper lee «CPU» como «cupú» y
+«PSW» directamente no lo dice. En `PRONUNCIACION` van escritas letra por
+letra —`CPU` → «ce pe u»— y el orden de la lista importa: lo más largo
+primero (`DMAC` antes que `DMA`, `GHz` antes que `Hz`) y las siglas antes que
+los símbolos, porque una barra convertida rompe `MB/s`. Las que **sí** se
+dicen como palabra —PIC, RISC, CISC, NUMA, MESI, SIMD, MIPS— no están en la
+lista a propósito.
 
 | | Dónde |
 |---|---|

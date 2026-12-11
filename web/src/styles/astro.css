@@ -1286,3 +1286,157 @@ body.ac-arrastrando * {
   font-weight: 800;
   color: hsl(32 70% 62%);
 }
+
+/* ---- El anexo del audiolibro -------------------------------------------
+   Lo que el audio no puede leer: cada tabla y cada listado, numerados. El
+   audio dice «ver la tabla 3 en el anexo» y acá está qué es la tabla 3.
+   Va plegado: el que lee la ficha ve las tablas de verdad y no lo necesita.
+   ------------------------------------------------------------------------ */
+
+.audio__anexo {
+  margin-top: 0.7rem;
+  border-top: 1px solid var(--sl-color-gray-5);
+  padding-top: 0.5rem;
+}
+
+.audio__anexo > summary {
+  cursor: pointer;
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-2);
+}
+
+.audio__anexo > summary span { color: var(--sl-color-gray-3); }
+
+.audio__lista {
+  margin: 0.5rem 0 0.2rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.audio__lista li {
+  display: grid;
+  grid-template-columns: 5.2rem 1fr;
+  gap: 0.1rem 0.6rem;
+  padding: 0.3rem 0;
+  font-size: var(--sl-text-xs);
+  border-bottom: 1px dotted var(--sl-color-gray-5);
+}
+
+.audio__nx {
+  font-weight: 800;
+  color: var(--sl-color-text-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.audio__que { color: var(--sl-color-white); }
+
+/* La sección donde vive, debajo y en la columna del texto. */
+.audio__donde {
+  grid-column: 2;
+  color: var(--sl-color-gray-3);
+}
+
+.audio__donde::before { content: "en "; }
+
+/* ---- «Armá el diagrama»: el modo de arrastrar ---------------------------
+   Los rótulos se borran y vuelven en una bandeja. Pensado para el dedo:
+   tocar la ficha, tocar el hueco. El arrastre es un extra de escritorio.
+   ------------------------------------------------------------------------ */
+
+.dg__ctrl-b--armar { border-color: var(--sl-color-accent); }
+
+/* La marca de agua con la sigla sería la respuesta servida. */
+.dg--armando .dg__n[data-eco]::after,
+.dg--armando .dg__col > .dg__cab[data-eco]::after { display: none; }
+
+.dg--armando .dg__d { display: none; }
+
+.dg__hueco {
+  display: inline-block;
+  min-width: 7.5rem;
+  min-height: 1.9rem;
+  padding: 0.1rem 0.3rem;
+  border: 2px dashed currentColor;
+  border-radius: 6px;
+  opacity: 0.75;
+  vertical-align: middle;
+  line-height: 1.6;
+}
+
+.dg__hueco.esta-lleno {
+  border-style: solid;
+  opacity: 1;
+  padding: 0;
+  border-color: transparent;
+}
+
+.dg__hueco.es-ok { border-color: var(--sl-color-green); opacity: 1; }
+.dg__hueco.es-mal { border-color: var(--sl-color-red); opacity: 1; }
+
+.dg__bandeja {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  padding: 0.6rem;
+  border: 1px dashed var(--sl-color-gray-4);
+  border-radius: 10px;
+  background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+  min-height: 3rem;
+}
+
+.dg__ficha {
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--sl-text-xs);
+  cursor: grab;
+  padding: 0.3rem 0.6rem;
+  border-radius: 7px;
+  border: 1px solid var(--sl-color-gray-4);
+  background: var(--sl-color-gray-6);
+  color: var(--sl-color-white);
+  /* 44 px de alto: es el mínimo con el que un dedo no falla. */
+  min-height: 2.5rem;
+}
+
+.dg__ficha.es-elegida {
+  background: var(--sl-color-text-accent);
+  color: var(--sl-color-black);
+  border-color: var(--sl-color-text-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sl-color-text-accent) 35%, transparent);
+}
+
+/* Dentro de un hueco la ficha ya no es un botón suelto: es el rótulo. */
+.dg__hueco .dg__ficha {
+  border-color: transparent;
+  background: transparent;
+  padding: 0;
+  min-height: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.dg__pie { margin-top: 0.6rem; font-size: var(--sl-text-xs); }
+.dg__ayuda, .dg__faltan { margin: 0.2rem 0; color: var(--sl-color-gray-3); }
+
+.dg__corregir {
+  font: inherit;
+  font-weight: 700;
+  margin-top: 0.4rem;
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--sl-color-text-accent);
+  background: var(--sl-color-text-accent);
+  color: var(--sl-color-black);
+  cursor: pointer;
+}
+
+.dg__corregir[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dg__marca { margin: 0.5rem 0 0; font-weight: 700; }
+.dg__marca.es-ok { color: var(--sl-color-green-high, var(--sl-color-green)); }
+.dg__marca.es-mal { color: var(--sl-color-orange-high, var(--sl-color-orange)); }

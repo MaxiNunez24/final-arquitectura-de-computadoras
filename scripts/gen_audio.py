@@ -98,8 +98,105 @@ PAUSA = {1: 1.0, 2: 0.9, 3: 0.6, 0: 0.35}
 # las mismas palabras, escritas como se pronuncian. Cualquier agregado acá
 # tiene que ser de este tipo; si hace falta explicar algo, va en la ficha.
 # --------------------------------------------------------------------------
+# EL ORDEN IMPORTA: la lista se aplica de arriba abajo, así que lo más
+# largo va primero (DMAC antes que DMA, GHz antes que Hz). Y las siglas van
+# antes que los símbolos, porque una barra convertida rompe «MB/s».
 PRONUNCIACION = [
+    # --- Siglas que en clase se DELETREAN -------------------------------
+    # Piper las lee como si fueran palabras: «CPU» sale «cupú» y «PSW»
+    # directamente no sale. Escritas letra por letra en castellano, suenan
+    # como las dice el profesor. Las que SÍ se dicen como palabra —PIC,
+    # RISC, CISC, NUMA, UMA, MESI, SIMD, MIMD, SISD, MISD, MIPS, FIFO— no
+    # están acá a propósito: ésas Piper ya las dice bien.
+    (r"\bDMAC\b", "de eme a ce"),
+    (r"\bDMA\b", "de eme a"),
+    (r"\bCPU\b", "ce pe u"),
+    (r"\bPSW\b", "pe ese doble ve"),
+    (r"\bALU\b", "a ele u"),
+    (r"\bIRR\b", "i erre erre"),
+    (r"\bIMR\b", "i eme erre"),
+    (r"\bISR\b", "i ese erre"),
+    (r"\bEOI\b", "e o i"),
+    (r"\bSMP\b", "ese eme pe"),
+    (r"\bIPL\b", "i pe ele"),
+    (r"\bMPL\b", "eme pe ele"),
+    (r"\bHLL\b", "hache ele ele"),
+    (r"\bTLB\b", "te ele be"),
+    (r"\bLRU\b", "ele erre u"),
+    (r"\bLFU\b", "ele efe u"),
+    (r"\bPCI\b", "pe ce i"),
+    (r"\bPIO\b", "pe i o"),
+    (r"\bSCSI\b", "ese ce ese i"),
+    (r"\bIDE\b", "i de e"),
+    # Las tres dependencias. Dichas como palabra, «WAW» sale «guau» y no se
+    # distingue de «WAR». Deletreadas no hay confusión posible, y en la
+    # ficha la expansión viene justo al lado.
+    (r"\bRAW\b", "erre a doble ve"),
+    (r"\bWAR\b", "doble ve a erre"),
+    (r"\bWAW\b", "doble ve a doble ve"),
+    # Registros y unidades con nombre de dos letras.
+    (r"\bPSW\b", "pe ese doble ve"),
+    (r"\bSP\b", "ese pe"),
+    (r"\bPC\b", "pe ce"),
+    (r"\bIR\b", "i erre"),
+    (r"\bMAR\b", "eme a erre"),
+    (r"\bMBR\b", "eme be erre"),
+    (r"\bUC\b", "u ce"),
+    (r"\bUM\b", "u eme"),
+    (r"\bEP\b", "e pe"),
+    (r"\bMP\b", "eme pe"),
+    (r"\bMC\b", "eme ce"),
+    (r"\bMI\b", "eme i"),
+    (r"\bMD\b", "eme de"),
+    (r"\bSO\b", "ese o"),
+    (r"\bCOD\b", "ce o de"),
+    (r"\bBR\b", "be erre"),
+    (r"\bIntR\b", "int erre"),
+    (r"\bIntA\b", "int a"),
+    (r"\bRTI\b", "erre te i"),
+    (r"\bCLI\b", "ce ele i"),
+    (r"\bSTI\b", "ese te i"),
+    # Simuladores y procesadores que aparecen todo el tiempo.
+    (r"\bnanoMIPS\b", "nano mips"),
+    (r"\bWinMIPS64\b", "win mips sesenta y cuatro"),
+    (r"\bMIPS64\b", "mips sesenta y cuatro"),
+    (r"\bMSX88\b", "eme ese equis ochenta y ocho"),
+    (r"\bVonSim\b", "von sim"),
+    (r"\bi80x86\b", "i ochenta equis ochenta y seis"),
+    (r"\bM68xxx\b", "eme sesenta y ocho mil"),
+    # Instrucciones de dos letras: «LW» y «SW» leídas como palabra no se
+    # entienden, y son las dos del ejemplo del adelantamiento.
+    (r"\bLW\b", "ele doble ve"),
+    (r"\bSW\b", "ese doble ve"),
+    (r"\bBEQ\b", "be e cu"),
+    (r"\bJAL\b", "jal"),
+    (r"\bJR\b", "jota erre"),
+    # Registros numerados y niveles de caché.
+    (r"\bR(\d{1,2})\b", r"erre \1"),
+    (r"\bL([123])\b", r"ele \1"),
+    # Hexadecimal de la práctica del PIC: «22H» es «veintidós hache».
+    (r"\b([0-9A-F]{1,4})H\b", r"\1 hache"),
+
+    # --- Unidades -------------------------------------------------------
+    # Van antes que la barra, que las rompería.
+    (r"\bMB/s\b", "megabytes por segundo"),
+    (r"\bGB/s\b", "gigabytes por segundo"),
+    (r"\bKB/s\b", "kilobytes por segundo"),
+    (r"\bGHz\b", "gigahertz"),
+    (r"\bMHz\b", "megahertz"),
+    (r"\bKB\b", "kilobytes"),
+    (r"\bMB\b", "megabytes"),
+    (r"\bGB\b", "gigabytes"),
+    (r"\bTB\b", "terabytes"),
+    (r"\bns\b", "nanosegundos"),
+    (r"\bms\b", "milisegundos"),
+    (r"\bµs\b", "microsegundos"),
+    # «10.000.000's de ns» es «del orden de»: el apóstrofo no se lee.
+    (r"(\d)'s\b", r"\1"),
+
+    # --- Lo que ya estaba ------------------------------------------------
     (r"\bE/S\b", "entrada salida"),
+    (r"\bentrada/salida\b", "entrada salida"),
     (r"\bn\.º\b", "número"),
     (r"\bN\.º\b", "Número"),
     (r"\bnº\b", "número"),
@@ -116,11 +213,23 @@ PRONUNCIACION = [
     (r"\bpp?\.", "página"),
     (r"\bEj\.:", "Por ejemplo:"),
     (r"\bej\.:", "por ejemplo:"),
+    # Un guion entre palabras es una pausa rara: «write-through» sale
+    # cortado en dos. Sin guion la voz lo dice de corrido.
+    (r"(?<=[a-zA-Z])-(?=[a-zA-Z])", " "),
+    # Una barra entre palabras se lee «barra». Se dice «o».
+    (r"(?<=[a-záéíóúñ])/(?=[a-záéíóúñ])", " o "),
 ]
 
-# Lo único que el audio dice y la ficha no: avisa que ahí va una tabla, que no
-# se puede leer en voz alta. Es una señal de navegación, no contenido.
-AVISO_TABLA = "Acá va una tabla: está en la ficha."
+# Lo único que el audio dice y la ficha no: una señal de navegación hacia lo
+# que no se puede leer en voz alta.
+#
+# Antes decía «Acá va una tabla: está en la ficha» y listo. El problema es
+# que una ficha tiene hasta diez tablas y todas sonaban igual: escuchando no
+# había forma de saber a CUÁL mandaba. Ahora van numeradas por tema —«Ver la
+# tabla 3»— y el anexo que queda abajo del reproductor dice qué es cada una
+# y en qué sección está. Eso es lo que lo vuelve usable escuchando.
+AVISO_TABLA = "Ver la tabla {n} en el anexo."
+AVISO_CODIGO = "Ver el listado {n} en el anexo."
 
 # Bloques generados que no se leen: el widget no tiene sentido en audio y el
 # diagrama se narra aparte, desde data/diagramas.yml.
@@ -195,14 +304,25 @@ def narracion_diagrama(nombre: str) -> str:
 # De markdown a algo que se pueda leer en voz alta
 # --------------------------------------------------------------------------
 
-def limpiar_linea(t: str) -> str:
-    """Saca el marcado de una línea y la deja como se dice."""
-    t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", t)       # imágenes: no se leen
-    t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t)   # links: queda el texto
+def sin_marcado(t: str) -> str:
+    """Saca el marcado y NADA MÁS: el texto como está escrito.
+
+    Es lo que va al anexo, que se LEE con los ojos. Pasarle las
+    sustituciones de pronunciación dejaría «IPL» escrito «i pe ele», que es
+    correcto para la voz y absurdo en la página.
+    """
+    t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", t)
+    t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t)
     t = re.sub(r"\*\*(.+?)\*\*", r"\1", t)
     t = re.sub(r"\*(.+?)\*", r"\1", t)
     t = re.sub(r"`([^`]*)`", r"\1", t)
-    t = re.sub(r"<[^>]+>", "", t)                    # cualquier etiqueta suelta
+    t = re.sub(r"<[^>]+>", "", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def limpiar_linea(t: str) -> str:
+    """Saca el marcado de una línea y la deja COMO SE DICE."""
+    t = sin_marcado(t)
     for patron, con in PRONUNCIACION:
         t = re.sub(patron, con, t)
     t = re.sub(r"\s+", " ", t).strip()
@@ -218,15 +338,20 @@ def limpiar_linea(t: str) -> str:
     return t
 
 
-def segmentos(md: str) -> list[tuple[int, str]]:
-    """Devuelve (nivel, texto) de lo que se lee, en orden.
+def segmentos(md: str) -> tuple[list[tuple[int, str]], list[dict]]:
+    """Devuelve (lo que se lee, el anexo).
 
-    nivel 1/2/3 son los títulos —sirven para los capítulos y para la pausa—;
-    0 es texto corrido.
+    Lo que se lee es una lista de (nivel, texto): nivel 1/2/3 son los
+    títulos —sirven para los capítulos y para la pausa— y 0 es texto
+    corrido.
 
-    Se saltea: los bloques generados, el código, las tablas, el HTML y los
-    pies de fuente. Nada de eso se puede decir en voz alta de forma útil:
-    una tabla leída de corrido no se entiende, y las rutas de los PDF menos.
+    El anexo es la lista de lo que NO se pudo leer: cada tabla y cada
+    listado de código, numerados por tema, con sus encabezados y la sección
+    donde están. El audio los nombra por su número («Ver la tabla 3 en el
+    anexo») y el anexo impreso los identifica.
+
+    Se saltea además: los bloques generados, el HTML y los pies de fuente.
+    Una tabla leída de corrido no se entiende, y las rutas de los PDF menos.
     """
     md = re.sub(
         r"<!-- diagrama:inicio ([^>]+?) -->.*?<!-- diagrama:fin [^>]+? -->",
@@ -240,8 +365,12 @@ def segmentos(md: str) -> list[tuple[int, str]]:
     md = re.sub(r"<!--.*?-->", "", md, flags=re.DOTALL)
 
     salida: list[tuple[int, str]] = []
+    anexo: list[dict] = []
     parrafo: list[str] = []
     en_codigo = False
+    seccion = ""        # el último título de nivel 2, para ubicar el anexo
+    codigo: list[str] = []
+    en_tabla = False
 
     def cerrar() -> None:
         if parrafo:
@@ -255,9 +384,21 @@ def segmentos(md: str) -> list[tuple[int, str]]:
 
         if s.startswith("```"):
             cerrar()
+            if en_codigo:
+                # Se cierra: un listado de más de una línea vale la pena
+                # nombrarlo; uno de una sola es casi siempre una orden
+                # suelta que el texto de al lado ya explica.
+                cuerpo = [c for c in codigo if c.strip()]
+                if len(cuerpo) > 1:
+                    n = sum(1 for x in anexo if x["tipo"] == "listado") + 1
+                    anexo.append({"tipo": "listado", "n": n, "seccion": seccion,
+                                  "lineas": cuerpo})
+                    salida.append((0, AVISO_CODIGO.format(n=n)))
+                codigo = []
             en_codigo = not en_codigo
             continue
         if en_codigo:
+            codigo.append(cruda.rstrip())
             continue
 
         if not s:
@@ -270,16 +411,31 @@ def segmentos(md: str) -> list[tuple[int, str]]:
         # cree que se cortó el audio.
         if s.startswith("|"):
             cerrar()
-            if not salida or salida[-1][1] != AVISO_TABLA:
-                salida.append((0, AVISO_TABLA))
+            if not en_tabla:
+                en_tabla = True
+                # El encabezado identifica la tabla mejor que cualquier
+                # título que uno le invente: son las columnas que tiene.
+                # limpiar_linea() saca la negrita y el código de adentro
+                # también: con strip(" *`") quedaba «IPL** , paralelismo…».
+                cols = [sin_marcado(c).strip(" .") for c in s.strip("|").split("|")]
+                cols = [c for c in cols if c]
+                n = sum(1 for x in anexo if x["tipo"] == "tabla") + 1
+                anexo.append({"tipo": "tabla", "n": n, "seccion": seccion,
+                              "columnas": cols})
+                salida.append((0, AVISO_TABLA.format(n=n)))
             continue
+
+        en_tabla = False
 
         m = re.match(r"^(#{1,6})\s+(.*)$", s)
         if m:
             cerrar()
             t = limpiar_linea(m.group(2))
             if t:
-                salida.append((min(len(m.group(1)), 3), t.rstrip(".") + "."))
+                nivel = min(len(m.group(1)), 3)
+                if nivel == 2:
+                    seccion = sin_marcado(m.group(2)).rstrip(".")
+                salida.append((nivel, t.rstrip(".") + "."))
             continue
 
         # Admoniciones y pestañas de MkDocs: se anuncia la etiqueta y el
@@ -296,13 +452,21 @@ def segmentos(md: str) -> list[tuple[int, str]]:
             salida.append((3, limpiar_linea(m.group(1)).rstrip(".") + "."))
             continue
 
-        # Ítems de lista: cada uno es su propia frase.
+        # Ítems de lista: cada uno es su propia frase, pero NO se emite acá.
+        #
+        # Se cierra lo anterior y el ítem ABRE un párrafo nuevo, así sus
+        # líneas de continuación se le pegan. Emitirlo en el acto era un
+        # error que se escuchaba: las fichas vienen cortadas a 79 columnas y
+        # un ítem largo ocupa dos líneas, así que «un **pedido de /
+        # interrupción**» se leía como dos frases —«un pedido de.» y
+        # «interrupción.»— y encima con los asteriscos adentro, porque una
+        # negrita partida al medio ya no matchea. Es la misma trampa que en
+        # rico() de gen_diagramas.py.
         m = re.match(r"^(?:[-*+]|\d+[.)])\s+(.*)$", s)
         if m:
             cerrar()
-            t = limpiar_linea(m.group(1))
-            if t:
-                salida.append((0, t if t.endswith((".", ":", "?", "!")) else t + "."))
+            if m.group(1).strip():
+                parrafo.append(m.group(1).strip())
             continue
 
         if s.startswith("<"):            # HTML suelto
@@ -312,7 +476,7 @@ def segmentos(md: str) -> list[tuple[int, str]]:
         parrafo.append(s)
 
     cerrar()
-    return salida
+    return salida, anexo
 
 
 # --------------------------------------------------------------------------
@@ -395,7 +559,46 @@ def a_mp3(wav: Path, mp3: Path) -> None:
 # El reproductor dentro de la ficha
 # --------------------------------------------------------------------------
 
-def reproductor(slug: str, dur: int, capitulos: list[dict]) -> str:
+def esc(s: str) -> str:
+    return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+
+
+def anexo_html(anexo: list[dict]) -> str:
+    """El anexo: lo que el audio NO pudo leer, numerado y ubicado.
+
+    Es la otra mitad de «Ver la tabla 3 en el anexo». Escuchando, el número
+    sólo sirve si hay dónde mirarlo; acá está, abajo del reproductor, con
+    las columnas de cada tabla y la sección donde vive.
+    """
+    if not anexo:
+        return ""
+    filas = []
+    for x in anexo:
+        if x["tipo"] == "tabla":
+            que = " · ".join(esc(c) for c in x["columnas"])
+            etiqueta = f"Tabla {x['n']}"
+        else:
+            que = f"{len(x['lineas'])} líneas de código"
+            etiqueta = f"Listado {x['n']}"
+        donde = f'<span class="audio__donde">{esc(x["seccion"])}</span>' \
+            if x.get("seccion") else ""
+        filas.append(
+            f'<li><span class="audio__nx">{etiqueta}</span>'
+            f'<span class="audio__que">{que}</span>{donde}</li>'
+        )
+    n = len(anexo)
+    cuenta = "1 cosa" if n == 1 else f"{n} cosas"
+    return (
+        '<details class="audio__anexo">'
+        f"<summary><strong>Anexo</strong> <span>lo que el audio no puede leer "
+        f"({cuenta})</span></summary>"
+        f'<ol class="audio__lista">{"".join(filas)}</ol>'
+        "</details>"
+    )
+
+
+def reproductor(slug: str, dur: int, capitulos: list[dict],
+                anexo: list[dict] | None = None) -> str:
     """HTML del reproductor. Los capítulos van embebidos, como los widgets.
 
     En una sola línea: una línea en blanco adentro de un bloque de HTML hace
@@ -410,7 +613,8 @@ def reproductor(slug: str, dur: int, capitulos: list[dict]) -> str:
         f'<audio class="audio__el" controls preload="none" '
         f'src="{base_del_config()}/audio/{slug}.mp3"></audio>'
         f'<script type="application/json" class="audio__datos">{datos}</script>'
-        "</div>"
+        + anexo_html(anexo or [])
+        + "</div>"
     )
 
 
@@ -441,13 +645,13 @@ def inyectar(slug: str, html: str | None) -> bool:
     return False
 
 
-def pagina(temas: list[tuple[str, str, int, list[dict]]]) -> None:
+def pagina(temas: list[tuple[str, str, int, list[dict], list[dict]]]) -> None:
     """Escribe docs/audio.md: el audiolibro entero en una sola página.
 
     Es para escuchar de corrido, yendo a la facultad: con los 11 temas en fila
     no hay que entrar tema por tema. Está GENERADA: no editarla a mano.
     """
-    total = sum(d for _, _, d, _ in temas)
+    total = sum(d for _, _, d, _, _ in temas)
     th, tm = divmod(total // 60, 60)
 
     lineas = [
@@ -461,20 +665,22 @@ def pagina(temas: list[tuple[str, str, int, list[dict]]]) -> None:
         "    máquina y no manda el texto a ningún servidor. Es **la ficha",
         "    leída, no un resumen**: no se reescribió ni se condensó nada.",
         "",
-        "    Lo que no se puede leer en voz alta se saltea y se avisa: las",
-        "    **tablas**, los **widgets de práctica** y los **pies de fuente**.",
+        "    Lo que no se puede leer en voz alta se saltea y se avisa. Las",
+        "    **tablas** y los **listados de código** van **numerados**: el",
+        "    audio dice «ver la tabla 3 en el anexo» y el **anexo** de abajo",
+        "    del reproductor dice qué es cada una y en qué sección está.",
         "    Los **diagramas sí se narran**, desde `data/diagramas.yml`.",
         "",
         "    Cada reproductor recuerda dónde quedaste, tiene **velocidad**",
         "    (hasta 2×) y **salto por capítulo**.",
         "",
     ]
-    for slug, titulo, dur, caps in temas:
+    for slug, titulo, dur, caps, anexo in temas:
         lineas += [
             f"## {titulo}",
             "",
             INICIO.format(slug),
-            reproductor(slug, dur, caps),
+            reproductor(slug, dur, caps, anexo),
             FIN.format(slug),
             "",
             f"[Ver la ficha escrita](temas/{slug}.md)",
@@ -518,12 +724,16 @@ def main() -> int:
 
     if args.solo_texto:
         for f in fichas:
-            segs = segmentos(f.read_text(encoding="utf-8"))
+            segs, anexo = segmentos(f.read_text(encoding="utf-8"))
             pal = sum(len(t.split()) for _, t in segs)
             print(f"\n=== {f.stem} — {len(segs)} segmentos, {pal} palabras "
-                  f"(~{pal / 150:.0f} min)")
+                  f"(~{pal / 150:.0f} min) · anexo: {len(anexo)}")
             for nivel, t in segs[:8]:
                 print(f"  [{nivel}] {t[:100]}")
+            for x in anexo:
+                que = (" · ".join(x["columnas"]) if x["tipo"] == "tabla"
+                       else f'{len(x["lineas"])} líneas')
+                print(f"  ANEXO {x['tipo']} {x['n']}: {que[:80]}")
         return 0
 
     if not VOZ.exists():
@@ -544,15 +754,17 @@ def main() -> int:
     voz = PiperVoice.load(str(VOZ))
 
     hechos = 0
-    todos: list[tuple[str, str, int, list[dict]]] = []
+    todos: list[tuple[str, str, int, list[dict], list[dict]]] = []
     for f in fichas:
         slug = f.stem
-        segs = segmentos(f.read_text(encoding="utf-8"))
+        segs, anexo = segmentos(f.read_text(encoding="utf-8"))
         if not segs:
             continue
 
         firma = hashlib.sha256(
-            "\n".join(f"{n}|{t}" for n, t in segs).encode("utf-8")
+            ("\n".join(f"{n}|{t}" for n, t in segs)
+             + "\n--anexo--\n"
+             + json.dumps(anexo, ensure_ascii=False, sort_keys=True)).encode("utf-8")
         ).hexdigest()
         hsh = SALIDA / f"{slug}.sha"
         mp3 = SALIDA / f"{slug}.mp3"
@@ -560,12 +772,14 @@ def main() -> int:
         if not args.forzar and mp3.exists() and hsh.exists() \
                 and hsh.read_text(encoding="utf-8").strip() == firma:
             caps = json.loads((SALIDA / f"{slug}.json").read_text(encoding="utf-8"))
+            if isinstance(caps, dict):
+                caps = caps.get("capitulos", [])
             dur = duracion(mp3)
             # Se reinyecta igual aunque el audio no haya cambiado: si no,
             # tocar el HTML del reproductor obligaría a sintetizar de nuevo
-            # las 3 h 45 para que el cambio llegue a las fichas.
-            inyectar(slug, reproductor(slug, dur, caps))
-            todos.append((slug, titulo_de(f), dur, caps))
+            # las 3 h 30 para que el cambio llegue a las fichas.
+            inyectar(slug, reproductor(slug, dur, caps, anexo))
+            todos.append((slug, titulo_de(f), dur, caps, anexo))
             print(f"  = {slug} (audio sin cambios, reproductor al día)")
             continue
 
@@ -580,11 +794,12 @@ def main() -> int:
         wav.unlink()
 
         (SALIDA / f"{slug}.json").write_text(
-            json.dumps(capitulos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            json.dumps({"capitulos": capitulos, "anexo": anexo},
+                       ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         hsh.write_text(firma + "\n", encoding="utf-8")
 
-        inyectar(slug, reproductor(slug, dur, capitulos))
-        todos.append((slug, titulo_de(f), dur, capitulos))
+        inyectar(slug, reproductor(slug, dur, capitulos, anexo))
+        todos.append((slug, titulo_de(f), dur, capitulos, anexo))
         hechos += 1
         print(f"{dur // 60}:{dur % 60:02d} · {mp3.stat().st_size // 1024} KB "
               f"· {len(capitulos)} capítulos")

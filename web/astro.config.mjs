@@ -14,7 +14,7 @@ const base = '/final-arquitectura-de-computadoras'
 // Las escenas del motor de animaciones, en el orden del plan de estudio.
 // Cada archivo de public/escenas/ registra una o más escenas; el markdown las
 // usa con <motor-leccion escena="nombre">.
-const ESCENAS = ['memoria-cache', 'interrupciones', 'entrada-salida', 'segmentacion', 'superescalares']
+const ESCENAS = ['memoria-cache', 'interrupciones', 'entrada-salida', 'segmentacion', 'superescalares', 'paralelismo', 'risc-cisc', 'von-neumann-y-pila']
 
 export default defineConfig({
   site: 'https://maxinunez24.github.io',
@@ -55,6 +55,10 @@ export default defineConfig({
         // genera scripts/gen_diagramas.py dentro de la ficha: sin este script
         // el diagrama se ve completo igual.
         { tag: 'script', attrs: { src: `${base}/diagramas.js`, defer: true } },
+        // armar.js va DESPUÉS: se cuelga de la barra .dg__ctrl que
+        // diagramas.js crea. Los dos son defer, así que el orden del
+        // documento es el orden de ejecución.
+        { tag: 'script', attrs: { src: `${base}/armar.js`, defer: true } },
         // Reproductor del audiolibro: velocidad, capítulos y retomar donde se
         // dejó. Sin él queda el <audio> nativo, que reproduce igual.
         { tag: 'script', attrs: { src: `${base}/audio.js`, defer: true } },

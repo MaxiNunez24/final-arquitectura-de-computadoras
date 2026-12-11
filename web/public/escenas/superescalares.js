@@ -156,7 +156,8 @@
         { subtitulo: "Arrancamos por la máquina base segmentada: seis etapas, y en cada ciclo de reloj entra una instrucción nueva." },
       ].concat(encender("b", 4)).concat([
         { espera: "subtitulo" },
-        { pieza: "nota", a: { opacidad: 1, texto: "Mirá la escalera: cada instrucción arranca un ciclo después que la anterior. En cada ciclo entra una, y se resuelve una." } },
+        { pieza: "nota", a: { opacidad: 1, texto: "una por ciclo" }, dur: 0.4 },
+        { subtitulo: "Mirá la escalera: cada instrucción arranca un ciclo después que la anterior. En cada ciclo entra una, y se resuelve una." },
         { espera: "subtitulo" },
 
         { capitulo: "Supersegmentada" },
@@ -164,9 +165,12 @@
         { subtitulo: "La supersegmentada parte el ciclo en fracciones más chicas. De grado 2, acepta una instrucción nueva en cada semiciclo." },
       ]).concat(encender("s", 4)).concat([
         { espera: "subtitulo" },
-        { pieza: "nota", a: { opacidad: 1, texto: "La escalera es la misma, pero los escalones son la mitad de altos. El tiempo de cada instrucción NO cambia: lo que aumenta es el paralelismo temporal." } },
+        { pieza: "nota", a: { opacidad: 1, texto: "escalones de medio ciclo" }, dur: 0.4 },
+        { subtitulo: "La escalera es la misma, pero los escalones son la mitad de altos. El tiempo de cada instrucción no cambia: lo que aumenta es el paralelismo temporal de la máquina." },
         { espera: "subtitulo" },
 
+        { subtitulo: "Una pregunta: en la supersegmentada, ¿una instrucción tarda menos que en la base?" },
+        { espera: "subtitulo" },
         { marca: "pregunta", datos: {
           pregunta: "En la supersegmentada, ¿una instrucción tarda menos que en la base?",
           opciones: ["Sí, la mitad", "No: tarda lo mismo; lo que cambia es cada cuánto entra una nueva"],
@@ -179,9 +183,12 @@
         { subtitulo: "La superescalar no parte el ciclo: arranca más de una instrucción en el MISMO ciclo. De grado 2, dos por ciclo." },
       ]).concat(encender("e", 4)).concat([
         { espera: "subtitulo" },
-        { pieza: "nota", a: { opacidad: 1, texto: "Ya no hay escalera de a una: hay dos instrucciones arrancando a la par. Eso necesita múltiples unidades funcionales, cada una un cauce segmentado." } },
+        { pieza: "nota", a: { opacidad: 1, texto: "dos por ciclo, en cauces distintos" }, dur: 0.4 },
+        { subtitulo: "Ya no hay escalera de a una: hay dos instrucciones arrancando a la par. Eso necesita múltiples unidades funcionales, cada una implementada como un cauce segmentado." },
         { espera: "subtitulo" },
 
+        { subtitulo: "La pregunta del final: ¿cuál es la diferencia de fondo entre supersegmentada y superescalar?" },
+        { espera: "subtitulo" },
         { marca: "pregunta", datos: {
           pregunta: "¿Cuál es la diferencia de fondo entre supersegmentada y superescalar?",
           opciones: [
@@ -193,7 +200,8 @@
           explicacion: "Una subdivide el TIEMPO (más fracciones de ciclo, cauce más profundo); la otra replica el HARDWARE (varias unidades funcionales que arrancan a la vez). Por eso la superescalar necesita múltiples unidades funcionales y la supersegmentada no.",
         } },
 
-        { pieza: "nota", a: { opacidad: 1, texto: "Una subdivide el tiempo. La otra replica el hardware. Ésa es la frase para el final." } },
+        { pieza: "nota", a: { opacidad: 1, texto: "Una subdivide el tiempo. La otra replica el hardware." }, dur: 0.5 },
+        { subtitulo: "Una subdivide el tiempo; la otra replica el hardware. Ésa es la frase para el final." },
         { espera: "subtitulo" },
       ]),
     };

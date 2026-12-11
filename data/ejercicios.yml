@@ -1133,6 +1133,140 @@ opciones:
 # que en un checkout limpio (sin correr el script) las miniaturas no aparecen.
 # =============================================================================
 
+  # ---- Segunda tanda de RISC/CISC y DMA (11/12/2026) -------------------
+  # Los dos temas estaban en 4 ítems cada uno, la cobertura más fina del
+  # banco. Todo lo que sigue RECOMBINA material de las filminas: cada
+  # distractor es una afirmación que la teoría sí hace, puesta donde no
+  # corresponde. Nada inventado.
+
+  - id: OP-RISC-05
+    tema: risc-cisc
+    tipo: multiple
+    consigna: ¿Por qué la teoría dice que es difícil comparar RISC con CISC?
+    correctas: [0, 1, 3]
+    fuente: Teorías/06 Arq clase6 RISC.pdf, fil. 46–47.
+    opciones:
+      - texto: No existe un par de máquinas RISC y CISC directamente comparables.
+        explicacion: Correcto, es el primer problema que enumera la teoría.
+      - texto: Es muy difícil separar los efectos del hardware de los del compilador.
+        explicacion: Correcto. Y se suma que la mayoría de las máquinas son una mezcla de ambos criterios.
+      - texto: Porque los RISC no se pueden segmentar y los CISC sí.
+        explicacion: "Al revés: la segmentación eficiente, una instrucción por ciclo, es justamente una característica del RISC."
+      - texto: No hay un conjunto de programas de prueba definitivo, y las comparaciones suelen hacerse sobre prototipos o simulaciones en un ambiente controlado.
+        explicacion: Correcto. Pocas veces se comparan productos comerciales.
+
+  - id: OP-RISC-06
+    tema: risc-cisc
+    tipo: multiple
+    consigna: Comparando un banco de registros amplio con una caché, ¿qué es propio del BANCO DE REGISTROS?
+    correctas: [0, 2]
+    fuente: Teorías/06 Arq clase6 RISC.pdf, fil. 48–49.
+    opciones:
+      - texto: Todos los datos son escalares y locales, con acceso individual a variables.
+        explicacion: Correcto. La caché, en cambio, trae bloques de memoria con los datos usados recientemente.
+      - texto: La salvaguarda y la restauración se basan en el algoritmo de reemplazo.
+        explicacion: Eso es de la caché. En el banco de registros dependen de la profundidad de anidamiento de las subrutinas.
+      - texto: Las variables globales las asigna el compilador.
+        explicacion: Correcto. La caché guarda variables locales y globales según el uso reciente, sin que el compilador decida.
+      - texto: Se accede por direccionamiento de memoria.
+        explicacion: Eso es de la caché. Al banco de registros se accede por direccionamiento de registro, que es más corto y más rápido.
+
+  - id: OP-RISC-07
+    tema: risc-cisc
+    tipo: multiple
+    consigna: En la estrategia de registros virtuales, ¿quién asigna los registros y cómo?
+    correctas: [1]
+    fuente: Teorías/06 Arq clase6 RISC.pdf, fil. 40–41.
+    opciones:
+      - texto: El programador, declarando explícitamente qué variable va en qué registro.
+        explicacion: No. Los lenguajes de alto nivel no tienen referencias explícitas a los registros.
+      - texto: El compilador, que mapea un número ilimitado de registros simbólicos a un número fijo de registros reales, con la técnica de coloreado de grafos.
+        explicacion: Correcto. Los registros simbólicos que no se solapan pueden compartir el mismo registro real; si se agotan, algunas variables se asignan a posiciones de memoria.
+      - texto: La unidad de control en tiempo de ejecución, igual que el renombrado de registros.
+        explicacion: El renombrado en tiempo de ejecución existe, pero es de los procesadores superescalares. Acá la asignación se hace en la compilación.
+      - texto: El sistema operativo, al cargar el programa.
+        explicacion: "No interviene: la asignación de registros se hace en la compilación."
+
+  - id: OP-RISC-08
+    tema: risc-cisc
+    tipo: multiple
+    consigna: Según la teoría, ¿por qué aumentar la complejidad del repertorio no garantizó más velocidad?
+    correctas: [0, 1, 3]
+    fuente: Teorías/06 Arq clase6 RISC.pdf, fil. 39.
+    opciones:
+      - texto: Los procesadores CISC casi no usan las instrucciones más complejas.
+        explicacion: Correcto. Se paga la complejidad y después no se aprovecha.
+      - texto: Un repertorio complejo exige una unidad de control más compleja y lenta, con una memoria de control microprogramada muy grande.
+        explicacion: Correcto, y eso es lo que arrastra el resto.
+      - texto: Porque las instrucciones complejas no se pueden decodificar.
+        explicacion: "Sí se pueden: lo que pasa es que la unidad de control que hace falta para decodificarlas es más lenta."
+      - texto: Una unidad de control más lenta penaliza también a las instrucciones simples, que podrían hacerse más rápido.
+        explicacion: "Correcto, y es el punto central: en definitiva no está comprobado que la tendencia hacia CISC fuera la apropiada."
+
+  - id: OP-DMA-05
+    tema: dma
+    tipo: multiple
+    consigna: Cuando el DMAC toma el bus y actúa como maestro, ¿qué tiene que ser capaz de hacer?
+    correctas: [0, 1, 3]
+    fuente: Teorías/03 Arq clase3 EntradaSalida.pdf, fil. 45–48.
+    opciones:
+      - texto: Solicitar el uso del bus con las señales y la lógica de arbitraje necesarias.
+        explicacion: Correcto. El DMAC y la CPU compiten por el uso del bus.
+      - texto: Especificar la dirección de memoria y el tipo de operación, lectura o escritura.
+        explicacion: Correcto, más las señales de control y de sincronización de la transferencia.
+      - texto: Decodificar las instrucciones del programa que está ejecutando la CPU.
+        explicacion: "No: el DMAC no ejecuta instrucciones. El que sí ejecuta un programa de servicio de E/S es el canal de E/S, que es el nivel siguiente de la escala."
+      - texto: Generar las señales de control y de sincronización de la transferencia.
+        explicacion: Correcto. Mientras tanto la CPU se desconecta lógicamente del bus.
+
+  - id: OP-DMA-06
+    tema: dma
+    tipo: multiple
+    consigna: ¿Por qué el problema de que el DMAC acapare el bus es menos grave de lo que parece?
+    correctas: [0, 2]
+    fuente: Teorías/03 Arq clase3 EntradaSalida.pdf, fil. 53–54.
+    opciones:
+      - texto: En computadoras con caché, la CPU lee la mayor parte del tiempo de la caché y no necesita el bus de memoria.
+        explicacion: Correcto. El DMAC aprovecha esos intervalos.
+      - texto: Porque el DMAC siempre tiene menor prioridad que la CPU.
+        explicacion: "Al revés: las transferencias por DMA pueden tener MAYOR prioridad que la CPU, y por eso pueden degradar su rendimiento."
+      - texto: Aun sin caché, el procesador no utiliza el bus en todas las fases de la ejecución de una instrucción.
+        explicacion: Correcto. El DMAC aprovecha las fases en que la CPU no lo usa.
+      - texto: Porque la CPU guarda su contexto y se suspende mientras dura la transferencia.
+        explicacion: "No hay salvado de contexto: el DMA no es una interrupción. La CPU sólo se desconecta lógicamente del bus; eso es mucho más barato."
+
+  - id: OP-DMA-07
+    tema: dma
+    tipo: multiple
+    consigna: ¿Qué diferencia a un canal de E/S de un DMAC?
+    correctas: [1]
+    fuente: Teorías/03 Arq clase3 EntradaSalida.pdf, fil. 55–58.
+    opciones:
+      - texto: Que el canal transfiere de a una palabra por vez y el DMAC de a bloques.
+        explicacion: Eso describe el robo de ciclo contra la ráfaga, que son dos técnicas del propio DMA.
+      - texto: Que el canal puede ejecutar programas de servicios de E/S, almacenados en la memoria principal, y así tiene control completo de la transferencia.
+        explicacion: Correcto. La CPU sólo interviene para iniciar la transferencia y dar la orden de ejecutar ese programa; las instrucciones de E/S las ejecuta el procesador incluido en el canal.
+      - texto: Que el canal no necesita el bus.
+        explicacion: Lo necesita igual. Lo que cambia es quién decide qué se transfiere.
+      - texto: Que el canal no puede interrumpir a la CPU.
+        explicacion: La teoría no dice eso. La diferencia que marca es la capacidad de ejecutar programas de E/S.
+
+  - id: OP-DMA-08
+    tema: dma
+    tipo: multiple
+    consigna: ¿En qué se diferencian un canal selector y un canal multiplexor?
+    correctas: [0]
+    fuente: Teorías/03 Arq clase3 EntradaSalida.pdf, fil. 59–64.
+    opciones:
+      - texto: El selector atiende un solo dispositivo a la vez; el multiplexor multiplexa la atención y puede atender varios simultáneamente.
+        explicacion: Correcto. El multiplexado puede ser de bytes, que acepta y transmite caracteres, o de bloques, que intercala bloques de distintos dispositivos.
+      - texto: El selector maneja dispositivos lentos y el multiplexor, rápidos.
+        explicacion: Los dos controlan varios dispositivos de alta velocidad. Lo que cambia es si los atienden de a uno o simultáneamente.
+      - texto: El selector ejecuta un programa de E/S y el multiplexor no.
+        explicacion: Los dos son canales de E/S, así que los dos ejecutan programas de servicios de E/S.
+      - texto: El multiplexor reemplaza a la CPU en el control del módulo de E/S y el selector no.
+        explicacion: "Está invertido respecto de lo que dice la teoría: es del canal selector que dice que ocupa el lugar de la CPU en el control del módulo de E/S."
+
 diagramas:
 
   - id: DG-01

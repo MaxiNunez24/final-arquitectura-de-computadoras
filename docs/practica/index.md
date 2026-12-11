@@ -5,7 +5,7 @@
 La parte del sitio donde **producís** en vez de leer. Todo corre en el navegador y el progreso se guarda **en este dispositivo**: si abrís el sitio en la compu, arrancás de cero.
 
 !!! tip "Si no sabés por dónde empezar, empezá por El camino"
-    Es la misma práctica de siempre repartida en **lecciones cortas**: 11 unidades, 30 lecciones y 150 ejercicios. Tiene un solo botón, y él sabe cuál sigue.
+    Es la misma práctica de siempre repartida en **lecciones cortas**: 11 unidades, 30 lecciones y 158 ejercicios. Tiene un solo botón, y él sabe cuál sigue.
 
 <div class="grid cards" markdown>
 
@@ -19,7 +19,7 @@ La parte del sitio donde **producís** en vez de leer. Todo corre en el navegado
 
 - :material-gamepad-variant: **[Contrarreloj](juego.md)**
 
-    Partida de 2 minutos: 67 preguntas, 3 vidas y racha. Para los días en que cuesta arrancar.
+    Partida de 2 minutos: 75 preguntas, 3 vidas y racha. Para los días en que cuesta arrancar.
 
 - :material-timer: **[Simulacro cronometrado](simulacro.md)**
 
@@ -31,7 +31,7 @@ La parte del sitio donde **producís** en vez de leer. Todo corre en el navegado
 
 - :material-help-circle: **[Quiz conceptual](quiz.md)**
 
-    50 preguntas de opción múltiple.
+    58 preguntas de opción múltiple.
 
 - :material-alert-circle: **[Detectá la afirmación falsa](afirmaciones.md)**
 
