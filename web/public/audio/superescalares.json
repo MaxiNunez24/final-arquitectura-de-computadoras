@@ -5,35 +5,35 @@
    "titulo": "Procesadores superescalares"
   },
   {
-   "t": 2.63,
+   "t": 2.64,
    "titulo": "Definición"
   },
   {
-   "t": 42.92,
+   "t": 42.9,
    "titulo": "Desarrollo"
   },
   {
-   "t": 709.56,
+   "t": 708.63,
    "titulo": "Diagrama"
   },
   {
-   "t": 846.93,
+   "t": 846.08,
    "titulo": "Ventajas y desventajas o comparaciones"
   },
   {
-   "t": 909.58,
+   "t": 907.93,
    "titulo": "Ejemplo del curso"
   },
   {
-   "t": 1024.96,
+   "t": 1023.75,
    "titulo": "Repaso de este tema"
   },
   {
-   "t": 1030.45,
+   "t": 1029.25,
    "titulo": "Preguntas de final sobre este tema"
   },
   {
-   "t": 1036.78,
+   "t": 1035.54,
    "titulo": "Fuentes citadas"
   }
  ],
@@ -41,7 +41,7 @@
   {
    "tipo": "tabla",
    "n": 1,
-   "seccion": "Desarrollo",
+   "seccion": "Evolución de la segmentación por generaciones",
    "columnas": [
     "Generación",
     "Modelo de ejecución",
@@ -52,7 +52,7 @@
   {
    "tipo": "tabla",
    "n": 2,
-   "seccion": "Desarrollo",
+   "seccion": "Procesadores superescalares",
    "columnas": [
     "Ejemplo",
     "Conflicto"
@@ -61,7 +61,7 @@
   {
    "tipo": "tabla",
    "n": 3,
-   "seccion": "Desarrollo",
+   "seccion": "Paralelismo: IPL y MPL",
    "columnas": [
     "IPL — paralelismo a nivel de programa",
     "MPL — paralelismo a nivel de máquina"
@@ -70,7 +70,7 @@
   {
    "tipo": "listado",
    "n": 1,
-   "seccion": "Desarrollo",
+   "seccion": "Renombrado de registros",
    "lineas": [
     "R3 := R3 op R5    (I1)",
     "R4 := R3 + 1      (I2)",
@@ -81,7 +81,7 @@
   {
    "tipo": "listado",
    "n": 2,
-   "seccion": "Desarrollo",
+   "seccion": "Renombrado de registros",
    "lineas": [
     "R3b := R3a op R5a    (I1)",
     "R4a := R3b + 1       (I2)",
@@ -92,7 +92,7 @@
   {
    "tipo": "tabla",
    "n": 4,
-   "seccion": "Desarrollo",
+   "seccion": "El modelo de ejecución superescalar",
    "columnas": [
     "Bloque",
     "Qué hace"
@@ -101,7 +101,7 @@
   {
    "tipo": "tabla",
    "n": 5,
-   "seccion": "Desarrollo",
+   "seccion": "Interrupciones en procesadores superescalares",
    "columnas": [
     "Excepciones precisas",
     "Excepciones imprecisas"
@@ -110,7 +110,7 @@
   {
    "tipo": "tabla",
    "n": 6,
-   "seccion": "Desarrollo",
+   "seccion": "Interrupciones en procesadores superescalares",
    "columnas": [
     "Grado",
     "Comportamiento"
@@ -119,7 +119,7 @@
   {
    "tipo": "tabla",
    "n": 7,
-   "seccion": "Ventajas y desventajas o comparaciones",
+   "seccion": "Segmentada vs. supersegmentada vs. superescalar",
    "columnas": [
     "Segmentada (máquina base)",
     "Supersegmentada",
@@ -129,7 +129,7 @@
   {
    "tipo": "tabla",
    "n": 8,
-   "seccion": "Ventajas y desventajas o comparaciones",
+   "seccion": "Las 3 políticas de emisión",
    "columnas": [
     "Emisión y finalización ordenada",
     "Emisión ordenada, finalización desordenada",
@@ -139,7 +139,7 @@
   {
    "tipo": "tabla",
    "n": 9,
-   "seccion": "Ventajas y desventajas o comparaciones",
+   "seccion": "Con y sin renombrado de registros",
    "columnas": [
     "Sin renombrado",
     "Con renombrado"
@@ -148,7 +148,7 @@
   {
    "tipo": "tabla",
    "n": 10,
-   "seccion": "Ventajas y desventajas o comparaciones",
+   "seccion": "Excepciones precisas vs. imprecisas",
    "columnas": [
     "Sistema",
     "Tipo de excepción",
@@ -158,7 +158,7 @@
   {
    "tipo": "tabla",
    "n": 11,
-   "seccion": "Ejemplo del curso",
+   "seccion": "La secuencia de 6 instrucciones y las 3 políticas",
    "columnas": [
     "Instrucción",
     "Característica"
@@ -167,7 +167,7 @@
   {
    "tipo": "tabla",
    "n": 12,
-   "seccion": "Ejemplo del curso",
+   "seccion": "La secuencia de 6 instrucciones y las 3 políticas",
    "columnas": [
     "Ciclo",
     "D1",
@@ -182,7 +182,7 @@
   {
    "tipo": "tabla",
    "n": 13,
-   "seccion": "Ejemplo del curso",
+   "seccion": "La secuencia de 6 instrucciones y las 3 políticas",
    "columnas": [
     "Ciclo",
     "Decodificación",
@@ -193,7 +193,7 @@
   {
    "tipo": "tabla",
    "n": 14,
-   "seccion": "Ejemplo del curso",
+   "seccion": "La secuencia de 6 instrucciones y las 3 políticas",
    "columnas": [
     "Ciclo",
     "Decodificación",
@@ -205,7 +205,7 @@
   {
    "tipo": "listado",
    "n": 3,
-   "seccion": "Ejemplo del curso",
+   "seccion": "Los 3 riesgos con finalización desordenada",
    "lineas": [
     "R3 := R2 op R5    (I1)",
     "R4 := R3 + 1      (I2)",
@@ -216,7 +216,7 @@
   {
    "tipo": "tabla",
    "n": 15,
-   "seccion": "Ejemplo del curso",
+   "seccion": "Los 3 riesgos con finalización desordenada",
    "columnas": [
     "Riesgo",
     "Explicación"

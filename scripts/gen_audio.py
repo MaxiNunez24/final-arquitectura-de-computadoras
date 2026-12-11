@@ -171,11 +171,32 @@ PRONUNCIACION = [
     (r"\bBEQ\b", "be e cu"),
     (r"\bJAL\b", "jal"),
     (r"\bJR\b", "jota erre"),
-    # Registros numerados y niveles de caché.
+    # Los registros del cauce del nanoMIPS, que la clase 4 nombra todo el
+    # tiempo al explicar las 5 fases.
+    (r"\bRS\b", "erre ese"),
+    (r"\bRT\b", "erre te"),
+    (r"\bRD\b", "erre de"),
+    # La penalización por fallo y la tasa de fallos de la fórmula del
+    # tiempo de acceso medio. Las variables se DELETREAN, no se traducen:
+    # decir «tiempo de acceso a la caché» donde la ficha escribe
+    # «taccesoMC» ya sería reescribir el contenido.
+    (r"\bPF\b", "pe efe"),
+    (r"\bTF\b", "te efe"),
+    (r"\btacceso([A-Z]{2})\b", lambda m: "t acceso " + " ".join(
+        {"M": "eme", "C": "ce", "P": "pe"}.get(c, c.lower()) for c in m.group(1))),
+    (r"\btCPU\b", "t ce pe u"),
+    # Registros y líneas numeradas. Sin esto, «IR0» y «I1» salen como una
+    # palabra sola que no se entiende.
+    (r"\bIR(\d)\b", r"i erre \1"),
+    (r"\bINT(\d)\b", r"int \1"),
     (r"\bR(\d{1,2})\b", r"erre \1"),
+    (r"\bI(\d{1,2})\b", r"i \1"),
+    (r"\bF(\d{1,2})\b", r"efe \1"),
     (r"\bL([123])\b", r"ele \1"),
-    # Hexadecimal de la práctica del PIC: «22H» es «veintidós hache».
-    (r"\b([0-9A-F]{1,4})H\b", r"\1 hache"),
+    # Hexadecimal de la práctica del PIC: «22H» es «veintidós hache». La
+    # h va en minúscula tanto como en mayúscula: la ficha usa las dos
+    # («FEh» y «24H») porque así están en las filminas.
+    (r"\b([0-9A-F]{1,4})[hH]\b", r"\1 hache"),
 
     # --- Unidades -------------------------------------------------------
     # Van antes que la barra, que las rompería.
@@ -201,6 +222,17 @@ PRONUNCIACION = [
     (r"\bN\.º\b", "Número"),
     (r"\bnº\b", "número"),
     (r"×", " por "),
+    (r"\s*=\s*", " igual a "),
+    (r"−", " menos "),
+    # Los símbolos matemáticos que quedan sueltos en el texto corrido.
+    # Se LEEN, no se interpretan: «> 98 %» es «más de 98 por ciento»,
+    # que es exactamente lo que dice el símbolo.
+    (r">\s*(?=\d)", "más de "),
+    (r"<\s*(?=\d)", "menos de "),
+    (r"≥\s*(?=\d)", "al menos "),
+    (r"≤\s*(?=\d)", "como mucho "),
+    (r"\blog₂\s*", "logaritmo en base 2 de "),
+    (r"\^([A-Za-z0-9]+)\^", r" elevado a \1"),
     (r"→", ", "),
     (r"↑", " "),
     (r"↓", " "),
@@ -230,6 +262,14 @@ PRONUNCIACION = [
 # y en qué sección está. Eso es lo que lo vuelve usable escuchando.
 AVISO_TABLA = "Ver la tabla {n} en el anexo."
 AVISO_CODIGO = "Ver el listado {n} en el anexo."
+AVISO_FORMULA = "Ver la fórmula {n} en el anexo."
+
+# Palabras de enlace del castellano. Si una línea con «=» trae una de
+# éstas, es una oración y se dice; si no trae ninguna, es una fórmula y
+# va al anexo. Equivocarse para el lado de la fórmula SILENCIA
+# contenido, así que el chequeo está puesto para errar hacia la oración.
+VINCULOS = (r"\b(que|de|del|la|el|los|las|en|con|es|son|por|para|y|o|un|una|"
+            r"se|al|si|decir|cada|su|sus|como|más|menos|donde|cuando)\b")
 
 # Bloques generados que no se leen: el widget no tiene sentido en audio y el
 # diagrama se narra aparte, desde data/diagramas.yml.
@@ -364,6 +404,37 @@ def segmentos(md: str) -> tuple[list[tuple[int, str]], list[dict]]:
     md = re.sub(r"<p class=\"fuentes\">.*?</p>", "", md, flags=re.DOTALL)
     md = re.sub(r"<!--.*?-->", "", md, flags=re.DOTALL)
 
+    def es_formula(x: str) -> bool:
+        """¿Esta línea es una fórmula y no una oración?
+
+        Leída de corrido no se entiende: «ttotal = tcpu + tmem_inst»
+        sale como tres palabras inventadas seguidas. Va al anexo igual
+        que una tabla.
+
+        El criterio es a propósito estrecho, porque equivocarse para el
+        otro lado SILENCIA contenido: tiene que tener un «=», algún
+        operador o número, ser corta y no terminar en dos puntos —«y por
+        lo tanto:» es una oración que presenta la fórmula, no la
+        fórmula—.
+        """
+        if "=" not in x or x.rstrip().endswith(":"):
+            return False
+        if len(x.split()) > 14:
+            return False
+        if not re.search(r"[0-9+\-×·/]", x):
+            return False
+        # Y, sobre todo: una fórmula no tiene palabras de enlace. Este
+        # chequeo es el que salva las oraciones que de paso llevan un
+        # «=», como «Es decir: 1 instrucción = 1 ciclo de reloj», que
+        # mandadas al anexo se perderían del audio.
+        return not re.search(VINCULOS, x.lower())
+
+    def a_formula(x: str) -> None:
+        n = sum(1 for y in anexo if y["tipo"] == "formula") + 1
+        anexo.append({"tipo": "formula", "n": n, "seccion": seccion,
+                      "texto": sin_marcado(x)})
+        salida.append((0, AVISO_FORMULA.format(n=n)))
+
     salida: list[tuple[int, str]] = []
     anexo: list[dict] = []
     parrafo: list[str] = []
@@ -400,6 +471,15 @@ def segmentos(md: str) -> tuple[list[tuple[int, str]], list[dict]]:
         if en_codigo:
             codigo.append(cruda.rstrip())
             continue
+
+        # El «>» de una cita no se dice. Sin sacarlo, una fórmula citada
+        # salía leída como «mayor que, mayor que» en el medio. Una línea
+        # que era sólo «>» separa párrafos, igual que una vacía.
+        if s.startswith(">"):
+            s = re.sub(r"^>+\s*", "", s)
+            if not s:
+                cerrar()
+                continue
 
         if not s:
             cerrar()
@@ -469,12 +549,21 @@ def segmentos(md: str) -> tuple[list[tuple[int, str]], list[dict]]:
         m = re.match(r"^(?:[-*+]|\d+[.)])\s+(.*)$", s)
         if m:
             cerrar()
-            if m.group(1).strip():
-                parrafo.append(m.group(1).strip())
+            # Ojo: acá NO se chequea si es fórmula. Un ítem largo viene
+            # partido en dos líneas y ésta es sólo la primera: mandarla
+            # al anexo se comería la continuación.
+            cuerpo = m.group(1).strip()
+            if cuerpo:
+                parrafo.append(cuerpo)
             continue
 
         if s.startswith("<"):            # HTML suelto
             cerrar()
+            continue
+
+        if es_formula(s):
+            cerrar()
+            a_formula(s)
             continue
 
         parrafo.append(s)
@@ -581,6 +670,9 @@ def anexo_html(anexo: list[dict]) -> str:
         if x["tipo"] == "tabla":
             que = " · ".join(esc(c) for c in x["columnas"])
             etiqueta = f"Tabla {x['n']}"
+        elif x["tipo"] == "formula":
+            que = f"<code>{esc(x['texto'])}</code>"
+            etiqueta = f"Fórmula {x['n']}"
         else:
             que = f"{len(x['lineas'])} líneas de código"
             etiqueta = f"Listado {x['n']}"
@@ -736,6 +828,7 @@ def main() -> int:
                 print(f"  [{nivel}] {t[:100]}")
             for x in anexo:
                 que = (" · ".join(x["columnas"]) if x["tipo"] == "tabla"
+                       else x["texto"] if x["tipo"] == "formula"
                        else f'{len(x["lineas"])} líneas')
                 print(f"  ANEXO {x['tipo']} {x['n']}: {que[:80]}")
         return 0

@@ -581,7 +581,7 @@ capítulo y qué páginas cubren ese tema**, con la página impresa.
 
 ### El audiolibro (`scripts/gen_audio.py`)
 
-Las 11 fichas leídas en voz alta, **3 h 45 min**, para escuchar yendo a la
+Las 11 fichas leídas en voz alta, **3 h 22 min**, para escuchar yendo a la
 facultad. Agregado el 11/12/2026.
 
 La voz es **Piper** con `es_AR-daniela-high`, la misma que usa
@@ -616,6 +616,23 @@ de fuente** se saltean sin más; los **diagramas sí se narran**, desde
       limpiezas: `sin_marcado()` saca el marcado y nada más (es lo que va al
       anexo) y `limpiar_linea()` además aplica la pronunciación (es lo que va
       a la voz). Mezclarlas deja «IPL» escrito «i pe ele» en la página.
+
+**Las fórmulas también van al anexo.** Una línea como `ttotal = tcpu +
+tmem_inst + tmem_datos` leída de corrido es una palabra inventada atrás
+de otra. El criterio de `es_formula()` es **a propósito estrecho**, porque
+equivocarse para el lado de la fórmula **silencia contenido**: tiene que
+llevar un `=`, algún número u operador, ser corta, no terminar en dos
+puntos, y —sobre todo— **no tener ninguna palabra de enlace** del
+castellano. Eso último es lo que salva las oraciones que de paso llevan
+un `=`, como «Es decir: 1 instrucción = 1 ciclo de reloj». Un `=` que
+sobrevive se dice «igual a», y lo mismo `>` («más de»), `^m^` («elevado
+a m») y `log₂` («logaritmo en base 2 de»): se **leen**, no se
+interpretan.
+
+!!! warning "El chequeo de fórmula NO va dentro de un ítem de lista"
+    Un ítem largo viene partido en dos líneas y la primera no es el ítem
+    entero. Chequeando ahí, `- **CPI = 1** (ciclos de reloj) y cachés…`
+    se mandaba al anexo y la continuación desaparecía del audio.
 
 **Las siglas se deletrean en castellano.** Piper lee «CPU» como «cupú» y
 «PSW» directamente no lo dice. En `PRONUNCIACION` van escritas letra por

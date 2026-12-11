@@ -5,35 +5,35 @@
    "titulo": "Memoria caché"
   },
   {
-   "t": 1.93,
+   "t": 1.89,
    "titulo": "Definición"
   },
   {
-   "t": 36.07,
+   "t": 36.15,
    "titulo": "Desarrollo"
   },
   {
-   "t": 586.5,
+   "t": 586.62,
    "titulo": "Diagrama"
   },
   {
-   "t": 802.41,
+   "t": 801.64,
    "titulo": "Ventajas y desventajas o comparaciones"
   },
   {
-   "t": 846.0,
+   "t": 845.18,
    "titulo": "Ejemplo del curso"
   },
   {
-   "t": 1065.66,
+   "t": 1049.78,
    "titulo": "Repaso de este tema"
   },
   {
-   "t": 1071.06,
+   "t": 1055.21,
    "titulo": "Preguntas de final sobre este tema"
   },
   {
-   "t": 1083.85,
+   "t": 1067.87,
    "titulo": "Fuentes citadas"
   }
  ],
@@ -41,7 +41,7 @@
   {
    "tipo": "tabla",
    "n": 1,
-   "seccion": "Desarrollo",
+   "seccion": "La pirámide de la jerarquía",
    "columnas": [
     "Nivel",
     "Descripción",
@@ -52,7 +52,7 @@
   {
    "tipo": "tabla",
    "n": 2,
-   "seccion": "Desarrollo",
+   "seccion": "La pirámide de la jerarquía",
    "columnas": [
     "Nivel",
     "Administrado por"
@@ -61,16 +61,22 @@
   {
    "tipo": "tabla",
    "n": 3,
-   "seccion": "Desarrollo",
+   "seccion": "Funcionamiento: acierto y fallo",
    "columnas": [
     "ACIERTO (hit)",
     "FALLO (miss)"
    ]
   },
   {
+   "tipo": "formula",
+   "n": 1,
+   "seccion": "Tiempo de acceso promedio",
+   "texto": "tCPU = (1 − TF) × taccesoMC + TF × PF"
+  },
+  {
    "tipo": "tabla",
    "n": 4,
-   "seccion": "Desarrollo",
+   "seccion": "Consideraciones de diseño de la caché",
    "columnas": [
     "#",
     "Consideración",
@@ -80,7 +86,7 @@
   {
    "tipo": "tabla",
    "n": 5,
-   "seccion": "Desarrollo",
+   "seccion": "Políticas de reemplazo",
    "columnas": [
     "#",
     "Algoritmo",
@@ -91,7 +97,7 @@
   {
    "tipo": "tabla",
    "n": 6,
-   "seccion": "Desarrollo",
+   "seccion": "Políticas de escritura",
    "columnas": [
     "Write-through (escritura inmediata)",
     "Write-back (post-escritura)"
@@ -100,7 +106,7 @@
   {
    "tipo": "tabla",
    "n": 7,
-   "seccion": "Desarrollo",
+   "seccion": "Políticas de escritura",
    "columnas": [
     "No-write allocate",
     "Write allocate"
@@ -109,7 +115,7 @@
   {
    "tipo": "tabla",
    "n": 8,
-   "seccion": "Ventajas y desventajas o comparaciones",
+   "seccion": "Comparación de las 3 correspondencias",
    "columnas": [
     "Directa",
     "Totalmente asociativa",
@@ -117,18 +123,54 @@
    ]
   },
   {
+   "tipo": "formula",
+   "n": 2,
+   "seccion": "Análisis cuantitativo del impacto de los fallos",
+   "texto": "ttotal = tcpu + tmem_inst + tmem_datos"
+  },
+  {
+   "tipo": "formula",
+   "n": 3,
+   "seccion": "Análisis cuantitativo del impacto de los fallos",
+   "texto": "tmem_inst = N.º accesosIns × (taccesoCI + TFCI · PFMI)"
+  },
+  {
+   "tipo": "formula",
+   "n": 4,
+   "seccion": "Análisis cuantitativo del impacto de los fallos",
+   "texto": "tmem_datos = N.º accesosDat × (taccesoCD + TFCD · PFMD)"
+  },
+  {
    "tipo": "tabla",
    "n": 9,
-   "seccion": "Ejemplo del curso",
+   "seccion": "Caso 2 — tasas de fallo realistas",
    "columnas": [
     "Caché de instrucciones (CI)",
     "Caché de datos (CD)"
    ]
   },
   {
+   "tipo": "formula",
+   "n": 5,
+   "seccion": "Caso 2 — tasas de fallo realistas",
+   "texto": "tmem_inst = 100 × (0 + 0,04 × 100 ns) = 400 ns"
+  },
+  {
+   "tipo": "formula",
+   "n": 6,
+   "seccion": "Caso 2 — tasas de fallo realistas",
+   "texto": "tmem_datos = 25 × (0 + 0,06 × 115 ns) = 172,5 ns"
+  },
+  {
+   "tipo": "formula",
+   "n": 7,
+   "seccion": "Caso 2 — tasas de fallo realistas",
+   "texto": "ttotal = 50 ns + 400 ns + 172,5 ns = 622,5 ns"
+  },
+  {
    "tipo": "tabla",
    "n": 10,
-   "seccion": "Ejemplo del curso",
+   "seccion": "Comparación de las 3 políticas de asignación con los mismos datos",
    "columnas": [
     "Política",
     "Reparto de bits"
@@ -137,7 +179,7 @@
   {
    "tipo": "tabla",
    "n": 11,
-   "seccion": "Ejemplo del curso",
+   "seccion": "Comparación de las 3 políticas de asignación con los mismos datos",
    "columnas": [
     "Política",
     "Reparto de los 24 bits",
@@ -147,7 +189,7 @@
   {
    "tipo": "tabla",
    "n": 12,
-   "seccion": "Ejemplo del curso",
+   "seccion": "Cachés reales",
    "columnas": [
     "Caché de datos",
     "Caché de instrucciones"

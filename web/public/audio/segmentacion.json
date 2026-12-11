@@ -5,35 +5,35 @@
    "titulo": "Segmentación de cauce"
   },
   {
-   "t": 2.31,
+   "t": 2.25,
    "titulo": "Definición"
   },
   {
-   "t": 34.14,
+   "t": 33.7,
    "titulo": "Desarrollo"
   },
   {
-   "t": 773.6,
+   "t": 774.93,
    "titulo": "Diagrama"
   },
   {
-   "t": 963.69,
+   "t": 964.64,
    "titulo": "Ventajas y desventajas o comparaciones"
   },
   {
-   "t": 1038.19,
+   "t": 1038.69,
    "titulo": "Ejemplo del curso"
   },
   {
-   "t": 1096.11,
+   "t": 1096.68,
    "titulo": "Repaso de este tema"
   },
   {
-   "t": 1101.7,
+   "t": 1102.15,
    "titulo": "Preguntas de final sobre este tema"
   },
   {
-   "t": 1107.98,
+   "t": 1108.39,
    "titulo": "Fuentes citadas"
   }
  ],
@@ -41,7 +41,7 @@
   {
    "tipo": "tabla",
    "n": 1,
-   "seccion": "Desarrollo",
+   "seccion": "El procesador de referencia: el nanoMIPS",
    "columnas": [
     "Tipo",
     "Instrucciones",
@@ -51,7 +51,7 @@
   {
    "tipo": "tabla",
    "n": 2,
-   "seccion": "Desarrollo",
+   "seccion": "El procesador de referencia: el nanoMIPS",
    "columnas": [
     "Modo",
     "Descripción"
@@ -60,7 +60,7 @@
   {
    "tipo": "tabla",
    "n": 3,
-   "seccion": "Desarrollo",
+   "seccion": "El procesador de referencia: el nanoMIPS",
    "columnas": [
     "Tipo",
     "Instrucción",
@@ -71,7 +71,7 @@
   {
    "tipo": "tabla",
    "n": 4,
-   "seccion": "Desarrollo",
+   "seccion": "Las 5 fases del ciclo de instrucción del nanoMIPS",
    "columnas": [
     "Fase",
     "Nombre",
@@ -82,7 +82,7 @@
   {
    "tipo": "tabla",
    "n": 5,
-   "seccion": "Desarrollo",
+   "seccion": "Las 5 fases del ciclo de instrucción del nanoMIPS",
    "columnas": [
     "Instrucción",
     "Secuencia",
@@ -92,16 +92,22 @@
   {
    "tipo": "tabla",
    "n": 6,
-   "seccion": "Desarrollo",
+   "seccion": "La analogía de la lavandería",
    "columnas": [
     "Etapa",
     "Duración"
    ]
   },
   {
+   "tipo": "formula",
+   "n": 1,
+   "seccion": "La analogía de la lavandería",
+   "texto": "tiempo total = 6 horas."
+  },
+  {
    "tipo": "tabla",
    "n": 7,
-   "seccion": "Desarrollo",
+   "seccion": "Segmentación en el nanoMIPS",
    "columnas": [
     "Segmento",
     "Qué hace",
@@ -109,9 +115,15 @@
    ]
   },
   {
+   "tipo": "formula",
+   "n": 2,
+   "seccion": "Análisis del rendimiento",
+   "texto": "Vel. procesador segmentado = K × Vel. secuencial"
+  },
+  {
    "tipo": "tabla",
    "n": 8,
-   "seccion": "Desarrollo",
+   "seccion": "2. Riesgos por dependencia de datos",
    "columnas": [
     "Sigla",
     "Nombre",
@@ -122,7 +134,7 @@
   {
    "tipo": "tabla",
    "n": 9,
-   "seccion": "Ventajas y desventajas o comparaciones",
+   "seccion": "Monociclo vs. multiciclo vs. segmentado",
    "columnas": [
     "Monociclo",
     "Multiciclo",
@@ -132,7 +144,7 @@
   {
    "tipo": "tabla",
    "n": 10,
-   "seccion": "Ventajas y desventajas o comparaciones",
+   "seccion": "Rendimiento de la segmentación — ejemplos numéricos",
    "columnas": [
     "Máquina",
     "Segmentado",
@@ -143,7 +155,7 @@
   {
    "tipo": "tabla",
    "n": 11,
-   "seccion": "Ventajas y desventajas o comparaciones",
+   "seccion": "Comparación de los 3 tipos de riesgo",
    "columnas": [
     "Estructural",
     "Dependencia de datos",
@@ -153,7 +165,7 @@
   {
    "tipo": "tabla",
    "n": 12,
-   "seccion": "Ejemplo del curso",
+   "seccion": "Analogía de la lavandería",
    "columnas": [
     "Modo",
     "Tiempo total"
@@ -162,7 +174,7 @@
   {
    "tipo": "tabla",
    "n": 13,
-   "seccion": "Ejemplo del curso",
+   "seccion": "Riesgos concretos que muestra la teoría",
    "columnas": [
     "Riesgo",
     "Instrucciones",

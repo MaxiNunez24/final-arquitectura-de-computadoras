@@ -5,35 +5,35 @@
    "titulo": "Entrada/Salida"
   },
   {
-   "t": 2.06,
+   "t": 2.09,
    "titulo": "Definición"
   },
   {
-   "t": 52.41,
+   "t": 52.84,
    "titulo": "Desarrollo"
   },
   {
-   "t": 590.63,
+   "t": 591.55,
    "titulo": "Diagrama"
   },
   {
-   "t": 774.88,
+   "t": 775.2,
    "titulo": "Ventajas y desventajas o comparaciones"
   },
   {
-   "t": 839.63,
+   "t": 839.92,
    "titulo": "Ejemplo del curso"
   },
   {
-   "t": 1174.53,
+   "t": 1174.45,
    "titulo": "Repaso de este tema"
   },
   {
-   "t": 1179.97,
+   "t": 1179.91,
    "titulo": "Preguntas de final sobre este tema"
   },
   {
-   "t": 1186.29,
+   "t": 1186.44,
    "titulo": "Fuentes citadas"
   }
  ],
@@ -50,7 +50,7 @@
   {
    "tipo": "tabla",
    "n": 2,
-   "seccion": "Desarrollo",
+   "seccion": "Tipos de puerto de E/S",
    "columnas": [
     "Paralelo",
     "Serie"
@@ -59,7 +59,7 @@
   {
    "tipo": "tabla",
    "n": 3,
-   "seccion": "Desarrollo",
+   "seccion": "Identificación de la fuente de interrupción en E/S",
    "columnas": [
     "#",
     "Estrategia",
@@ -69,7 +69,7 @@
   {
    "tipo": "tabla",
    "n": 4,
-   "seccion": "Desarrollo",
+   "seccion": "Niveles de transferencia de E/S",
    "columnas": [
     "Nivel",
     "Composición",
@@ -79,7 +79,7 @@
   {
    "tipo": "tabla",
    "n": 5,
-   "seccion": "Ventajas y desventajas o comparaciones",
+   "seccion": "E/S programada con espera vs. administrada por interrupción",
    "columnas": [
     "Con espera de respuesta",
     "Administrada por interrupción"
@@ -88,16 +88,28 @@
   {
    "tipo": "tabla",
    "n": 6,
-   "seccion": "Ventajas y desventajas o comparaciones",
+   "seccion": "E/S memory-mapped vs. espacio separado",
    "columnas": [
     "Memory-mapped",
     "Espacio separado (Intel)"
    ]
   },
   {
+   "tipo": "formula",
+   "n": 1,
+   "seccion": "Caso 1 — Transferencia a una impresora (periférico lento)",
+   "texto": "Tiempo = 10.000 × 10 instr × 10⁻⁸ s = 10⁻³ s"
+  },
+  {
+   "tipo": "formula",
+   "n": 2,
+   "seccion": "Caso 2 — Transferencia a un disco (periférico rápido)",
+   "texto": "Tiempo = 10⁷ × 10 instr × 10⁻⁸ s = 1 s."
+  },
+  {
    "tipo": "tabla",
    "n": 7,
-   "seccion": "Ejemplo del curso",
+   "seccion": "Registros del PIO",
    "columnas": [
     "Registro",
     "Dirección",
@@ -107,7 +119,7 @@
   {
    "tipo": "tabla",
    "n": 8,
-   "seccion": "Ejemplo del curso",
+   "seccion": "El protocolo Centronics",
    "columnas": [
     "Señal",
     "Sentido",

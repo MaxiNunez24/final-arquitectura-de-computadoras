@@ -5,35 +5,35 @@
    "titulo": "Soluciones a los riesgos de segmentación"
   },
   {
-   "t": 3.1,
+   "t": 3.12,
    "titulo": "Definición"
   },
   {
-   "t": 66.97,
+   "t": 67.5,
    "titulo": "Desarrollo"
   },
   {
-   "t": 748.66,
+   "t": 750.99,
    "titulo": "Diagrama"
   },
   {
-   "t": 932.13,
+   "t": 933.23,
    "titulo": "Ventajas y desventajas o comparaciones"
   },
   {
-   "t": 953.1,
+   "t": 954.1,
    "titulo": "Ejemplo del curso"
   },
   {
-   "t": 1136.12,
+   "t": 1137.91,
    "titulo": "Repaso de este tema"
   },
   {
-   "t": 1141.65,
+   "t": 1143.29,
    "titulo": "Preguntas de final sobre este tema"
   },
   {
-   "t": 1148.5,
+   "t": 1150.17,
    "titulo": "Fuentes citadas"
   }
  ],
@@ -41,7 +41,7 @@
   {
    "tipo": "tabla",
    "n": 1,
-   "seccion": "Desarrollo",
+   "seccion": "1. Solución a los conflictos estructurales",
    "columnas": [
     "#",
     "Estrategia",
@@ -51,7 +51,7 @@
   {
    "tipo": "tabla",
    "n": 2,
-   "seccion": "Desarrollo",
+   "seccion": "2. Soluciones a los conflictos por dependencia de datos",
    "columnas": [
     "Por hardware",
     "Por software"
@@ -60,7 +60,7 @@
   {
    "tipo": "listado",
    "n": 1,
-   "seccion": "Desarrollo",
+   "seccion": "2.a — Ciclos de parada (hardware)",
    "lineas": [
     "LW  R1, 100(R2)",
     "ADD R3, R1, R4"
@@ -69,7 +69,7 @@
   {
    "tipo": "listado",
    "n": 2,
-   "seccion": "Desarrollo",
+   "seccion": "2.b — Adelantamiento o forwarding (hardware)",
    "lineas": [
     "LW R1, 100(R2)    F  D  X  M  W",
     "SW R1, 0(R10)        F  D  X  M  W"
@@ -78,7 +78,7 @@
   {
    "tipo": "tabla",
    "n": 3,
-   "seccion": "Desarrollo",
+   "seccion": "2.b — Adelantamiento o forwarding (hardware)",
    "columnas": [
     "Caso",
     "Secuencia",
@@ -86,9 +86,15 @@
    ]
   },
   {
+   "tipo": "formula",
+   "n": 1,
+   "seccion": "3.b — Adelantar la resolución del salto a la etapa D",
+   "texto": "entonces PC = PC + desplazamiento"
+  },
+  {
    "tipo": "tabla",
    "n": 4,
-   "seccion": "Desarrollo",
+   "seccion": "Predicción de saltos por hardware",
    "columnas": [
     "Ventajas",
     "Desventajas"
@@ -97,7 +103,7 @@
   {
    "tipo": "tabla",
    "n": 5,
-   "seccion": "Desarrollo",
+   "seccion": "Resolución de saltos por software — el delay slot",
    "columnas": [
     "Caso",
     "Origen de la instrucción",
@@ -107,7 +113,7 @@
   {
    "tipo": "tabla",
    "n": 6,
-   "seccion": "Ventajas y desventajas o comparaciones",
+   "seccion": "Ciclos de parada vs. forwarding",
    "columnas": [
     "Ciclos de parada",
     "Adelantamiento (forwarding)"
@@ -116,7 +122,7 @@
   {
    "tipo": "tabla",
    "n": 7,
-   "seccion": "Ventajas y desventajas o comparaciones",
+   "seccion": "Soluciones por hardware vs. por software",
    "columnas": [
     "Por hardware",
     "Por software"
@@ -125,7 +131,7 @@
   {
    "tipo": "tabla",
    "n": 8,
-   "seccion": "Ventajas y desventajas o comparaciones",
+   "seccion": "Predicción estática vs. dinámica",
    "columnas": [
     "Estática",
     "Dinámica"
@@ -134,7 +140,7 @@
   {
    "tipo": "tabla",
    "n": 9,
-   "seccion": "Ventajas y desventajas o comparaciones",
+   "seccion": "Los 3 casos de relleno del delay slot",
    "columnas": [
     "Caso 1 — antes del salto",
     "Caso 2 — destino del salto",
@@ -144,7 +150,7 @@
   {
    "tipo": "tabla",
    "n": 10,
-   "seccion": "Ejemplo del curso",
+   "seccion": "Segmentación en el i80486",
    "columnas": [
     "Etapa",
     "Nombre"
@@ -153,7 +159,7 @@
   {
    "tipo": "tabla",
    "n": 11,
-   "seccion": "Ejemplo del curso",
+   "seccion": "Segmentación en el i80486",
    "columnas": [
     "Caso",
     "Situación",
@@ -163,7 +169,7 @@
   {
    "tipo": "listado",
    "n": 3,
-   "seccion": "Ejemplo del curso",
+   "seccion": "nanoMIPS multifuncional — punto flotante",
    "lineas": [
     "ADD.D F1, F2, F3",
     "ADD.D F4, F5, F6"
@@ -172,7 +178,7 @@
   {
    "tipo": "tabla",
    "n": 12,
-   "seccion": "Ejemplo del curso",
+   "seccion": "nanoMIPS multifuncional — punto flotante",
    "columnas": [
     "Unidad de punto flotante",
     "Etapas"

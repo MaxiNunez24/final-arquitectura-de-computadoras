@@ -5,35 +5,35 @@
    "titulo": "Buses"
   },
   {
-   "t": 1.52,
+   "t": 1.53,
    "titulo": "Definición"
   },
   {
-   "t": 23.55,
+   "t": 23.58,
    "titulo": "Desarrollo"
   },
   {
-   "t": 364.5,
+   "t": 365.47,
    "titulo": "Diagrama"
   },
   {
-   "t": 469.96,
+   "t": 471.33,
    "titulo": "Ventajas y desventajas o comparaciones"
   },
   {
-   "t": 528.28,
+   "t": 529.85,
    "titulo": "Ejemplo del curso"
   },
   {
-   "t": 707.82,
+   "t": 710.2,
    "titulo": "Repaso de este tema"
   },
   {
-   "t": 713.42,
+   "t": 715.6,
    "titulo": "Preguntas de final sobre este tema"
   },
   {
-   "t": 719.3,
+   "t": 721.44,
    "titulo": "Fuentes citadas"
   }
  ],
@@ -41,7 +41,7 @@
   {
    "tipo": "tabla",
    "n": 1,
-   "seccion": "Desarrollo",
+   "seccion": "Estructuras de interconexión",
    "columnas": [
     "Unidad",
     "Qué recibe y qué envía"
@@ -50,7 +50,7 @@
   {
    "tipo": "tabla",
    "n": 2,
-   "seccion": "Desarrollo",
+   "seccion": "Los 3 buses del sistema",
    "columnas": [
     "Bus",
     "Qué transmite",
@@ -60,7 +60,7 @@
   {
    "tipo": "tabla",
    "n": 3,
-   "seccion": "Desarrollo",
+   "seccion": "Tipos de buses: dedicados y multiplexados",
    "columnas": [
     "Dedicados",
     "Multiplexados"
@@ -69,7 +69,7 @@
   {
    "tipo": "tabla",
    "n": 4,
-   "seccion": "Desarrollo",
+   "seccion": "Arbitraje del bus",
    "columnas": [
     "Centralizado",
     "Distribuido"
@@ -78,7 +78,7 @@
   {
    "tipo": "tabla",
    "n": 5,
-   "seccion": "Desarrollo",
+   "seccion": "El bus PCI",
    "columnas": [
     "Grupo",
     "Contenido"
@@ -87,7 +87,7 @@
   {
    "tipo": "tabla",
    "n": 6,
-   "seccion": "Desarrollo",
+   "seccion": "SCSI",
    "columnas": [
     "SCSI (paralela)",
     "FireWire (serie, IEEE 1394)"
@@ -96,7 +96,7 @@
   {
    "tipo": "tabla",
    "n": 7,
-   "seccion": "Ventajas y desventajas o comparaciones",
+   "seccion": "Un solo bus vs. jerarquía de buses",
    "columnas": [
     "Un único bus",
     "Jerarquía de buses"
@@ -105,7 +105,7 @@
   {
    "tipo": "tabla",
    "n": 8,
-   "seccion": "Ventajas y desventajas o comparaciones",
+   "seccion": "Evolución de la jerarquía de buses — comparativa de anchos de banda",
    "columnas": [
     "Sistema",
     "FSB (Front Side Bus)",
