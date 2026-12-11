@@ -530,6 +530,9 @@ aislando el bit de busy, y sólo sale cuando vale 0**. Ése es el *"vuelve al pa
     ambos, pero **si un enunciado viejo menciona MSX88 y uno nuevo VonSim, están
     hablando del mismo modelo de máquina con distinta herramienta**.
 
+    Los tres, con qué dispositivos trae cada uno y en qué se diferencian, están
+    juntos en [Los 3 simuladores](../simuladores.md).
+
 <p class="fuentes">Fuente: <code>Prácticas/Practica 2 - E_S - Resolución - AC25.pdf</code>, p. 1–4.</p>
 
 ## Repaso de este tema

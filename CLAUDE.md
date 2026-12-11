@@ -494,6 +494,49 @@ Cómo está armado:
 | Plegado | `web/public/diagramas.js` |
 | Estilos | la sección «Diagramas mnemotécnicos» de `web/src/styles/astro.css` |
 
+#### La versión que dio la cátedra
+
+Pedido el **11/12/2026**. Cada diagrama puede traer un segundo dibujo, plegado,
+con la **forma que le dio la cátedra**. Los dos hacen falta y ninguno reemplaza
+al otro: el mnemotécnico sirve para **acordarse**, el oficial para
+**reconocer** —es la figura que el profesor dibujó en clase y la que va a
+esperar ver en la hoja—.
+
+!!! danger "NO es la imagen de la filmina: es un redibujo"
+    Las fuentes son material de cátedra y **el repo es público**; `fuentes/`
+    está en `.gitignore` justamente por eso. Así que no se publica ni un byte
+    del PDF: cada oficial es un **SVG escrito a mano** con la misma estructura
+    y los mismos rótulos. De paso se adapta al ancho y al tema oscuro, que una
+    captura no hace. **Decisión del usuario, 11/12/2026**, sobre la alternativa
+    de recortar las filminas.
+
+| | Dónde |
+|---|---|
+| Los SVG | `docs/diagramas/oficiales/*.svg` — **versionados**, escritos a mano |
+| Qué diagrama tiene cuál | la clave `oficial:` en `data/diagramas.yml` |
+| Quien lo inyecta | `oficial_html()` en `scripts/gen_diagramas.py` |
+| Estilos | la sección «Como lo dio la cátedra» de `astro.css` |
+
+`validar()` **aborta** si un `oficial` apunta a un SVG que no está, o si le
+falta `archivo`, `resumen` o `cita`.
+
+Al 11/12/2026 hay **2**, los de caché:
+
+| Oficial | Filmina | Qué cambia respecto del mnemotécnico |
+|---|---|---|
+| `jerarquia-memoria.svg` | fil. 11 | **No es una pirámide**: es un embudo que se abre del procesador hacia la cinta, con velocidad en ns y tamaño en bytes en dos filas debajo. La pirámide sale del *texto* de la fil. 8 |
+| `correspondencias-cache.svg` | fil. 43 | No compara campos de la dirección: muestra **el bloque 5 y adónde llega la flecha** — una línea en directa, las cuatro en asociativa, las dos del conjunto 1 en 2 vías |
+
+!!! warning "El embudo se desliza, no se achica"
+    Es ancho por naturaleza. Metido a la fuerza en 375 px la letra queda en
+    5 px, así que lleva `of--ancha` (min-width 620 px) y el marco se desliza de
+    costado, con un aviso que sólo aparece en pantalla angosta.
+
+!!! warning "`of__nota` va en un `div`, no en un `p`"
+    `rico()` emite párrafos, y un `<p>` dentro de otro es HTML inválido: el
+    navegador lo parte y se pierde el estilo. Es lo mismo que ya hacía
+    `dg__nota`.
+
 #### «Armá el diagrama»: el modo de arrastrar
 
 Pedido el 11/12/2026. Cada diagrama de 3 rótulos o más gana un tercer
@@ -555,6 +598,37 @@ se agrega es el campo `mnemo`, que resume **la forma**, no el tema.
 !!! warning "Nunca dejar una línea en blanco dentro del HTML generado"
     El procesador de markdown vuelve a modo markdown y mete `<p>` en el medio.
     Por eso `diagrama_html()` devuelve **todo en una sola línea**.
+
+### Los 3 simuladores (`docs/simuladores.md`)
+
+Página escrita a mano, agregada el **11/12/2026**. La cursada usa **tres**
+simuladores y los enunciados viejos nombran uno donde los nuevos nombran otro:
+
+| Simulador | Dónde | Qué modela |
+|---|---|---|
+| **MSX88** | las teorías (clase 1, clase 2 y su anexo) | una versión simplificada del i8088 |
+| **VonSim** | las prácticas 2 y 3 | la misma máquina, con PIC, PIO, Handshake y dispositivos |
+| **WinMIPS64** | la práctica 4 y el anexo de la clase 6 | un MIPS64, **RISC** |
+
+La cobertura ya existía repartida en 7 fichas; lo que faltaba era un lugar
+donde estuviera junto «cuál es cuál». La página no agrega contenido: junta lo
+que ya estaba citado y suma las fil. 68–71 de la clase 1 (el repertorio del
+MSX88 y sus reglas de operandos) y los dispositivos de VonSim de la práctica 2.
+
+!!! danger "La cátedra llama RISC al WinMIPS64, pero NO llama CISC al 80x86"
+    El objetivo de la práctica 4 dice textual *«procesadores con sets reducidos
+    de instrucciones (RISC)»*. En cambio **la clase 6 nunca nombra al 8086 ni
+    al 80x86**: su apartado «Procesadores CISC» hace el estudio de uso de
+    instrucciones **sobre VAX, PDP-11 y MC68000**. Decirle «el CISC» al
+    MSX88/VonSim es la abreviatura de todo el mundo, pero **no sale de las
+    filminas** y la página lo dice.
+
+!!! note "El emparejamiento del ejercicio 2 de la práctica 4 no se transcribió"
+    El ejercicio se llama literalmente «VonSim vs WinMIPS64» y es lo más cerca
+    que está la cátedra de comparar las dos máquinas. **Las correspondencias
+    están dibujadas con flechas en el PDF**, no escritas, así que no se pueden
+    extraer como texto: reconstruirlas a ojo sería inventarlas. Está marcado
+    con un TODO en la página.
 
 ### El mapa de lectura de Stallings (`data/stallings.yml`)
 
@@ -662,6 +736,16 @@ Detalles que conviene no deshacer:
   Metiéndolos en la firma, retocar un título obligaba a resintetizar 3 h 30.
   **Si cambiás el texto hablado de un tema, el `.sha` de los otros diez
   sigue valiendo:** regenerá sólo ése con `--tema <slug>`.
+- **El anexo enlaza con la tabla de verdad, y el id lo pone el JS.** Cada
+  entrada es un link. El `id` al que apunta **no se escribe en la ficha**:
+  `audio.js` lo pone al cargar, buscando cada cosa **por su contenido** —los
+  encabezados de la tabla, el texto de la fórmula—. Por posición no sirve: el
+  cronograma del cauce es un diagrama dibujado como `<table>`, que el audio
+  saltea y el navegador cuenta igual, así que en `segmentacion` y
+  `soluciones-segmentacion` la numeración corre una. Varias fórmulas seguidas
+  son **un solo `<p>`** del blockquote y comparten ancla, que es donde están.
+  En `/audio/` el link cruza a la ficha, y el salto se repite una vez puestos
+  los id porque el navegador ya intentó ir al hash antes de que existieran.
 - El reproductor **retoma en el primer `play`, no al cargar**: con
   `preload="none"` el navegador todavía no sabe la duración y fijar
   `currentTime` antes de tener metadata se ignora sin avisar.

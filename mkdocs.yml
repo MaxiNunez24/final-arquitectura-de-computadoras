@@ -102,6 +102,7 @@ nav:
   - Audiolibro: audio.md
   - Videos: video.md
   - Qué leer de Stallings: stallings.md
+  - Los 3 simuladores: simuladores.md
   - Temas:
       - temas/index.md
       - Interrupciones: temas/interrupciones.md

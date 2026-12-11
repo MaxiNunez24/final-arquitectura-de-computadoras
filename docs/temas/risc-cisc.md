@@ -469,7 +469,9 @@ datos separadas** (tipo Harvard) y cauce diseñado para 1 instrucción por ciclo
 ### El MIPS64 del simulador WinMIPS64
 
 El anexo de la clase 6 describe el **MIPS64** que implementa el simulador
-**WinMIPS64**, un RISC real donde se ven las características del enfoque:
+**WinMIPS64**, un RISC real donde se ven las características del enfoque
+(la comparación con los otros dos simuladores de la materia está en
+[Los 3 simuladores](../simuladores.md)):
 
 - **32 registros de uso general** (r0..r31, 64 bits), **excepto r0 que es siempre
   igual a 0**.
