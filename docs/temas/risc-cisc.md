@@ -77,7 +77,6 @@ también el trabajo de elaboración de compiladores—, sobre todo considerando 
 **El mayor soporte tiende a reducir el GAP semántico, agregando instrucciones de
 máquina más complejas que resuelvan las sentencias del HLL más directamente.**
 
-
 <!-- practica:inicio INL-RISC-01 -->
 !!! question "Comprobación rápida"
     Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
@@ -325,7 +324,6 @@ variables más usadas o las que más tiempo permanecerán en el registro**.
 
 <p class="fuentes">Fuente: <code>Teorías/06 Arq clase6 RISC.pdf</code>, fil. 3–5, 6–8, 9–11, 12–19, 24–25, 26–38, 40–41, 42.</p>
 
-
 <!-- practica:inicio INL-RISC-02 -->
 !!! question "Comprobación rápida"
     Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
@@ -529,3 +527,7 @@ Terminaste de leer. Ahora **producí**, que es lo que se evalúa:
 Computadoras*, William Stallings, capítulo 12, 5.ª ed.; *Diseño y evaluación de
 arquitecturas de computadoras*, M. Beltrán y A. Guzmán, capítulo 1, 1.ª ed.;
 *Arquitectura de computadores — Un enfoque estructurado*, Hennessy y Patterson.
+
+<!-- stallings:inicio risc-cisc -->
+<details class="st__det"><summary><strong>Dónde leer esto en Stallings</strong> <span>(1 capítulo)</span></summary><section class="st" data-tema="risc-cisc"><div class="st__cap"><p class="st__cab"><span class="st__cn">Cap. 13</span><span class="st__ct">Computadores de repertorio reducido de instrucciones (RISC)</span><span class="st__cp">pp. 485–526</span></p><ul class="st__secs"><li><span class="st__num">13.1</span><span class="st__t">Características de la ejecución de instrucciones</span><span class="st__p">p.&nbsp;489</span></li><li><span class="st__num">13.2</span><span class="st__t">Utilización de un amplio banco de registros</span><span class="st__p">p.&nbsp;493</span></li><li><span class="st__num">13.4</span><span class="st__t">Arquitectura de repertorio reducido de instrucciones</span><span class="st__p">p.&nbsp;499</span></li><li><span class="st__num">13.5</span><span class="st__t">Segmentación en RISC</span><span class="st__p">p.&nbsp;506</span></li></ul><p class="st__nota"><strong>La comparación CISC frente a RISC es la p. 504</strong>, con la tabla que es casi la misma que la de la clase 6. La <strong>ventana de registros y su buffer circular</strong> están en 13.2, con el dibujo.</p></div></section></details>
+<!-- stallings:fin risc-cisc -->

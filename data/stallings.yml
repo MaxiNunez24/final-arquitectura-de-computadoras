@@ -1,0 +1,250 @@
+# Qué leer de Stallings para cada tema.
+#
+# PARA QUÉ. Stallings es el texto base declarado por la cátedra y es donde se
+# defiende una respuesta si el corrector pregunta de dónde sale. Esto NO
+# reemplaza a las filminas: la jerarquía de fuentes de CLAUDE.md sigue igual
+# (teorías primero, Stallings tercero y siempre señalado). Esto es un MAPA DE
+# LECTURA: dice qué capítulo y qué páginas del libro cubren cada ficha, para
+# poder leerlo en orden útil en vez de de punta a punta.
+#
+# LA REGLA NÚMERO UNO RIGE IGUAL. Acá no hay una sola línea de contenido del
+# libro: hay números de capítulo, títulos de sección tal como los trae el
+# índice del propio libro, y páginas. Nada de lo que dice Stallings se
+# transcribe ni se resume en este archivo.
+#
+# LAS PÁGINAS SON LAS IMPRESAS, no las del PDF. El desfase es de 22: la
+# página impresa 80 es la 102 del PDF. Verificado contra el encabezado de
+# cada página, que trae el número impreso. Si alguna vez hay que rehacer
+# esto:
+#
+#     pdftotext -layout -enc UTF-8 "fuentes/Libro/Stallings - ....pdf" x.txt
+#
+# El `-enc UTF-8` NO es opcional: sin él se rompen las palabras con tilde y
+# las búsquedas dan falsos negativos. Ya pasó.
+#
+# Campos de cada tema:
+#   capitulos : lista de capítulos, con su rango de páginas impresas
+#     n        : número de capítulo
+#     titulo   : título del capítulo, del índice del libro
+#     paginas  : "103-148", el rango completo del capítulo
+#     secciones: las que importan para este tema; `p` es dónde ARRANCA
+#     nota     : opcional, qué buscar ahí y qué NO está
+#   ojo       : opcional, advertencia sobre lo que el libro no cubre
+
+meta:
+  edicion: "7.ª edición, Pearson"
+  desfase_pdf: 22
+
+temas:
+
+  memoria-cache:
+    capitulos:
+      - n: 4
+        titulo: Memoria caché
+        paginas: "103-148"
+        secciones:
+          - { num: "4.1", p: 103, t: "Conceptos básicos sobre sistemas de memoria de computadores" }
+          - { num: "4.2", p: 111, t: "Principios básicos de las memorias caché" }
+          - { num: "4.3", p: 114, t: "Elementos de diseño de la caché" }
+          - { num: "4.4", p: 139, t: "Organización de la caché en el Pentium 4 y el PowerPC" }
+        nota: >-
+          **4.3 es el corazón del tema**: ahí están las tres
+          correspondencias, los algoritmos de sustitución y las políticas de
+          escritura, que es exactamente lo que pregunta el final. La
+          jerarquía de memoria completa es 4.1.
+
+  entrada-salida:
+    capitulos:
+      - n: 7
+        titulo: Entrada/salida
+        paginas: "207-252"
+        secciones:
+          - { num: "7.1", p: 209, t: "Dispositivos externos" }
+          - { num: "7.2", p: 210, t: "Módulos de E/S" }
+          - { num: "7.3", p: 217, t: "E/S programada" }
+          - { num: "7.4", p: 221, t: "E/S mediante interrupciones" }
+          - { num: "7.6", p: 235, t: "Canales y procesadores de E/S" }
+          - { num: "7.7", p: 237, t: "La interfaz externa: FireWire e InfiniBand" }
+        nota: >-
+          Las **tres técnicas de gestión** son 7.3, 7.4 y 7.5 en ese orden,
+          y el libro las compara igual que la clase 3. La estructura interna
+          del módulo de E/S es 7.2.
+
+  dma:
+    capitulos:
+      - n: 7
+        titulo: Entrada/salida
+        paginas: "207-252"
+        secciones:
+          - { num: "7.5", p: 229, t: "Acceso directo a memoria" }
+          - { num: "7.6", p: 235, t: "Canales y procesadores de E/S" }
+        nota: >-
+          7.5 trae el robo de ciclo y las tres configuraciones del DMAC
+          (bus único, bus único con DMAC integrado, bus de E/S).
+    ojo: >-
+      El **ejemplo numérico de DMA** que falta en las fichas está en el libro
+      como los problemas **7.12 y 7.13 (pp. 270–273)**, pero **sin
+      resolución**. Sirven como ejercicio, no como ejemplo resuelto.
+
+  interrupciones:
+    capitulos:
+      - n: 3
+        titulo: Perspectiva de alto nivel del funcionamiento y de las interconexiones
+        paginas: "57-102"
+        secciones:
+          - { num: "3.2", p: 61, t: "Funcionamiento del computador" }
+        nota: >-
+          Acá está el **ciclo de instrucción con la fase de interrupción**, el
+          tratamiento de interrupciones múltiples (secuencial y anidado) y
+          qué se salva en la pila. Es la contraparte de la clase 2.
+      - n: 7
+        titulo: Entrada/salida
+        paginas: "207-252"
+        secciones:
+          - { num: "7.4", p: 221, t: "E/S mediante interrupciones" }
+        nota: >-
+          El **tratamiento de la interrupción desde el lado del hardware**:
+          líneas múltiples, consulta software (polling), encadenamiento
+          (daisy chain) y arbitraje por bus.
+
+  buses:
+    capitulos:
+      - n: 3
+        titulo: Perspectiva de alto nivel del funcionamiento y de las interconexiones
+        paginas: "57-102"
+        secciones:
+          - { num: "3.3", p: 75, t: "Estructuras de interconexión" }
+          - { num: "3.4", p: 77, t: "Interconexión con buses" }
+          - { num: "3.5", p: 87, t: "PCI" }
+        nota: >-
+          **La temporización asíncrona, que las filminas dan sólo como
+          cronograma, está desarrollada acá: pp. 105–107**, con las figuras
+          3.19 y 3.20. Los elementos de diseño del bus (anchura, tipo de
+          transferencia, arbitraje) son 3.4.
+    ojo: >-
+      **SCSI** está definido en una línea en la **p. 80** y comparado con
+      FireWire en la **p. 260**: el protocolo y el arbitraje no los cubre.
+      El **Intel Core i7** no aparece: el libro es de 2006 y el i7 salió
+      en 2008.
+
+  von-neumann-y-pila:
+    capitulos:
+      - n: 3
+        titulo: Perspectiva de alto nivel del funcionamiento y de las interconexiones
+        paginas: "57-102"
+        secciones:
+          - { num: "3.1", p: 58, t: "Componentes del computador" }
+          - { num: "3.2", p: 61, t: "Funcionamiento del computador" }
+        nota: El modelo de von Neumann y el ciclo de instrucción básico.
+      - n: 10
+        titulo: "Repertorios de instrucciones: características y funciones"
+        paginas: "347-406"
+        secciones:
+          - { num: "10.1", p: 350, t: "Características de las instrucciones máquina" }
+          - { num: "10.4", p: 361, t: "Tipos de operaciones" }
+        nota: >-
+          Los **elementos de una instrucción** y el número de direcciones son
+          10.1. **Llamada a procedimiento, retorno y el uso de la pila para
+          el pasaje de parámetros** están dentro de 10.4, al final.
+      - n: 11
+        titulo: "Repertorio de instrucciones: modos de direccionamiento y formatos"
+        paginas: "407-436"
+        secciones:
+          - { num: "11.1", p: 409, t: "Direccionamiento" }
+          - { num: "11.3", p: 420, t: "Formatos de instrucciones" }
+        nota: >-
+          **Los modos de direccionamiento que las fil. 59–62 dan sólo como
+          esquemas** están desarrollados uno por uno en 11.1, pp. 408–415,
+          con la figura 11.1 y la tabla 11.1. Es de donde salió esa parte de
+          la ficha.
+      - n: 12
+        titulo: Estructura y funcionamiento del procesador
+        paginas: "437-484"
+        secciones:
+          - { num: "12.2", p: 440, t: "Organización de los registros" }
+          - { num: "12.3", p: 446, t: "Ciclo de instrucción" }
+        nota: El ciclo de instrucción detallado, con el ciclo indirecto.
+
+  segmentacion:
+    capitulos:
+      - n: 12
+        titulo: Estructura y funcionamiento del procesador
+        paginas: "437-484"
+        secciones:
+          - { num: "12.1", p: 438, t: "Organización del procesador" }
+          - { num: "12.4", p: 449, t: "Segmentación de instrucciones" }
+        nota: >-
+          12.4 es **el tema entero**: la estrategia de segmentación, el
+          diagrama de tiempos y las prestaciones. El libro usa un cauce de 6
+          etapas (FI, DI, CO, FO, EI, WO) y no el de 5 del nanoMIPS: **los
+          nombres no coinciden con los de la clase 4**, aunque la idea sí.
+
+  soluciones-segmentacion:
+    capitulos:
+      - n: 12
+        titulo: Estructura y funcionamiento del procesador
+        paginas: "437-484"
+        secciones:
+          - { num: "12.4", p: 449, t: "Segmentación de instrucciones" }
+        nota: >-
+          Dentro de 12.4: **el tratamiento de saltos** —predicción, salto
+          retardado, precaptación, buffer de bucles y las dos cadenas de
+          captación—, que es la mitad de la clase 5.
+      - n: 13
+        titulo: Computadores de repertorio reducido de instrucciones (RISC)
+        paginas: "485-526"
+        secciones:
+          - { num: "13.5", p: 506, t: "Segmentación en RISC" }
+        nota: >-
+          **El salto retardado y la planificación del compilador** están acá,
+          con el ejemplo paso a paso.
+
+  risc-cisc:
+    capitulos:
+      - n: 13
+        titulo: Computadores de repertorio reducido de instrucciones (RISC)
+        paginas: "485-526"
+        secciones:
+          - { num: "13.1", p: 489, t: "Características de la ejecución de instrucciones" }
+          - { num: "13.2", p: 493, t: "Utilización de un amplio banco de registros" }
+          - { num: "13.4", p: 499, t: "Arquitectura de repertorio reducido de instrucciones" }
+          - { num: "13.5", p: 506, t: "Segmentación en RISC" }
+        nota: >-
+          **La comparación CISC frente a RISC es la p. 504**, con la tabla
+          que es casi la misma que la de la clase 6. La **ventana de
+          registros y su buffer circular** están en 13.2, con el dibujo.
+
+  superescalares:
+    capitulos:
+      - n: 14
+        titulo: "Paralelismo en las instrucciones y procesadores superescalares"
+        paginas: "527-562"
+        secciones:
+          - { num: "14.1", p: 529, t: "Visión de conjunto" }
+          - { num: "14.2", p: 533, t: "Cuestiones relacionadas con el diseño" }
+          - { num: "14.3", p: 542, t: "El Pentium 4" }
+        nota: >-
+          14.1 trae **superescalar frente a supersegmentado** y las
+          limitaciones (dependencia verdadera, de recursos, de salida,
+          antidependencia). 14.2 trae **el paralelismo a nivel de
+          instrucciones, la emisión de instrucciones y el renombramiento de
+          registros**.
+
+  paralelismo:
+    capitulos:
+      - n: 18
+        titulo: Procesamiento paralelo
+        paginas: "667-724"
+        secciones:
+          - { num: "18.1", p: 670, t: "Organizaciones con varios procesadores" }
+          - { num: "18.2", p: 672, t: "Multiprocesadores simétricos" }
+          - { num: "18.3", p: 680, t: "Coherencia de caché y el protocolo MESI" }
+          - { num: "18.4", p: 686, t: "Procesamiento multihebra y multiprocesadores monochip" }
+          - { num: "18.5", p: 694, t: "Clusters" }
+          - { num: "18.6", p: 700, t: "Acceso no uniforme a memoria" }
+          - { num: "18.7", p: 704, t: "Computación vectorial" }
+        nota: >-
+          **18.1 es la taxonomía de Flynn**, con los mismos cuatro casos que
+          la fil. 6. Y ojo: **el libro pone los clusters y los NUMA en
+          secciones separadas (18.5 y 18.6)**, que es la lectura que
+          prevalece en la ficha frente a la contradicción de la fil. 33.

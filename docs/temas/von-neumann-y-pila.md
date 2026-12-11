@@ -105,7 +105,6 @@ memoria o E/S**.
 
 <p class="fuentes">Fuente: <code>Teorías/Arq Clase1 Repaso OC.pdf</code>, fil. 63–66.</p>
 
-
 <!-- practica:inicio INL-VN-00 -->
 !!! question "Comprobación rápida"
     Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
@@ -202,7 +201,6 @@ se desarrolla con las características completas.
 
 <p class="fuentes">Fuente: <code>Teorías/Arq Clase1 Repaso OC.pdf</code>, fil. 32–40.</p>
 
-
 <!-- practica:inicio INL-VN-03 -->
 !!! question "Comprobación rápida"
     Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
@@ -274,7 +272,6 @@ tipos de accesos.** Y el dato que conviene tener escrito: **en general, los
 accesos no alineados son más lentos que los alineados.**
 
 <p class="fuentes">Fuente: <code>Teorías/Arq Clase1 Repaso OC.pdf</code>, fil. 41–48.</p>
-
 
 <!-- practica:inicio INL-VN-04 -->
 !!! question "Comprobación rápida"
@@ -363,7 +360,6 @@ repertorio de un procesador pertenecen a alguna de estas **siete categorías**:
     - **`Halt`:** suspensión de actividades
 
 <p class="fuentes">Fuente: <code>Teorías/Arq Clase1 Repaso OC.pdf</code>, fil. 49–56.</p>
-
 
 <!-- practica:inicio INL-VN-05 -->
 !!! question "Comprobación rápida"
@@ -482,7 +478,6 @@ Qué hace cada uno:
 
 <p class="fuentes">Fuente: <code>Teorías/Arq Clase1 Repaso OC.pdf</code>, fil. 58–62 (definición, enumeración y los 4 esquemas). El desarrollo de cada modo y la tabla de ventajas y desventajas: <code>Libro/Stallings - Organizacion y Arquitectura de Computadores - 7ma ed.pdf</code>, p. 408–415 (Figura 11.1 y Tabla 11.1 en p. 409–410).</p>
 
-
 <!-- practica:inicio INL-VN-06 -->
 !!! question "Comprobación rápida"
     Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
@@ -578,7 +573,6 @@ agregar recursos a la CPU**.
     pila**.
 
 <p class="fuentes">Fuente: <code>Teorías/1 anexo clase 01 sobre maq_de_Ndir.pdf</code>, fil. 1–5.</p>
-
 
 <!-- practica:inicio INL-VN-01 -->
 !!! question "Comprobación rápida"
@@ -765,7 +759,6 @@ simplifican en dos:**
     - **Guardar el estado del procesador** en ese momento (flags).
 
 <p class="fuentes">Fuente: <code>Teorías/Arq Clase1 Repaso OC.pdf</code>, fil. 87–96 (subrutinas), fil. 97–99 (los 3 métodos de pasaje), fil. 100–121 (el ejemplo desarrollado) y fil. 122–127 (anidamiento).</p>
-
 
 <!-- practica:inicio INL-VN-02 -->
 !!! question "Comprobación rápida"
@@ -1033,3 +1026,7 @@ señalados como tales en cada sección—:
 - `Finales/Resumen AC Guaymas.docx.pdf` — p. 1–2, "Clase 1 – Repaso": pila, pasaje
   de parámetros, subrutinas, anidamiento.
 - `Finales/Resumen Arq oct2022.docx.pdf` — p. 20, funciones principales de la pila.
+
+<!-- stallings:inicio von-neumann-y-pila -->
+<details class="st__det"><summary><strong>Dónde leer esto en Stallings</strong> <span>(4 capítulos)</span></summary><section class="st" data-tema="von-neumann-y-pila"><div class="st__cap"><p class="st__cab"><span class="st__cn">Cap. 3</span><span class="st__ct">Perspectiva de alto nivel del funcionamiento y de las interconexiones</span><span class="st__cp">pp. 57–102</span></p><ul class="st__secs"><li><span class="st__num">3.1</span><span class="st__t">Componentes del computador</span><span class="st__p">p.&nbsp;58</span></li><li><span class="st__num">3.2</span><span class="st__t">Funcionamiento del computador</span><span class="st__p">p.&nbsp;61</span></li></ul><p class="st__nota">El modelo de von Neumann y el ciclo de instrucción básico.</p></div><div class="st__cap"><p class="st__cab"><span class="st__cn">Cap. 10</span><span class="st__ct">Repertorios de instrucciones: características y funciones</span><span class="st__cp">pp. 347–406</span></p><ul class="st__secs"><li><span class="st__num">10.1</span><span class="st__t">Características de las instrucciones máquina</span><span class="st__p">p.&nbsp;350</span></li><li><span class="st__num">10.4</span><span class="st__t">Tipos de operaciones</span><span class="st__p">p.&nbsp;361</span></li></ul><p class="st__nota">Los <strong>elementos de una instrucción</strong> y el número de direcciones son 10.1. <strong>Llamada a procedimiento, retorno y el uso de la pila para el pasaje de parámetros</strong> están dentro de 10.4, al final.</p></div><div class="st__cap"><p class="st__cab"><span class="st__cn">Cap. 11</span><span class="st__ct">Repertorio de instrucciones: modos de direccionamiento y formatos</span><span class="st__cp">pp. 407–436</span></p><ul class="st__secs"><li><span class="st__num">11.1</span><span class="st__t">Direccionamiento</span><span class="st__p">p.&nbsp;409</span></li><li><span class="st__num">11.3</span><span class="st__t">Formatos de instrucciones</span><span class="st__p">p.&nbsp;420</span></li></ul><p class="st__nota"><strong>Los modos de direccionamiento que las fil. 59–62 dan sólo como esquemas</strong> están desarrollados uno por uno en 11.1, pp. 408–415, con la figura 11.1 y la tabla 11.1. Es de donde salió esa parte de la ficha.</p></div><div class="st__cap"><p class="st__cab"><span class="st__cn">Cap. 12</span><span class="st__ct">Estructura y funcionamiento del procesador</span><span class="st__cp">pp. 437–484</span></p><ul class="st__secs"><li><span class="st__num">12.2</span><span class="st__t">Organización de los registros</span><span class="st__p">p.&nbsp;440</span></li><li><span class="st__num">12.3</span><span class="st__t">Ciclo de instrucción</span><span class="st__p">p.&nbsp;446</span></li></ul><p class="st__nota">El ciclo de instrucción detallado, con el ciclo indirecto.</p></div></section></details>
+<!-- stallings:fin von-neumann-y-pila -->

@@ -45,7 +45,6 @@ hardware".** Estrategias usadas:
 | **2** | **Separación del recurso en conflicto** | **Separar memorias de instrucciones y datos** (MI y MD) |
 | **3** | **Subdividir el acceso al recurso** | En el acceso al **banco de registros**: la **escritura** de un registro se hace en el **primer semiciclo** de reloj y la **lectura en el segundo semiciclo**, con lo que en un ciclo se pueden hacer las 2 operaciones —**siempre y cuando la velocidad del recurso lo soporte**— |
 
-
 <!-- practica:inicio INL-SOL-01 -->
 !!! question "Comprobación rápida"
     Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
@@ -190,7 +189,6 @@ El compilador continúa con este proceso intentando reordenar las instrucciones
 para evitar los conflictos. **En caso de no poder resolverlos, deberá insertar
 instrucciones de NO-OPERACIÓN (NOP)** para eliminar los que persisten luego del
 reordenado.
-
 
 <!-- practica:inicio INL-SOL-02 -->
 !!! question "Comprobación rápida"
@@ -343,7 +341,6 @@ salto**. Pueden ser de 2 tipos:
     buffer**. Es **muy eficaz para pequeños bucles y saltos, si el buffer es capaz
     de contener todo el bucle**. Funciona parecido a la caché, **sólo que contiene
     instrucciones consecutivas únicamente**.
-
 
 <!-- practica:inicio INL-SOL-03 -->
 !!! question "Comprobación rápida"
@@ -557,3 +554,7 @@ Terminaste de leer. Ahora **producí**, que es lo que se evalúa:
 
 **Referencias que da la propia cátedra** (fil. 69): W. Stallings, 5.ª ed., capítulo
 11; Hwang & Briggs, *Computer Architecture & Parallel Processing*, capítulo 10.
+
+<!-- stallings:inicio soluciones-segmentacion -->
+<details class="st__det"><summary><strong>Dónde leer esto en Stallings</strong> <span>(2 capítulos)</span></summary><section class="st" data-tema="soluciones-segmentacion"><div class="st__cap"><p class="st__cab"><span class="st__cn">Cap. 12</span><span class="st__ct">Estructura y funcionamiento del procesador</span><span class="st__cp">pp. 437–484</span></p><ul class="st__secs"><li><span class="st__num">12.4</span><span class="st__t">Segmentación de instrucciones</span><span class="st__p">p.&nbsp;449</span></li></ul><p class="st__nota">Dentro de 12.4: <strong>el tratamiento de saltos</strong> —predicción, salto retardado, precaptación, buffer de bucles y las dos cadenas de captación—, que es la mitad de la clase 5.</p></div><div class="st__cap"><p class="st__cab"><span class="st__cn">Cap. 13</span><span class="st__ct">Computadores de repertorio reducido de instrucciones (RISC)</span><span class="st__cp">pp. 485–526</span></p><ul class="st__secs"><li><span class="st__num">13.5</span><span class="st__t">Segmentación en RISC</span><span class="st__p">p.&nbsp;506</span></li></ul><p class="st__nota"><strong>El salto retardado y la planificación del compilador</strong> están acá, con el ejemplo paso a paso.</p></div></section></details>
+<!-- stallings:fin soluciones-segmentacion -->

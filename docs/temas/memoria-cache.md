@@ -134,7 +134,6 @@ principal:
     varios ciclos extra.**
     [Ver segmentación de cauce](segmentacion.md).
 
-
 <!-- practica:inicio INL-CAC-01 -->
 !!! question "Comprobación rápida"
     Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
@@ -157,7 +156,6 @@ que se apoya en 2 principios **de carácter empírico**:
 - **Principio de localidad espacial de las referencias:** *es altamente probable
   que los próximos elementos de memoria referenciados estén en las proximidades
   de los últimos referenciados.*
-
 
 <!-- practica:inicio INL-CAC-02 -->
 !!! question "Comprobación rápida"
@@ -283,7 +281,6 @@ más empleadas:
     - **En general, la función asociativa por conjuntos combina lo mejor de las
       otras dos correspondencias** (asociativa y directa).
 
-
 <!-- practica:inicio INL-CAC-03 -->
 !!! question "Comprobación rápida"
     Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
@@ -348,7 +345,6 @@ Las políticas son **distintas en aciertos que en fallos**.
     | **Se combina habitualmente con** | **write-through** | **write-back** |
 
 <p class="fuentes">Fuente: <code>Teorías/07 Arq clase7 Memoria.pdf</code>, fil. 3–15, 17–27, 28–32, 41, 42–55, 56–60, 61–64.</p>
-
 
 <!-- practica:inicio INL-CAC-04 -->
 !!! question "Comprobación rápida"
@@ -573,3 +569,7 @@ Terminaste de leer. Ahora **producí**, que es lo que se evalúa:
 Computadoras*, William Stallings, capítulo 4, 5.ª ed.; *Diseño y evaluación de
 arquitecturas de computadoras*, M. Beltrán y A. Guzmán, capítulo 2, apartados 2.1
 a 2.4, 1.ª ed.
+
+<!-- stallings:inicio memoria-cache -->
+<details class="st__det"><summary><strong>Dónde leer esto en Stallings</strong> <span>(1 capítulo)</span></summary><section class="st" data-tema="memoria-cache"><div class="st__cap"><p class="st__cab"><span class="st__cn">Cap. 4</span><span class="st__ct">Memoria caché</span><span class="st__cp">pp. 103–148</span></p><ul class="st__secs"><li><span class="st__num">4.1</span><span class="st__t">Conceptos básicos sobre sistemas de memoria de computadores</span><span class="st__p">p.&nbsp;103</span></li><li><span class="st__num">4.2</span><span class="st__t">Principios básicos de las memorias caché</span><span class="st__p">p.&nbsp;111</span></li><li><span class="st__num">4.3</span><span class="st__t">Elementos de diseño de la caché</span><span class="st__p">p.&nbsp;114</span></li><li><span class="st__num">4.4</span><span class="st__t">Organización de la caché en el Pentium 4 y el PowerPC</span><span class="st__p">p.&nbsp;139</span></li></ul><p class="st__nota"><strong>4.3 es el corazón del tema</strong>: ahí están las tres correspondencias, los algoritmos de sustitución y las políticas de escritura, que es exactamente lo que pregunta el final. La jerarquía de memoria completa es 4.1.</p></div></section></details>
+<!-- stallings:fin memoria-cache -->

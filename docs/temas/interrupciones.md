@@ -47,7 +47,6 @@ de un evento. Por lo tanto se requieren **3 acciones**:
    interrupción. Como mínimo recupera el PC y el PSW, y así retoma la tarea
    suspendida en el punto en que fue interrumpida.
 
-
 <!-- practica:inicio INL-INT-01 -->
 !!! question "Comprobación rápida"
     Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
@@ -112,7 +111,6 @@ tienen—:
     llamadas a funciones del BIOS y el SO la que se necesita y reemplazar en el
     código la dirección de esa función invocada —también muy complicado—.
 
-
 <!-- practica:inicio INL-INT-02 -->
 !!! question "Comprobación rápida"
     Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
@@ -151,7 +149,6 @@ atendida, **incluso si hay una interrupción en curso**.
       las interrupciones previas** (de menor prioridad).
     - Terminadas todas las rutinas de gestión de interrupciones, se retoma el
       programa del usuario.
-
 
 <!-- practica:inicio INL-INT-03 -->
 !!! question "Comprobación rápida"
@@ -256,7 +253,6 @@ La **opción 3** se conoce como **interrupciones vectorizadas**. El escenario es
 Además tiene los registros **INT0…INT7**, con el vector de cada interrupción.
 
 <p class="fuentes">Fuente: <code>Teorías/02 Arq clase2 Interrupciones.pdf</code>, fil. 6–7, 8–20, 21–31, 32–36, 43.</p>
-
 
 <!-- practica:inicio INL-INT-04 -->
 !!! question "Comprobación rápida"
@@ -517,3 +513,7 @@ Terminaste de leer. Ahora **producí**, que es lo que se evalúa:
 **Referencias que da la propia cátedra** (fil. 46): William Stallings, capítulo 3;
 MSX88, Manual de usuario. Lectura recomendada: *"Interrupciones en la arquitectura
 INTEL IA32"*, Blázquez, J.M., 2004.
+
+<!-- stallings:inicio interrupciones -->
+<details class="st__det"><summary><strong>Dónde leer esto en Stallings</strong> <span>(2 capítulos)</span></summary><section class="st" data-tema="interrupciones"><div class="st__cap"><p class="st__cab"><span class="st__cn">Cap. 3</span><span class="st__ct">Perspectiva de alto nivel del funcionamiento y de las interconexiones</span><span class="st__cp">pp. 57–102</span></p><ul class="st__secs"><li><span class="st__num">3.2</span><span class="st__t">Funcionamiento del computador</span><span class="st__p">p.&nbsp;61</span></li></ul><p class="st__nota">Acá está el <strong>ciclo de instrucción con la fase de interrupción</strong>, el tratamiento de interrupciones múltiples (secuencial y anidado) y qué se salva en la pila. Es la contraparte de la clase 2.</p></div><div class="st__cap"><p class="st__cab"><span class="st__cn">Cap. 7</span><span class="st__ct">Entrada/salida</span><span class="st__cp">pp. 207–252</span></p><ul class="st__secs"><li><span class="st__num">7.4</span><span class="st__t">E/S mediante interrupciones</span><span class="st__p">p.&nbsp;221</span></li></ul><p class="st__nota">El <strong>tratamiento de la interrupción desde el lado del hardware</strong>: líneas múltiples, consulta software (polling), encadenamiento (daisy chain) y arbitraje por bus.</p></div></section></details>
+<!-- stallings:fin interrupciones -->

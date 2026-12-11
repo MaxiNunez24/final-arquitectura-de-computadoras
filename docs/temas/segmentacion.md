@@ -267,7 +267,6 @@ cauce de datos, usando registros sincrónicos entre cada etapa**.
 - Notar que en el quinto ciclo el procesador está **ejecutando 5 instrucciones
   simultáneamente, pero en distintas fases**.
 
-
 <!-- practica:inicio INL-SEG-01 -->
 !!! question "Comprobación rápida"
     Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
@@ -311,7 +310,6 @@ de etapas del cauce.**
    estuviera dividida y fuera una sola, los segmentos F (búsqueda de la
    instrucción) y M (acceso a memoria) accederían ambos a la misma memoria.
 3. **Los programas tienen instrucciones de salto.**
-
 
 <!-- practica:inicio INL-SEG-02 -->
 !!! question "Comprobación rápida"
@@ -366,7 +364,6 @@ cómo se ejecute otra** —por ejemplo, un salto y los 2 posibles caminos—. Pu
 ocurrir cuando se va a ejecutar una **instrucción de salto condicional**: una
 instrucción tiene que **calcular el nuevo valor que modifica el PC**, y **la
 próxima instrucción no puede comenzar hasta que no se resuelva el salto**.
-
 
 <!-- practica:inicio INL-SEG-03 -->
 !!! question "Comprobación rápida"
@@ -538,3 +535,7 @@ Terminaste de leer. Ahora **producí**, que es lo que se evalúa:
 **Referencias que da la propia cátedra** (fil. 67): W. Stallings, 5.ª ed., capítulo
 11; Hwang & Briggs, *Computer Architecture & Parallel Processing*, capítulo 10;
 M. Pardo y A. Sacristán, *Diseño y evaluación de arquitecturas de computadoras*.
+
+<!-- stallings:inicio segmentacion -->
+<details class="st__det"><summary><strong>Dónde leer esto en Stallings</strong> <span>(1 capítulo)</span></summary><section class="st" data-tema="segmentacion"><div class="st__cap"><p class="st__cab"><span class="st__cn">Cap. 12</span><span class="st__ct">Estructura y funcionamiento del procesador</span><span class="st__cp">pp. 437–484</span></p><ul class="st__secs"><li><span class="st__num">12.1</span><span class="st__t">Organización del procesador</span><span class="st__p">p.&nbsp;438</span></li><li><span class="st__num">12.4</span><span class="st__t">Segmentación de instrucciones</span><span class="st__p">p.&nbsp;449</span></li></ul><p class="st__nota">12.4 es <strong>el tema entero</strong>: la estrategia de segmentación, el diagrama de tiempos y las prestaciones. El libro usa un cauce de 6 etapas (FI, DI, CO, FO, EI, WO) y no el de 5 del nanoMIPS: <strong>los nombres no coinciden con los de la clase 4</strong>, aunque la idea sí.</p></div></section></details>
+<!-- stallings:fin segmentacion -->

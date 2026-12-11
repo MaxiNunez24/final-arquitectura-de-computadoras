@@ -90,7 +90,6 @@ Del bus del sistema entran el **bus de datos**, las **líneas de dirección** y 
 control** hacia el dispositivo externo, manejadas por la **lógica del interfaz a
 dispositivo externo**.
 
-
 <!-- practica:inicio INL-ES-01 -->
 !!! question "Comprobación rápida"
     Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
@@ -187,7 +186,6 @@ salida. Existen **2 técnicas de acceso** a estos registros:
         - **Salida:** `OUT dest, fuente` — `fuente` es AL o AX (8 o 16 bits) y
           `dest` un número de 8 bits sin signo (0 a 255) o DX (0 a 65535).
 
-
 <!-- practica:inicio INL-ES-02 -->
 !!! question "Comprobación rápida"
     Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
@@ -267,7 +265,6 @@ Es la tercera técnica, en la que la CPU **no interviene** en la transferencia d
 cada dato.
 
 [:material-arrow-right-circle: Ver la ficha completa de DMA](dma.md)
-
 
 <!-- practica:inicio INL-ES-03 -->
 !!! question "Comprobación rápida"
@@ -560,3 +557,7 @@ Terminaste de leer. Ahora **producí**, que es lo que se evalúa:
 
 **Referencias que da la propia cátedra** (fil. 65): W. Stallings, 5.ª ed.,
 capítulo 6; `http://www.pcguide.com/ref/mbsys/res/irq/func.htm`.
+
+<!-- stallings:inicio entrada-salida -->
+<details class="st__det"><summary><strong>Dónde leer esto en Stallings</strong> <span>(1 capítulo)</span></summary><section class="st" data-tema="entrada-salida"><div class="st__cap"><p class="st__cab"><span class="st__cn">Cap. 7</span><span class="st__ct">Entrada/salida</span><span class="st__cp">pp. 207–252</span></p><ul class="st__secs"><li><span class="st__num">7.1</span><span class="st__t">Dispositivos externos</span><span class="st__p">p.&nbsp;209</span></li><li><span class="st__num">7.2</span><span class="st__t">Módulos de E/S</span><span class="st__p">p.&nbsp;210</span></li><li><span class="st__num">7.3</span><span class="st__t">E/S programada</span><span class="st__p">p.&nbsp;217</span></li><li><span class="st__num">7.4</span><span class="st__t">E/S mediante interrupciones</span><span class="st__p">p.&nbsp;221</span></li><li><span class="st__num">7.6</span><span class="st__t">Canales y procesadores de E/S</span><span class="st__p">p.&nbsp;235</span></li><li><span class="st__num">7.7</span><span class="st__t">La interfaz externa: FireWire e InfiniBand</span><span class="st__p">p.&nbsp;237</span></li></ul><p class="st__nota">Las <strong>tres técnicas de gestión</strong> son 7.3, 7.4 y 7.5 en ese orden, y el libro las compara igual que la clase 3. La estructura interna del módulo de E/S es 7.2.</p></div></section></details>
+<!-- stallings:fin entrada-salida -->

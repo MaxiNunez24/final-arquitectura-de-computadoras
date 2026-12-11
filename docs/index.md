@@ -27,6 +27,11 @@ Sitio de estudio para el final de **Arquitectura de Computadoras** (UNLP).
 
     Qué toca hoy, cuánto tiempo lleva y qué metas cumplir.
 
+- :material-book-open-variant: **[Qué leer de Stallings](stallings.md)**
+
+    El texto base de la cátedra son 800 páginas. Qué capítulo y qué páginas
+    cubren cada tema, para leerlo en orden útil.
+
 - :material-headphones: **[Audiolibro](audio.md)**
 
     Las 11 fichas leídas en voz alta, con capítulos y velocidad ajustable.

@@ -227,7 +227,6 @@ La política de emisión desordenada **requiere separar, mediante un buffer llam
 
 > **Ahora se requieren 6 ciclos para ejecutar las 6 instrucciones.**
 
-
 <!-- practica:inicio INL-SUP-02 -->
 !!! question "Comprobación rápida"
     Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
@@ -293,7 +292,6 @@ R7a := R3c op R4a    (I4)
 
 > **De esta manera se eliminan las dependencias WAW y WAR (antidependencia y
 > dependencia de salida), quedando únicamente la dependencia verdadera RAW.**
-
 
 <!-- practica:inicio INL-SUP-03 -->
 !!! question "Comprobación rápida"
@@ -574,7 +572,6 @@ Terminaste de leer. Ahora **producí**, que es lo que se evalúa:
 Computadoras*, William Stallings, capítulo 13 de la 5.ª edición o capítulo 14 de la
 7.ª edición.
 
-
 <!-- practica:inicio INL-SUP-01 -->
 !!! question "Comprobación rápida"
     Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
@@ -582,3 +579,7 @@ Computadoras*, William Stallings, capítulo 13 de la 5.ª edición o capítulo 1
 <div class="pract pract--inline" data-tipo="opciones" data-datos="in-INL-SUP-01"></div>
 <script type="application/json" id="in-INL-SUP-01">{"items":[{"id":"INL-SUP-01","tema":"superescalares","tema_nombre":"Procesadores superescalares","consigna":"Un procesador de GRADO 2, ¿qué hace en cada caso?","opciones":[{"texto":"Supersegmentado: 1 instrucción por semiciclo. Superescalar: 2 por ciclo.","explicacion":"Correcto. El supersegmentado subdivide el ciclo; el superescalar duplica unidades."},{"texto":"Supersegmentado: 2 por ciclo. Superescalar: 1 por semiciclo.","explicacion":"Está invertido."},{"texto":"Los dos hacen lo mismo con distinto nombre.","explicacion":"Uno gana paralelismo temporal y el otro espacial; la teoría los compara explícitamente."}],"correctas":[0],"fuente":"Teorías/08 Arq clase8 Procesadores Superescalares.pdf, fil. 10, 12."}],"temas":[]}</script>
 <!-- practica:fin INL-SUP-01 -->
+
+<!-- stallings:inicio superescalares -->
+<details class="st__det"><summary><strong>Dónde leer esto en Stallings</strong> <span>(1 capítulo)</span></summary><section class="st" data-tema="superescalares"><div class="st__cap"><p class="st__cab"><span class="st__cn">Cap. 14</span><span class="st__ct">Paralelismo en las instrucciones y procesadores superescalares</span><span class="st__cp">pp. 527–562</span></p><ul class="st__secs"><li><span class="st__num">14.1</span><span class="st__t">Visión de conjunto</span><span class="st__p">p.&nbsp;529</span></li><li><span class="st__num">14.2</span><span class="st__t">Cuestiones relacionadas con el diseño</span><span class="st__p">p.&nbsp;533</span></li><li><span class="st__num">14.3</span><span class="st__t">El Pentium 4</span><span class="st__p">p.&nbsp;542</span></li></ul><p class="st__nota">14.1 trae <strong>superescalar frente a supersegmentado</strong> y las limitaciones (dependencia verdadera, de recursos, de salida, antidependencia). 14.2 trae <strong>el paralelismo a nivel de instrucciones, la emisión de instrucciones y el renombramiento de registros</strong>.</p></div></section></details>
+<!-- stallings:fin superescalares -->

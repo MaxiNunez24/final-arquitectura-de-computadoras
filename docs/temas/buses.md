@@ -44,7 +44,6 @@ múltiples** son las más comunes: por ejemplo, **control/dirección/bus de dato
 | **Bus de dirección** | **Identifica la fuente o destino de un "dato"** —por ejemplo, cuando el procesador desea leer una palabra de una determinada parte en la memoria— | **El ancho del bus de direcciones determina la máxima capacidad de memoria posible en el sistema.** El **MSX88 tiene un bus de dirección de 16 bits**, lo que define un espacio de **64 K lugares** |
 | **Bus de control** | **Transmite información de señales de control y temporización:** señal de escritura/lectura en memoria, petición de interrupción, señales de reloj | — |
 
-
 <!-- practica:inicio INL-BUS-01 -->
 !!! question "Comprobación rápida"
     Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
@@ -106,7 +105,6 @@ distribuidos:**
 | **Ubicación de la lógica** | **Puede estar en un módulo separado o ser parte del procesador** | **Cada módulo dispone de lógica para controlar el acceso** |
 
 [Ver la ficha de DMA](dma.md), donde el DMAC compite con la CPU por el bus.
-
 
 <!-- practica:inicio INL-BUS-02 -->
 !!! question "Comprobación rápida"
@@ -238,7 +236,6 @@ muy alta velocidad, bajo costo, y fácil de implementar.**
     FireWire.** Inventar el resto sería peor que dejarlo corto.
 
 <p class="fuentes">Fuente: <code>Libro/Stallings - Organizacion y Arquitectura de Computadores - 7ma ed.pdf</code>, p. 80 (definición) y p. 260 (comparación con FireWire). El lugar de SCSI en la jerarquía: <code>Teorías/7 anexo clase 07 sobre_buses.pdf</code>, fil. 14 y 38.</p>
-
 
 <!-- practica:inicio INL-BUS-03 -->
 !!! question "Comprobación rápida"
@@ -400,3 +397,7 @@ Terminaste de leer. Ahora **producí**, que es lo que se evalúa:
 Arquitectura de Computadoras*, William Stallings, capítulo 3, 5.ª ed.; *Diseño y
 evaluación de arquitecturas de computadoras*, M. Beltrán y A. Guzmán, capítulo 2,
 apartado 2.8, 1.ª ed.; `www.pcguide.com/ref/mbsys/buses/`; páginas de fabricantes.
+
+<!-- stallings:inicio buses -->
+<details class="st__det"><summary><strong>Dónde leer esto en Stallings</strong> <span>(1 capítulo)</span></summary><section class="st" data-tema="buses"><div class="st__cap"><p class="st__cab"><span class="st__cn">Cap. 3</span><span class="st__ct">Perspectiva de alto nivel del funcionamiento y de las interconexiones</span><span class="st__cp">pp. 57–102</span></p><ul class="st__secs"><li><span class="st__num">3.3</span><span class="st__t">Estructuras de interconexión</span><span class="st__p">p.&nbsp;75</span></li><li><span class="st__num">3.4</span><span class="st__t">Interconexión con buses</span><span class="st__p">p.&nbsp;77</span></li><li><span class="st__num">3.5</span><span class="st__t">PCI</span><span class="st__p">p.&nbsp;87</span></li></ul><p class="st__nota"><strong>La temporización asíncrona, que las filminas dan sólo como cronograma, está desarrollada acá: pp. 105–107</strong>, con las figuras 3.19 y 3.20. Los elementos de diseño del bus (anchura, tipo de transferencia, arbitraje) son 3.4.</p></div><p class="st__ojo"><strong>SCSI</strong> está definido en una línea en la <strong>p. 80</strong> y comparado con FireWire en la <strong>p. 260</strong>: el protocolo y el arbitraje no los cubre. El <strong>Intel Core i7</strong> no aparece: el libro es de 2006 y el i7 salió en 2008.</p></section></details>
+<!-- stallings:fin buses -->

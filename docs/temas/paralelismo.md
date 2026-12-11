@@ -108,7 +108,6 @@ de comunicarse—:
 - **MIMD de memoria distribuida**, comúnmente llamados **clusters**. Los nodos se
   vinculan por una **red de interconexión**.
 
-
 <!-- practica:inicio INL-PAR-01 -->
 !!! question "Comprobación rápida"
     Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
@@ -175,7 +174,6 @@ ejecución se comportan como si fueran una única máquina**. Cada computadora s
 denomina **"nodo"**. En general presentan **prestaciones y disponibilidad
 elevadas**. **Las aplicaciones son propias de un servidor, y constituyen una
 alternativa a los SMP.**
-
 
 <!-- practica:inicio INL-PAR-02 -->
 !!! question "Comprobación rápida"
@@ -498,3 +496,7 @@ Terminaste de leer. Ahora **producí**, que es lo que se evalúa:
 Computadoras*, William Stallings, capítulo 16 de la 5.ª edición o capítulo 18 de la
 7.ª edición; *Diseño y evaluación de arquitecturas de computadoras*, M. Beltrán y
 A. Guzmán, capítulo 5 de la 1.ª edición.
+
+<!-- stallings:inicio paralelismo -->
+<details class="st__det"><summary><strong>Dónde leer esto en Stallings</strong> <span>(1 capítulo)</span></summary><section class="st" data-tema="paralelismo"><div class="st__cap"><p class="st__cab"><span class="st__cn">Cap. 18</span><span class="st__ct">Procesamiento paralelo</span><span class="st__cp">pp. 667–724</span></p><ul class="st__secs"><li><span class="st__num">18.1</span><span class="st__t">Organizaciones con varios procesadores</span><span class="st__p">p.&nbsp;670</span></li><li><span class="st__num">18.2</span><span class="st__t">Multiprocesadores simétricos</span><span class="st__p">p.&nbsp;672</span></li><li><span class="st__num">18.3</span><span class="st__t">Coherencia de caché y el protocolo MESI</span><span class="st__p">p.&nbsp;680</span></li><li><span class="st__num">18.4</span><span class="st__t">Procesamiento multihebra y multiprocesadores monochip</span><span class="st__p">p.&nbsp;686</span></li><li><span class="st__num">18.5</span><span class="st__t">Clusters</span><span class="st__p">p.&nbsp;694</span></li><li><span class="st__num">18.6</span><span class="st__t">Acceso no uniforme a memoria</span><span class="st__p">p.&nbsp;700</span></li><li><span class="st__num">18.7</span><span class="st__t">Computación vectorial</span><span class="st__p">p.&nbsp;704</span></li></ul><p class="st__nota"><strong>18.1 es la taxonomía de Flynn</strong>, con los mismos cuatro casos que la fil. 6. Y ojo: <strong>el libro pone los clusters y los NUMA en secciones separadas (18.5 y 18.6)</strong>, que es la lectura que prevalece en la ficha frente a la contradicción de la fil. 33.</p></div></section></details>
+<!-- stallings:fin paralelismo -->

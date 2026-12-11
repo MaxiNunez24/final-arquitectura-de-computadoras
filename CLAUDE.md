@@ -324,6 +324,7 @@ data/plan.yml              Plan de estudio en bloques semanales RELATIVOS
 data/conceptos.yml         Chips de "¿qué no puede faltar?" y secuencias a ordenar
 data/inline.yml            Checkpoints que se inyectan DENTRO de docs/temas/*.md
 data/diagramas.yml         Los 13 diagramas mnemotécnicos (forma + nodos + descripciones)
+data/stallings.yml         Qué capítulo y qué páginas de Stallings cubren cada tema
 scripts/gen_banco.py       Genera docs/finales/ desde el YAML
 scripts/gen_practica.py    Genera docs/practica/ desde los 3 YAML
 scripts/gen_plan.py        Genera docs/plan.md desde plan.yml + banco-finales.yml
@@ -331,6 +332,7 @@ scripts/gen_inline.py      Inyecta checkpoints en las fichas (idempotente, --qui
 scripts/gen_diagramas.py   Inyecta los diagramas en las fichas (idempotente, --quitar)
 scripts/gen_audio.py       Audiolibro con Piper: MP3 por tema + reproductor (--quitar)
 scripts/render_puml.sh     Pre-renderiza docs/diagramas/*.puml a SVG
+scripts/gen_stallings.py   Mapa de lectura del libro (idempotente, --quitar)
 scripts/chequear_links.py  Links internos rotos en web/dist/ (Astro NO avisa)
 docs/temas/                Las 11 fichas por tema
 docs/finales/              Generado — NO editar a mano
@@ -352,6 +354,7 @@ python3 scripts/gen_plan.py      # tras editar data/plan.yml
 python3 scripts/gen_inline.py    # tras editar data/inline.yml
 python3 scripts/gen_inline.py --quitar   # saca los checkpoints de las fichas
 python3 scripts/gen_diagramas.py # tras editar data/diagramas.yml
+python3 scripts/gen_stallings.py # tras editar data/stallings.yml
 python3 scripts/gen_audio.py     # tras cambiar el texto de una ficha (lento: ~40 min todo)
 bash scripts/render_puml.sh      # tras editar cualquier .puml
 python3 scripts/chequear_links.py  # DESPUÉS de npm run build, antes de publicar
@@ -507,6 +510,29 @@ se agrega es el campo `mnemo`, que resume **la forma**, no el tema.
 !!! warning "Nunca dejar una línea en blanco dentro del HTML generado"
     El procesador de markdown vuelve a modo markdown y mete `<p>` en el medio.
     Por eso `diagrama_html()` devuelve **todo en una sola línea**.
+
+### El mapa de lectura de Stallings (`data/stallings.yml`)
+
+El libro es el **texto base declarado por la cátedra** y es donde se defiende
+una respuesta, pero son 800 páginas. `gen_stallings.py` escribe
+`docs/stallings.md` y un bloque plegado al final de cada ficha diciendo **qué
+capítulo y qué páginas cubren ese tema**, con la página impresa.
+
+!!! danger "Esto NO cambia la jerarquía de fuentes"
+    Las fichas siguen escritas **desde las filminas**. El mapa no transcribe
+    ni resume una sola línea del libro: emite números de capítulo, títulos de
+    sección tal como los trae el índice del propio libro, y páginas. La
+    regla número uno rige igual.
+
+!!! warning "Las páginas son las IMPRESAS, no las del PDF"
+    El desfase es **22**: la impresa 80 es la 102 del PDF. Está verificado
+    contra el encabezado de cada página, que trae el número impreso.
+    `validar()` **aborta** si una sección cae fuera del rango de páginas de
+    su capítulo, que es como se cuela una página del PDF por una impresa.
+
+    Para reextraer: `pdftotext -layout -enc UTF-8`. **El `-enc UTF-8` no es
+    opcional**: sin él se rompen las palabras con tilde y las búsquedas dan
+    falsos negativos.
 
 ### El audiolibro (`scripts/gen_audio.py`)
 

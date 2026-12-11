@@ -105,7 +105,6 @@ transferencia.
     - ¿Errores? ¿Tipo de errores?
     - Estado del periférico.
 
-
 <!-- practica:inicio INL-DMA-01 -->
 !!! question "Comprobación rápida"
     Antes de seguir leyendo, contestá esto. Si fallás, releé la sección de arriba: es más barato ahora que en el examen.
@@ -153,7 +152,6 @@ la CPU y el DMAC**.
     **múltiples palabras, la técnica por robo de ciclo es la más eficiente**, ya
     que permite implementar la transferencia por DMA **al mismo tiempo que la CPU
     continúa trabajando** en su tarea.
-
 
 <!-- practica:inicio INL-DMA-02 -->
 !!! question "Comprobación rápida"
@@ -320,3 +318,7 @@ Terminaste de leer. Ahora **producí**, que es lo que se evalúa:
 
 **Referencias que da la propia cátedra** (fil. 65): W. Stallings, 5.ª ed.,
 capítulo 6.
+
+<!-- stallings:inicio dma -->
+<details class="st__det"><summary><strong>Dónde leer esto en Stallings</strong> <span>(1 capítulo)</span></summary><section class="st" data-tema="dma"><div class="st__cap"><p class="st__cab"><span class="st__cn">Cap. 7</span><span class="st__ct">Entrada/salida</span><span class="st__cp">pp. 207–252</span></p><ul class="st__secs"><li><span class="st__num">7.5</span><span class="st__t">Acceso directo a memoria</span><span class="st__p">p.&nbsp;229</span></li><li><span class="st__num">7.6</span><span class="st__t">Canales y procesadores de E/S</span><span class="st__p">p.&nbsp;235</span></li></ul><p class="st__nota">7.5 trae el robo de ciclo y las tres configuraciones del DMAC (bus único, bus único con DMAC integrado, bus de E/S).</p></div><p class="st__ojo">El <strong>ejemplo numérico de DMA</strong> que falta en las fichas está en el libro como los problemas <strong>7.12 y 7.13 (pp. 270–273)</strong>, pero <strong>sin resolución</strong>. Sirven como ejercicio, no como ejemplo resuelto.</p></section></details>
+<!-- stallings:fin dma -->

@@ -1180,3 +1180,109 @@ body.ac-arrastrando * {
 @media print {
   .ac-encabezado-btn { display: none; }
 }
+
+/* ================= Mapa de lectura de Stallings ==========================
+
+   Lo escribe scripts/gen_stallings.py: en cada ficha va plegado al final, y
+   en docs/stallings.md van los 11 temas abiertos.
+   ========================================================================= */
+
+.st__det {
+  margin: 2rem 0 0;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 10px;
+  background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+}
+
+.st__det > summary {
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+  font-size: var(--sl-text-sm);
+}
+
+.st__det > summary span { color: var(--sl-color-gray-3); font-weight: 400; }
+.st__det[open] > summary { border-bottom: 1px solid var(--sl-color-gray-5); }
+.st__det .st { padding: 0.5rem 0.9rem 0.9rem; }
+
+.st__cap {
+  margin: 0.9rem 0;
+  padding-left: 0.85rem;
+  border-left: 3px solid var(--sl-color-accent);
+}
+
+.st__cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.6rem;
+  margin: 0 0 0.45rem;
+}
+
+.st__cn {
+  flex: 0 0 auto;
+  padding: 0.1em 0.5em;
+  border-radius: 999px;
+  background: var(--sl-color-accent);
+  color: var(--sl-color-black);
+  font-size: var(--sl-text-xs);
+  font-weight: 800;
+}
+
+.st__ct { font-weight: 700; color: var(--sl-color-white); }
+
+.st__cp {
+  flex: 0 0 auto;
+  font-size: var(--sl-text-xs);
+  font-family: var(--__sl-font-mono, monospace);
+  color: var(--sl-color-text-accent);
+}
+
+.st__secs { margin: 0.3rem 0; padding: 0; list-style: none; }
+
+/* La sección es una fila: número, título y página alineada a la derecha con
+   puntos suspensivos, como el índice de un libro. */
+.st__secs li {
+  display: grid;
+  grid-template-columns: 2.8rem 1fr auto;
+  gap: 0.2rem 0.5rem;
+  align-items: baseline;
+  padding: 0.22rem 0;
+  font-size: var(--sl-text-sm);
+  border-bottom: 1px dotted var(--sl-color-gray-5);
+}
+
+.st__num {
+  font-family: var(--__sl-font-mono, monospace);
+  font-size: var(--sl-text-xs);
+  font-weight: 700;
+  color: var(--sl-color-text-accent);
+}
+
+.st__p {
+  font-family: var(--__sl-font-mono, monospace);
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-3);
+  white-space: nowrap;
+}
+
+.st__nota {
+  margin: 0.5rem 0 0;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-2);
+}
+
+/* Lo que el libro NO cubre. Va en ámbar: es una advertencia, no una guía. */
+.st__ojo {
+  margin: 0.9rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid hsl(32 70% 55%);
+  border-radius: 0 8px 8px 0;
+  background: hsl(32 70% 50% / 0.1);
+  font-size: var(--sl-text-sm);
+}
+
+.st__ojo::before {
+  content: "Ojo: ";
+  font-weight: 800;
+  color: hsl(32 70% 62%);
+}
