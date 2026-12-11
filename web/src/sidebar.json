@@ -8,6 +8,10 @@
     "link": "/plan/"
   },
   {
+    "label": "Audiolibro",
+    "link": "/audio/"
+  },
+  {
     "label": "Temas",
     "items": [
       {

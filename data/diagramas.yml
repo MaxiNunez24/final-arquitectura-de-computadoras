@@ -1,0 +1,1011 @@
+# ===========================================================================
+# Diagramas mnemotécnicos. Fuente de verdad de lo que dibuja
+# scripts/gen_diagramas.py dentro de las fichas de docs/temas/.
+#
+# REGLA NÚMERO UNO: todo el contenido sale de las teorías de cátedra. Estos
+# diagramas NO agregan información: reorganizan la que ya tenían los .puml
+# —que se escribieron leyendo las filminas y están citados— en una forma que
+# se pueda recordar y en descripciones que se puedan esconder para probarse.
+# Si algo no estaba en el .puml ni en la filmina, no está acá.
+#
+# Campos de cada diagrama:
+#   titulo     el encabezado
+#   mnemo      la frase que hay que poder repetir de memoria. Es un resumen
+#              de la forma, no contenido nuevo.
+#   fichas     en qué páginas de docs/temas/ se inyecta
+#   reemplaza  el .puml/.svg cuya imagen sustituye en la ficha
+#   alt        el texto alternativo de esa imagen (hace falta para --quitar)
+#   fuente     HTML del pie de fuente (va crudo, como en el resto del sitio)
+#   partes     una o más, cada una con su `forma`
+#   notas      bloques al pie
+#
+# Formas: piramide · cuadricula · ciclo · columnas · cauce · bloques
+#
+# Campos de un nodo:
+#   r    rótulo, siempre visible (requerido)
+#   c    clave corta, siempre visible
+#   d    descripción, se puede esconder  ← lo que se usa para repasar
+#   rol  neutro | clave | ok | mal | aviso   (color)
+#   via  etiqueta de la flecha que entra al nodo
+#   sub  subnodos (columnas y bloques)
+# ===========================================================================
+
+diagramas:
+
+  # ======================================================================
+  # BLOQUE 1 — memoria caché
+  # ======================================================================
+
+  jerarquia-memoria:
+    titulo: Jerarquía de memoria
+    mnemo: "Una pirámide: para arriba, más rápido, más caro y más chico."
+    fichas: [memoria-cache]
+    reemplaza: jerarquia-memoria
+    alt: Jerarquía de memoria
+    fuente: "<code>Teorías/07 Arq clase7 Memoria.pdf</code>, fil. 8, 10, 11, 15."
+    partes:
+      - forma: piramide
+        ejes:
+          - "↑ más rápido · más caro · más chico"
+          - "más lento · más barato · más grande ↓"
+        nodos:
+          - r: Registros
+            c: "~100 B"
+            rol: clave
+            d: |
+              Dentro del **datapath**.
+              Los administra **el compilador**.
+          - r: Caché
+            c: "SRAM · 1's–10's ns · KB–MB"
+            d: |
+              RAM de **muy alta velocidad**.
+              La administra **el hardware**.
+          - r: Memoria principal
+            c: "DRAM · 100's ns · MB–GB"
+            d: |
+              RAM de **alta velocidad**.
+              La administran **el hardware, el sistema operativo o el programador**.
+          - r: Almacenamiento secundario
+            c: "disco · 10's ms · GB"
+            d: |
+              **Memoria virtual**: medios magnéticos y ópticos.
+              10.000.000's de ns.
+          - r: Almacenamiento terciario
+            c: "cinta · 10's s · TB"
+            d: |
+              10.000.000.000's de ns.
+    notas:
+      - |
+        **Los 3 objetivos de la jerarquía**
+        • **Maximizar el tamaño:** capacidad equiparada a la del nivel más grande
+        • **Optimizar la velocidad:** próxima a la del nivel más rápido
+        • **Minimizar el costo total:** cercano al del nivel más lento
+      - |
+        **Las 2 propiedades que debe cumplir**
+        • **Inclusión:** los datos de un nivel están también en los inferiores
+        • **Coherencia:** las copias en distintos niveles tienen los mismos valores
+
+  correspondencias-cache:
+    titulo: Las 3 correspondencias de caché
+    mnemo: "Libertad total, lugar fijo, o un conjunto de lugares. Cuanta más libertad, más caro el directorio."
+    fichas: [memoria-cache]
+    reemplaza: correspondencias-cache
+    alt: Las tres correspondencias de caché
+    fuente: "<code>Teorías/07 Arq clase7 Memoria.pdf</code>, fil. 42–55."
+    partes:
+      - forma: columnas
+        titulo: "Ejemplo de la teoría: MP de 16 MB (24 bits), caché de 64 KB, bloques de 4 bytes"
+        nodos:
+          - r: Totalmente asociativa
+            c: "libremente en cualquier lugar"
+            sub:
+              - r: "2 campos"
+                c: "Tag 22 · Word 2"
+                rol: clave
+                d: |
+                  La dirección se parte en **Tag** (el bloque, 22 bits) y
+                  **Word** (2 bits).
+              - r: Organización
+                c: "16 K líneas de 4 bytes"
+              - r: Comparación
+                d: |
+                  El tag se compara **simultáneamente con TODAS las etiquetas**
+                  del directorio.
+                  Requiere **memoria asociativa (CAM)**.
+              - r: Balance
+                rol: aviso
+                d: |
+                  ✔ Libertad absoluta de asignación y reemplazo.
+                  ✘ Directorio **complejo y costoso**.
+          - r: Directa
+            c: "sólo en un lugar fijo"
+            sub:
+              - r: "3 campos"
+                c: "Tag 8 · Line 14 · Word 2"
+                rol: clave
+                d: |
+                  La dirección se parte en **Tag** (el grupo, 8 bits),
+                  **Line** (14) y **Word** (2).
+              - r: Organización
+                c: "256 grupos de 16.384 bloques"
+                d: |
+                  MP: 256 grupos de 16.384 bloques.
+                  Caché: **16 K líneas** de 4 bytes por línea.
+              - r: Comparación
+                d: |
+                  N.º de línea de caché = **n.º de bloque referenciado MOD
+                  n.º de líneas de la caché**.
+                  El tag se compara con **UNA sola etiqueta**: la de la línea
+                  que le corresponde.
+              - r: Balance
+                rol: aviso
+                d: |
+                  ✔ **Muy simple** de implementar y poco costosa.
+                  ✘ Dos bloques que caen en la **misma línea**, accedidos
+                  repetidamente, dan **muchos desaciertos**.
+          - r: Asociativa por conjuntos
+            c: "un conjunto restringido de lugares"
+            rol: ok
+            sub:
+              - r: "3 campos"
+                c: "Tag 9 · Conjunto 13 · Palabra 2"
+                rol: clave
+                d: |
+                  La dirección se parte en **Tag** (el grupo, 9 bits),
+                  **Conjunto** (13) y **Palabra** (2).
+              - r: Organización
+                c: "N vías: 2, 4, 8…"
+                d: |
+                  La caché de 64 KB se divide en **N conjuntos (N vías)**.
+                  En el ejemplo: **2 conjuntos de 8 K líneas** cada uno.
+              - r: Comparación
+                d: |
+                  El tag se compara con las etiquetas **del conjunto** que le
+                  corresponde.
+              - r: Balance
+                rol: ok
+                d: |
+                  ✔ **Combina lo mejor de las otras dos** correspondencias.
+    notas:
+      - |
+        **Reemplazo:** en la **directa no hay elección**, porque la asignación es
+        fija. En las otras dos se elige con **LRU, FIFO, LFU o aleatorio**.
+
+  # ======================================================================
+  # BLOQUE 1 — interrupciones
+  # ======================================================================
+
+  ciclo-instruccion-interrupcion:
+    titulo: Ciclo de instrucción con fase de gestión de interrupciones
+    mnemo: "Captar, ejecutar, y recién al final preguntar si hay interrupción. Nunca en medio de una instrucción."
+    fichas: [interrupciones]
+    reemplaza: ciclo-instruccion-interrupcion
+    alt: Ciclo de instrucción con fase de gestión de interrupciones
+    fuente: "<code>Teorías/02 Arq clase2 Interrupciones.pdf</code>, fil. 22–23, 26–27."
+    partes:
+      - forma: ciclo
+        vuelta: "PARADA o vuelve a captar la siguiente instrucción"
+        nodos:
+          - r: Captar la siguiente instrucción
+            c: fase de captación
+          - r: Ejecutar la instrucción
+            c: fase de ejecución
+          - r: "¿Flag de interrupción activo?"
+            c: fase de gestión de interrupciones
+            rol: clave
+            d: |
+              **NO** → sigue con el ciclo normal.
+              **SÍ** → arranca la secuencia de abajo.
+          - r: Salvar el estado del proceso
+            c: "en la pila del sistema"
+            rol: aviso
+            d: |
+              Se guarda **al menos el PC y el PSW**.
+              Hay **2 estrategias de guardado**:
+              • sólo la próxima instrucción más un registro crítico
+              • todos los registros
+          - r: Buscar el vector y cargarlo en el PC
+            c: área de vectores de interrupción
+            rol: aviso
+          - r: Ejecutar el servicio de la interrupción
+            rol: aviso
+          - r: "RTI — desapilar exactamente lo apilado"
+            rol: aviso
+            d: |
+              Recupera **como mínimo el PC y el PSW**: retoma la tarea en el
+              punto en que fue interrumpida.
+
+  pic:
+    titulo: Interrupciones vectorizadas con el PIC
+    mnemo: "IRR pide, IMR filtra, ISR atiende. El vector sale del INT y la dirección es el número × 4."
+    fichas: [interrupciones]
+    reemplaza: pic
+    alt: Interrupciones vectorizadas con el PIC
+    fuente: "<code>Teorías/02 Arq clase2 Interrupciones.pdf</code>, fil. 33–36, 43–45 y <code>Prácticas/Practica 3 - Interrupciones por Hardware - Resolución - AC25.pdf</code>, p. 1–2."
+    partes:
+      - forma: bloques
+        nodos:
+          - r: Periféricos
+            c: "IR0 … IR7"
+            rol: aviso
+            d: |
+              **IR0** · tecla F10
+              **IR1** · Timer
+              **IR2** · Handshake
+              **IR3** · DMA
+              **IR4 … IR7** · no usadas
+          - grupo: "PIC — Controlador Programable de Interrupciones"
+            sub:
+              - r: IRR
+                c: "22H · pedidos"
+                via: pedidos
+                rol: clave
+                d: |
+                  **Pedidos de interrupción** de los periféricos.
+                  Indica con el **bit en 1**.
+              - r: IMR
+                c: "21H · máscara"
+                via: filtra
+                rol: clave
+                d: |
+                  **Máscara**: habilita o deshabilita pedidos.
+                  **Enmascara con 1.**
+              - r: ISR
+                c: "23H · en servicio"
+                via: la que se atiende
+                rol: clave
+                d: |
+                  **Interrupción en servicio.**
+                  Indica con el **bit en 1**.
+              - r: "INT0 … INT7"
+                c: "24H … 2BH"
+                d: |
+                  El **vector (ID)** de cada interrupción.
+              - r: EOI
+                c: "20H · fin de interrupción"
+                d: |
+                  La CPU **escribe 20H** al terminar el servicio.
+          - r: Procesador
+            via: "IntR — interrupt request"
+            d: |
+              Cuando la CPU está lista responde con **IntA**
+              (*interrupt acknowledge*).
+              El PIC le manda el **n.º de interrupción por el bus de datos**.
+          - r: Memoria
+            c: área de vectores de interrupción
+            via: "busca el vector en n.º × 4"
+            rol: clave
+            d: |
+              El área de vectores está en las **posiciones más bajas**.
+              Cada entrada ocupa **4 bytes**: por eso la dirección del vector
+              es el **n.º de interrupción × 4**.
+    notas:
+      - |
+        Se resuelve **por hardware**: mucho más rápido que la encuesta por
+        software (*polling*).
+
+  # ======================================================================
+  # BLOQUE 1 — entrada/salida y DMA
+  # ======================================================================
+
+  modulo-es:
+    titulo: Estructura interna del módulo de E/S
+    mnemo: "Del bus para abajo: registros de datos y de estado/control, lógica de E/S, y la interfaz al dispositivo."
+    fichas: [entrada-salida]
+    reemplaza: modulo-es
+    alt: Estructura interna del módulo de E/S
+    fuente: "<code>Teorías/03 Arq clase3 EntradaSalida.pdf</code>, fil. 10–13."
+    partes:
+      - forma: bloques
+        nodos:
+          - r: Interfaz al bus del sistema
+            c: "datos · dirección · control"
+            rol: aviso
+            d: |
+              • Bus de datos
+              • Líneas de dirección
+              • Líneas de control
+          - grupo: Módulo de E/S
+            sub:
+              - r: Registros de datos
+                via: bus de datos
+                rol: clave
+                d: |
+                  Información útil recibida desde, o transmitida a, el
+                  periférico.
+              - r: Registros de estado y control
+                rol: clave
+                d: |
+                  Controlan las características de la transferencia y
+                  almacenan señales de estado de la comunicación
+                  (falla, no listo, etc.).
+                  Son los **recursos visibles a la CPU** y al programador:
+                  básicamente **registros**.
+              - r: Lógica de E/S
+                via: líneas de dirección y de control
+              - r: Lógica del interfaz a dispositivo externo
+                c: "datos · estado · control"
+          - grupo: Periférico
+            sub:
+              - r: Buffer / Transductor
+                c: sección de manipulación de datos
+                d: |
+                  Almacena y convierte los datos a intercambiar con el
+                  periférico.
+              - r: Lógica de control
+                c: sección de control y estado
+                d: |
+                  Recibe y genera las señales de control y estado del
+                  periférico.
+          - r: Datos externos
+            rol: aviso
+    notas:
+      - |
+        **Los 2 tipos de comunicación del módulo**
+        • **Hacia el bus** (con la CPU y la memoria): interpretar las órdenes de la CPU y transmitirlas al periférico · transferir datos con CPU y memoria · informar el estado del periférico
+        • **Hacia el periférico**: transferir datos, incluida la adaptación eléctrica · controlar y temporizar · almacenar temporalmente (buffer) · detectar errores
+
+  tecnicas-es:
+    titulo: Las 3 técnicas de gestión de la transferencia de E/S
+    mnemo: "La CPU espera, la CPU se entera, o la CPU no interviene."
+    fichas: [entrada-salida, dma]
+    reemplaza: tecnicas-es
+    alt: Comparación de las tres técnicas de gestión de E/S
+    fuente: "<code>Teorías/03 Arq clase3 EntradaSalida.pdf</code>, fil. 24–28, 44–52."
+    partes:
+      - forma: columnas
+        nodos:
+          - r: "1 · E/S programada con espera de respuesta"
+            c: la CPU espera ociosa
+            rol: mal
+            d: |
+              **La CPU interviene en cada dato** y espera ociosa entre uno y
+              otro.
+            sub:
+              - r: La CPU envía la orden de E/S al módulo
+              - r: La CPU lee el registro de estado
+                c: del módulo de interfaz
+              - r: "¿Está preparado?"
+                rol: mal
+                d: |
+                  **NO → vuelve a leer el estado.**
+                  La CPU permanece **ociosa**.
+              - r: "SÍ → la CPU transfiere 1 dato"
+              - r: "¿Quedan datos? SÍ → vuelve al paso 2"
+          - r: "2 · E/S programada administrada por interrupción"
+            c: la CPU se entera cuando hay dato
+            rol: aviso
+            d: |
+              **La CPU interviene en cada dato**, pero no espera: entre dato y
+              dato puede ejecutar otra tarea.
+            sub:
+              - r: La CPU envía la orden READ al módulo
+              - r: El módulo pide el dato al periférico
+              - r: El periférico busca el dato
+                rol: aviso
+                d: |
+                  **Mientras tanto la CPU sigue con otras tareas.**
+              - r: El módulo emite un pedido de interrupción
+              - r: La CPU bifurca al servicio y lee el dato
+              - r: La CPU retorna a la tarea interrumpida
+          - r: "3 · E/S con acceso directo a memoria (DMA)"
+            c: la CPU no interviene
+            rol: ok
+            d: |
+              **La CPU NO interviene en la transferencia**: sólo prepara y
+              verifica el resultado.
+            sub:
+              - r: "Fase 1 · Inicialización"
+                d: |
+                  La CPU configura el módulo de E/S y el DMAC: **tipo, n.º de
+                  bytes y dirección inicial**.
+              - r: "Fase 2 · Ejecución"
+                rol: ok
+                d: |
+                  El DMAC **pide el bus**; la CPU lo libera y se **desconecta
+                  lógicamente**; el DMAC actúa como **bus master** y
+                  transfiere de a una palabra.
+              - r: "Fase 3 · Finalización"
+                d: |
+                  El DMAC libera el bus e **interrumpe** a la CPU. La CPU
+                  verifica el resultado en los **registros internos del
+                  DMAC**.
+
+  # ======================================================================
+  # BLOQUE 2 — segmentación, soluciones y superescalares
+  # ======================================================================
+
+  cauce-nanomips:
+    titulo: Cauce de 5 etapas del nanoMIPS y los 3 tipos de riesgo
+    mnemo: "F D X M W. La diagonal es el solapamiento: no acelera una instrucción, acelera la productividad."
+    fichas: [segmentacion, soluciones-segmentacion]
+    reemplaza: cauce-nanomips
+    alt: Cauce de 5 etapas del nanoMIPS y los tres tipos de riesgo
+    fuente: "<code>Teorías/04 Arq clase4 Segmentación de cauce.pdf</code>, fil. 45–54 y 58–66; <code>Teorías/05 Arq clase5 Algunas soluciones.pdf</code>, fil. 6, 12–27, 32–39."
+    partes:
+      - forma: bloques
+        titulo: Las 5 etapas y su recurso
+        nodos:
+          - r: "F · búsqueda de la instrucción"
+            c: "recurso: MI"
+            d: |
+              **MI**: memoria de instrucciones.
+          - r: "D · decodificación y acceso a registros"
+            c: "recurso: BR"
+            d: |
+              **BR**: banco de registros.
+          - r: "X · ejecución"
+            c: "recurso: ALU"
+          - r: "M · acceso a la memoria de datos"
+            c: "recurso: MD"
+            d: |
+              **MD**: memoria de datos.
+          - r: "W · escritura del resultado"
+            c: "recurso: BR"
+          - r: Registros sincrónicos entre etapas
+            rol: clave
+            d: |
+              Entre cada etapa hay **registros sincrónicos**: en cada ciclo de
+              reloj copian a la salida lo que tienen en la entrada.
+              **También se segmentan las señales de control**, porque cada
+              unidad funcional está operando con una instrucción distinta.
+          - r: Qué fases usa cada instrucción
+            rol: clave
+            d: |
+              • **LOAD** — F D X M W · las 5
+              • **STORE** — F D X M · sin W
+              • **Aritmética o lógica** — F D X W · sin M
+              • **Salto** — F D X W · sin M
+      - forma: cauce
+        titulo: El solapamiento
+        ciclos: 9
+        filas:
+          - i: "Instrucción 1"
+            etapas: [F, D, X, M, W]
+            desde: 1
+          - i: "Instrucción 2"
+            etapas: [F, D, X, M, W]
+            desde: 2
+          - i: "Instrucción 3"
+            etapas: [F, D, X, M, W]
+            desde: 3
+          - i: "Instrucción 4"
+            etapas: [F, D, X, M, W]
+            desde: 4
+          - i: "Instrucción 5"
+            etapas: [F, D, X, M, W]
+            desde: 5
+        ref:
+          - "F búsqueda"
+          - "D decodificación"
+          - "X ejecución"
+          - "M memoria"
+          - "W escritura"
+        nodos:
+          - r: Lo que hay que leer de la diagonal
+            rol: clave
+            d: |
+              La **primera instrucción termina en el ciclo 5**, igual que sin
+              segmentar: **no se mejora la velocidad de cada instrucción**.
+              A partir de ahí **termina una por ciclo**: lo que mejora es la
+              **productividad (*throughput*)**.
+              Con K etapas: **velocidad segmentada = K × velocidad
+              secuencial**.
+      - forma: columnas
+        titulo: Los 3 riesgos y sus soluciones
+        nodos:
+          - r: "1 · Estructural"
+            c: conflicto por un recurso
+            rol: mal
+            sub:
+              - r: El problema
+                rol: mal
+                d: |
+                  Conflicto por el uso de un **recurso**: memoria, ALU o
+                  registros.
+                  Ej.: con **memoria única**, F y M chocan cada vez que se
+                  solapan.
+              - r: "Soluciones — más hardware"
+                rol: ok
+                d: |
+                  ① **Duplicar** recursos: sumadores además de la ALU
+                  ② **Separar** el recurso: **MI y MD distintas**
+                  ③ **Subdividir** el acceso: escribir el registro en el
+                  1.er semiciclo y leerlo en el 2.º
+          - r: "2 · Dependencia de datos"
+            c: dos instrucciones comparten un dato
+            rol: mal
+            sub:
+              - r: Los 3 tipos
+                rol: mal
+                d: |
+                  **RAW** — lectura después de escritura · dependencia
+                  **verdadera**
+                  **WAW** — escritura después de escritura · dependencia de
+                  **salida**; sólo si las instrucciones se adelantan unas a
+                  otras
+                  **WAR** — escritura después de lectura ·
+                  **antidependencia**; no se puede dar en el cauce simple
+              - r: Soluciones
+                rol: ok
+                d: |
+                  **Por hardware:** ciclos de parada · **adelantamiento
+                  (*forwarding*)**
+                  **Por software:** insertar NOP · **reordenar el código**
+              - r: "Forwarding: 8 casos RAW, 3 caminos"
+                rol: ok
+                d: |
+                  ① casos 1 y 4 → salida de **M** a entrada de **M**
+                  ② casos 2, 3 y 7 → salida de **M** a entrada de **X**
+                  ③ casos 5, 6 y 8 → salida de **X** a entrada de **X**
+                  Se resuelven con **MUX** que controla una **unidad de
+                  adelantamiento**.
+          - r: "3 · Dependencia de control"
+            c: los saltos
+            rol: mal
+            sub:
+              - r: El problema
+                rol: mal
+                d: |
+                  La ejecución de una instrucción **depende de cómo se ejecute
+                  otra**: las instrucciones de **salto**.
+                  En el nanoMIPS, **BEQ recién calcula la dirección de salto
+                  en la fase W** y se pierden **3 ciclos**.
+              - r: Adelantar la resolución a D
+                rol: ok
+                d: |
+                  Con un restador extra a la salida del BR y un sumador para
+                  la dirección: **se pierde 1 solo ciclo en vez de 3**.
+              - r: Predicción
+                rol: ok
+                d: |
+                  **Por hardware:** estática —el nanoMIPS predice **no
+                  saltar**— o dinámica: conmutador, **BHT**, por código de
+                  operación, varios cauces, precaptación del destino, buffer
+                  de bucles.
+                  **Por software:** rellenar el ***delay slot*** reordenando.
+
+  ejecucion-superescalar:
+    titulo: Ejecución superescalar
+    mnemo: "Fetch, Dispatch, ventana, Issue, Commit. Entra ordenado, se ejecuta desordenado, sale ordenado."
+    fichas: [superescalares]
+    reemplaza: ejecucion-superescalar
+    alt: "Ejecución superescalar: de Fetch a Commit, y comparación con segmentada y supersegmentada"
+    fuente: "<code>Teorías/08 Arq clase8 Procesadores Superescalares.pdf</code>, fil. 9–12, 18, 44–47."
+    partes:
+      - forma: bloques
+        titulo: El modelo de ejecución
+        nodos:
+          - r: Programa estático
+            rol: aviso
+          - r: "Fetch · Decode"
+            c: captación y decodificación
+            d: |
+              Captación de instrucciones y **predicción de saltos**.
+              Se decodifican para la **detección temprana de dependencias**.
+          - r: "Dispatch — envío"
+            c: todavía ordenadas
+            rol: clave
+            d: |
+              Las instrucciones, **todavía ordenadas**, se envían a la
+              **ventana de ejecución**, donde se las **redistribuye en función
+              de las dependencias verdaderas**.
+          - r: Ventana de ejecución
+            c: no es una etapa del cauce
+            rol: aviso
+            d: |
+              Es un **buffer** que retiene la información necesaria para
+              emitir.
+          - r: "Issue · Execute — emisión y ejecución"
+            c: desordenadas
+            rol: clave
+            d: |
+              Se ejecutan en un orden basado en **la disponibilidad de
+              unidades de ejecución** y en las **dependencias verdaderas**.
+          - r: "Commit — reordenación y entrega"
+            c: vuelven al orden del programa
+            d: |
+              ① **Reordenar** el almacenamiento según el programa original
+              ② **Eliminar las ejecuciones inservibles**: predicción de salto
+              fallida o ejecución especulativa
+              ③ **Mejorar la respuesta a las interrupciones**
+          - r: Almacenamiento temporal
+            rol: aviso
+            d: |
+              Los resultados quedan **almacenados temporalmente** hasta que se
+              graban los **válidos** en los registros reales.
+      - forma: columnas
+        titulo: Las 3 formas de explotar la segmentación
+        nodos:
+          - r: Máquina base
+            c: segmentada
+            d: |
+              1 instrucción por ciclo: **IPC = 1** como techo.
+          - r: Supersegmentada
+            c: paralelismo temporal
+            rol: ok
+            d: |
+              Cada segmento se **subdivide en partes más pequeñas**.
+              Grado 2 = 1 instrucción nueva por **semiciclo**.
+              Equivale a **usar una frecuencia de reloj mayor**.
+              Paralelismo **temporal**, limitada por la **tecnología**.
+          - r: Superescalar
+            c: paralelismo temporal y espacial
+            rol: ok
+            d: |
+              **Varias instrucciones por ciclo**: grado 2 = 2 por ciclo.
+              Requiere **duplicar partes de la CPU/ALU**.
+              Paralelismo **temporal y espacial**.
+    notas:
+      - |
+        **Renombrado de registros.** Al permitir emisión o finalización
+        desordenada aparecen **WAW y WAR**. Es un **conflicto de
+        almacenamiento**: varias instrucciones compiten por el mismo registro.
+        Se resuelve **duplicando el recurso**: los registros del programa son
+        **lógicos** y el procesador asigna un **registro físico nuevo en cada
+        escritura**. Así **se eliminan WAW y WAR, y queda sólo la dependencia
+        verdadera RAW**.
+      - |
+        **IPL** — paralelismo del **programa**: instrucciones que pueden
+        ejecutarse en paralelo, si son independientes.
+        **MPL** — paralelismo de la **máquina**: capacidad de aprovechar el
+        IPL. Depende de las instrucciones captadas por ciclo, el número de
+        unidades funcionales y los mecanismos para localizar instrucciones
+        independientes.
+
+  # ======================================================================
+  # BLOQUE 3 — paralelismo, buses, RISC y von Neumann
+  # ======================================================================
+
+  taxonomia-flynn:
+    titulo: Taxonomía de Flynn
+    mnemo: "Cuadrícula de 2 x 2: un eje son los flujos de instrucciones, el otro los de datos. SI/MI por SD/MD."
+    fichas: [paralelismo]
+    reemplaza: taxonomia-flynn
+    alt: Taxonomía de Flynn con SMP, NUMA y clusters
+    # Arranca cerrada: con las 4 celdas abiertas la matriz mide una pantalla y
+    # media y deja de verse como matriz, que es lo que hay que recordar.
+    inicio: cerrado
+    fuente: "<code>Teorías/09 Arq clase9 Procesamiento paralelo.pdf</code>, fil. 5–17, 18–19, 22–24, 25–28, 32–33."
+    partes:
+      - forma: cuadricula
+        titulo: Clasifica por cuántos flujos se transfieren simultáneamente
+        ejex: ["1 flujo de datos", "Múltiples flujos de datos"]
+        ejey: ["1 flujo de instrucciones", "Múltiples flujos de instrucciones"]
+        nodos:
+          - r: SISD
+            c: monoprocesadores
+            d: |
+              **UC → SI → EP → SD → UM**
+              Una UC lee una única secuencia de instrucciones, que el EP
+              resuelve sobre una única secuencia de datos.
+          - r: SIMD
+            c: vectoriales y matriciales
+            rol: clave
+            d: |
+              **1 UC · matriz de EP · 1 memoria local (ML) por EP.**
+              La UC interpreta una única secuencia de instrucciones que
+              múltiples EP resuelven simultáneamente, cada uno sobre su ML.
+              Requiere **repertorio ampliado con operaciones vectoriales** e
+              **instrucciones para transferir datos entre EP**.
+          - r: MISD
+            c: modelo teórico
+            rol: mal
+            d: |
+              **1 UC por cada EP · 1 UM para todos.**
+              Cada UC interpreta una secuencia de instrucciones que cada EP
+              resuelve simultáneamente sobre una única secuencia de datos.
+              **No hay registros de máquinas de este tipo.**
+          - r: MIMD
+            c: se divide por la memoria
+            rol: clave
+            d: |
+              Múltiples UC ejecutando múltiples secuencias de instrucciones
+              sobre múltiples secuencias de datos.
+              **Se dividen según la organización de la memoria**, que es
+              también la forma de comunicarse.
+      - forma: columnas
+        titulo: Dentro de MIMD, según cómo se organiza la memoria
+        nodos:
+          - r: SMP
+            c: compartida · fuertemente acoplada
+            d: |
+              Multiprocesador simétrico.
+              • 2 o más procesadores **homogéneos** de capacidades comparables
+              • **memoria principal y E/S única compartida**
+              • interconexión por **bus** u otro medio similar
+              • **igual tiempo de acceso para todos** → **UMA**
+              • todos desempeñan las mismas funciones · SO integrado
+          - r: NUMA
+            c: compartida · fuertemente acoplada
+            d: |
+              Acceso no uniforme a memoria.
+              • procesadores homogéneos formando **nodos**
+              • cada nodo es un procesador completo con **memoria local y
+                E/S**
+              • nodos unidos por **red de interconexión**
+              • **espacio de direcciones común** → sigue siendo memoria
+                compartida
+              • pero el **tiempo de acceso difiere** entre la memoria local y
+                la de los otros nodos → de ahí el nombre
+          - r: Clusters
+            c: distribuida · débilmente acoplada
+            d: |
+              • 2 o más nodos, **homogéneos o heterogéneos**
+              • cada nodo con memoria local y E/S propias
+              • red de interconexión → **levemente acoplados**
+              • **espacios de direcciones independientes** → memoria
+                distribuida
+              • comunicación entre procesos **por mensajes**
+              • computadoras completas que **trabajan como un único recurso**
+    notas:
+      - |
+        **Los 3 tipos de acceso a memoria**
+        • **UMA** — igual tiempo de acceso a todas las regiones y para todos los procesadores. *Ej.: SMP*
+        • **NUMA** — el tiempo de acceso difiere según la región de memoria
+        • **CC-NUMA** — un NUMA que **mantiene coherencia de caché** entre las cachés de los distintos procesadores. Orden de acceso: **L1 → L2 → memoria principal del nodo → memoria remota, por red**
+
+  buses-jerarquia:
+    titulo: "Buses: interconexión y jerarquía"
+    mnemo: "Un bus solo no alcanza: se escalona en local, del sistema, de alta velocidad y de expansión."
+    fichas: [buses]
+    reemplaza: buses-jerarquia
+    alt: Interconexión mediante un bus, arquitectura tradicional y de altas prestaciones
+    fuente: "<code>Teorías/7 anexo clase 07 sobre_buses.pdf</code>, fil. 11, 13, 14, 38."
+    partes:
+      - forma: bloques
+        titulo: Interconexión mediante un único bus
+        nodos:
+          - r: CPU
+          - r: Memoria
+          - r: E/S
+          - r: "Líneas de control · dirección · datos"
+            rol: aviso
+            d: |
+              **Datos** — a este nivel no hay diferencia entre datos e
+              instrucciones. **El ancho (8, 16, 32, 64 bits) es factor clave
+              de las prestaciones.**
+              **Dirección** — identifica fuente o destino. **Su ancho
+              determina la máxima capacidad de memoria** (MSX88: 16 bits →
+              64 K lugares).
+              **Control** — señales de control y temporización: lectura y
+              escritura en memoria, petición de interrupción, señales de
+              reloj.
+          - r: El problema del bus único
+            rol: mal
+            d: |
+              Conectar un **gran número de dispositivos produce retardos de
+              propagación**. Si el control del bus pasa de un dispositivo a
+              otro, **puede afectar sensiblemente a las prestaciones**.
+              → La mayoría de los sistemas usan **varios buses: una jerarquía
+              de buses**.
+      - forma: columnas
+        titulo: Las 2 jerarquías
+        nodos:
+          - r: Arquitectura de bus tradicional
+            c: 3 niveles
+            sub:
+              - r: Bus local
+                c: "procesador · caché · controlador local de E/S"
+              - r: Bus del sistema
+                c: memoria principal
+              - r: Bus de expansión
+                c: "red · SCSI · módem · serie"
+                d: |
+                  Se llega **vía interfaz con el bus de expansión**.
+          - r: Arquitectura con bus de altas prestaciones
+            c: 4 niveles
+            rol: ok
+            sub:
+              - r: Bus local
+                c: "procesador · caché/adaptador"
+              - r: Bus del sistema
+                c: memoria principal
+              - r: Bus de alta velocidad
+                c: "SCSI · FireWire · gráficos · vídeo · LAN"
+                rol: ok
+              - r: Bus de expansión
+                c: "FAX · módem · serie"
+                d: |
+                  Se llega **vía interfaz con el bus de expansión**.
+    notas:
+      - |
+        **Ancho de banda de un bus** = frecuencia × ancho en bits × datos por
+        ciclo de reloj.
+        Ej. Pentium IV de 3,6 GHz: FSB = 200 MHz × 64 bits × 4 =
+        **6400 MB/s**.
+
+  ventana-registros:
+    titulo: Ventana de registros
+    mnemo: "Globales, parámetros, locales, temporales. Los temporales de uno SON los parámetros del siguiente."
+    fichas: [risc-cisc]
+    reemplaza: ventana-registros
+    alt: "Ventana de registros: solapamiento y buffer circular"
+    fuente: "<code>Teorías/06 Arq clase6 RISC.pdf</code>, fil. 26–38."
+    partes:
+      - forma: bloques
+        titulo: El problema
+        nodos:
+          - r: Las llamadas a subrutina son lo más caro
+            rol: mal
+            d: |
+              • Los estudios muestran que **los llamados y retornos de
+                subrutina son los que más tiempo consumen**
+              • Cada vez que una subrutina invoca otra (**anidamiento**) debe
+                pasarle los argumentos → **gasto de tiempo considerable**
+              • **Cuantos más registros tenga, más tiempo se consume en pasar
+                la información**; cuantos más necesite localmente, más tiempo
+                se requiere en reservarlos
+      - forma: columnas
+        titulo: Los 4 tipos de dato que necesita cada subrutina
+        nodos:
+          - r: "R0 – R7"
+            c: globales
+            rol: aviso
+            d: |
+              Datos globales, **vistos por todas las subrutinas**.
+          - r: "R8 – R15"
+            c: parámetros
+            rol: ok
+            d: |
+              Datos de entrada: **argumentos recibidos**.
+          - r: "R16 – R23"
+            c: locales
+            rol: clave
+            d: |
+              Datos propios: **variables locales**.
+          - r: "R24 – R31"
+            c: temporales
+            rol: ok
+            d: |
+              Datos de salida: **argumentos a pasar**.
+      - forma: bloques
+        titulo: La solución y el solapamiento
+        nodos:
+          - r: "Paso 1 — un banco propio por subrutina"
+            rol: ok
+            d: |
+              **R8–R31** son los accesibles por la subrutina; **R0–R7 son
+              globales** y accesibles por todas.
+          - r: "Paso 2 — superponer los extremos"
+            rol: ok
+            d: |
+              **Superponer** los registros donde una subrutina recibe los
+              parámetros con los registros donde pasa los argumentos la
+              subrutina que la llama.
+          - r: "Subrutina de nivel j"
+            c: "locales j · temporales j (R24–R31)"
+            rol: clave
+          - r: Físicamente los mismos registros
+            c: temporales de j = parámetros de j+1
+            rol: ok
+            d: |
+              Los parámetros se pasan **directamente, sin copiar nada**.
+              En cambio **los registros locales son físicamente distintos**
+              para cada subrutina y **sólo accesibles por ella**.
+          - r: "Subrutina de nivel j+1"
+            c: "parámetros j+1 (R8–R15) · locales j+1"
+            rol: clave
+          - r: "Implementación: buffer circular"
+            rol: clave
+            d: |
+              • El banco se implementa como un **buffer de tipo circular**,
+                con una capacidad determinada de **ventanas**, basada en la
+                **profundidad de anidamientos** admitida por el procesador
+                (**del orden de 7**)
+              • Nivel 0 (w0) accede a **Ain, Aloc y Bin**
+              • Nivel 1 (w1) accede a **Bin, Bloc y Cin**
+              • **Bin es accesible por ambos**: por ahí el nivel 0 pasa los
+                parámetros y el nivel 1 los recibe
+              • **Cada invocación mueve un puntero** al siguiente banco, de
+                modo que queden superpuestos los registros de pasaje de
+                parámetros
+              • **La cantidad de registros accesibles por cada subrutina es
+                la misma, pero cambian los registros físicos a los que
+                accede**
+    notas:
+      - |
+        **Variables globales — las 2 soluciones**
+        ① Que **el compilador asigne posiciones de memoria**: ineficiente para globales de acceso frecuente, porque **requiere accesos a memoria, que son inherentemente lentos**
+        ② **Incorporar un conjunto de registros para variables globales** accesible en todos los niveles. **Este banco no se muestra en la ventana de registros**
+
+  von-neumann:
+    titulo: Arquitectura de von Neumann
+    mnemo: "Tres subsistemas —CPU, memoria y E/S— colgados de los mismos tres buses."
+    fichas: [von-neumann-y-pila]
+    reemplaza: von-neumann
+    alt: "Arquitectura de von Neumann: CPU, memoria y E/S sobre los tres buses"
+    fuente: "<code>Teorías/03 Arq clase3 EntradaSalida.pdf</code>, fil. 3."
+    partes:
+      - forma: bloques
+        nodos:
+          - r: CPU
+            rol: clave
+            d: |
+              • **ALU**
+              • **UC** (unidad de control)
+              • **Registros**
+          - r: Memoria
+            rol: clave
+          - r: E/S
+            rol: clave
+            d: |
+              El **subsistema de E/S** comprende los dispositivos conectados
+              al bus del sistema que proveen los servicios de transferencia de
+              datos con los periféricos.
+          - r: Periférico
+            rol: aviso
+          - r: "Bus de datos · de direcciones · de control"
+            c: los tres, compartidos por los tres subsistemas
+            rol: aviso
+
+  maquinas-n-direcciones:
+    titulo: Máquinas de N direcciones
+    mnemo: "Cuantos menos campos tiene la instrucción, más máquinas necesita la CPU: PC, acumulador, pila."
+    fichas: [von-neumann-y-pila]
+    reemplaza: maquinas-n-direcciones
+    alt: Máquinas de 4, 3, 2, 1 y 0 direcciones resolviendo la misma expresión
+    fuente: "<code>Teorías/1 anexo clase 01 sobre maq_de_Ndir.pdf</code>, fil. 1–5."
+    partes:
+      - forma: bloques
+        titulo: "La misma expresión  A = (B + C) × D / E  en cada formato"
+        nodos:
+          - r: 4 direcciones
+            c: "| COD OP | dirOP1 | dirOP2 | dirRES | dirProxInstr |"
+            d: |
+              `I0   ADD dirB, dirC, dirA, dirI3`
+              `I1   HALT`
+              `I2   DIV dirA, dirE, dirA, dirI1`
+              `I3   MUL dirA, dirD, dirA, dirI2`
+              **Cada instrucción indica dónde está la siguiente**: el programa
+              no está en orden secuencial en memoria.
+          - r: 3 direcciones
+            c: "| COD OP | dirOP1 | dirOP2 | dirRES |"
+            d: |
+              `I0   ADD dirB, dirC, dirA`
+              `I1   MUL dirA, dirD, dirA`
+              `I2   DIV dirA, dirE, dirA`
+              `I3   HALT`
+              **La CPU necesita registro PC** para la ejecución secuencial.
+          - r: 2 direcciones
+            c: "| COD OP | dirOP1 / dirRES | dirOP2 |"
+            d: |
+              `I0   MOV dirA, dirB`
+              `I1   ADD dirA, dirC`
+              `I2   MUL dirA, dirD`
+              `I4   DIV dirA, dirE`
+              `I5   HALT`
+              **CPU con registro PC y nuevas operaciones.** El primer operando
+              es también el destino.
+          - r: 1 dirección
+            c: "| COD OP | dirOP2 |"
+            d: |
+              `I0   LOAD  dirB`
+              `I1   ADD   dirC`
+              `I2   MUL   dirD`
+              `I4   DIV   dirE`
+              `I5   STORE dirA`
+              `I6   HALT`
+              **CPU con registro PC y registro Acumulador, y nuevas
+              operaciones.**
+          - r: 0 direcciones
+            c: "| COD OP |"
+            rol: clave
+            d: |
+              `I0   PUSH dirE`
+              `I1   PUSH dirD`
+              `I2   PUSH dirC`
+              `I3   PUSH dirB`
+              `I4   ADD`
+              `I5   MUL`
+              `I6   DIV`
+              `I7   POP  dirA`
+              `I8   HALT`
+              **CPU con registro PC, Pila y nuevas operaciones.** Las
+              operaciones no nombran operandos: **los toman implícitamente de
+              la cabecera de la pila**.
+    notas:
+      - |
+        **Acá aparece la pila.** Como todas las operaciones hacen referencia a
+        la misma posición —la cabecera—, **la dirección del operando está
+        implícita y no necesita incluirse en la instrucción**.

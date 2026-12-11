@@ -99,6 +99,7 @@ extra:
 nav:
   - Inicio: index.md
   - Plan de estudio: plan.md
+  - Audiolibro: audio.md
   - Temas:
       - temas/index.md
       - Interrupciones: temas/interrupciones.md

@@ -37,6 +37,27 @@ export default defineConfig({
       head: [
         { tag: 'script', attrs: { src: `${base}/practica.js`, defer: true } },
         { tag: 'script', attrs: { src: `${base}/pestanas.js`, defer: true } },
+        // Barras laterales redimensionables (escritorio; en el celular las
+        // manijas quedan ocultas por media query).
+        // ⚠️ Este va SIN defer y antes que nada, a propósito: aplica el
+        // encabezado plegado ANTES de que el navegador pinte. Con defer se
+        // vería el encabezado aparecer y desaparecer en cada carga. Es el
+        // mismo truco con el que Starlight evita el parpadeo del tema oscuro.
+        {
+          tag: 'script',
+          content:
+            "try{if(localStorage.getItem('ac.encabezado')==='0')" +
+            "document.documentElement.dataset.acSinEncabezado=''}catch(e){}",
+        },
+        { tag: 'script', attrs: { src: `${base}/encabezado.js`, defer: true } },
+        { tag: 'script', attrs: { src: `${base}/barras.js`, defer: true } },
+        // Esconder y mostrar las descripciones de los diagramas. El HTML lo
+        // genera scripts/gen_diagramas.py dentro de la ficha: sin este script
+        // el diagrama se ve completo igual.
+        { tag: 'script', attrs: { src: `${base}/diagramas.js`, defer: true } },
+        // Reproductor del audiolibro: velocidad, capítulos y retomar donde se
+        // dejó. Sin él queda el <audio> nativo, que reproduce igual.
+        { tag: 'script', attrs: { src: `${base}/audio.js`, defer: true } },
         // El motor va ANTES que las escenas: con `defer` se ejecutan en orden,
         // y cada escena llama a Motor.registrar() al cargarse.
         { tag: 'script', attrs: { src: `${base}/motor.min.js`, defer: true } },

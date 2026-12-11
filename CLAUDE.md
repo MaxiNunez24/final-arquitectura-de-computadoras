@@ -323,11 +323,15 @@ data/ejercicios.yml        Quiz, afirmaciones falsas y elección de diagrama
 data/plan.yml              Plan de estudio en bloques semanales RELATIVOS
 data/conceptos.yml         Chips de "¿qué no puede faltar?" y secuencias a ordenar
 data/inline.yml            Checkpoints que se inyectan DENTRO de docs/temas/*.md
+data/diagramas.yml         Los 13 diagramas mnemotécnicos (forma + nodos + descripciones)
 scripts/gen_banco.py       Genera docs/finales/ desde el YAML
 scripts/gen_practica.py    Genera docs/practica/ desde los 3 YAML
 scripts/gen_plan.py        Genera docs/plan.md desde plan.yml + banco-finales.yml
 scripts/gen_inline.py      Inyecta checkpoints en las fichas (idempotente, --quitar)
+scripts/gen_diagramas.py   Inyecta los diagramas en las fichas (idempotente, --quitar)
+scripts/gen_audio.py       Audiolibro con Piper: MP3 por tema + reproductor (--quitar)
 scripts/render_puml.sh     Pre-renderiza docs/diagramas/*.puml a SVG
+scripts/chequear_links.py  Links internos rotos en web/dist/ (Astro NO avisa)
 docs/temas/                Las 11 fichas por tema
 docs/finales/              Generado — NO editar a mano
 docs/practica/             Generado — NO editar a mano
@@ -347,7 +351,10 @@ python3 scripts/gen_practica.py  # tras editar cualquiera de los 3 YAML de data/
 python3 scripts/gen_plan.py      # tras editar data/plan.yml
 python3 scripts/gen_inline.py    # tras editar data/inline.yml
 python3 scripts/gen_inline.py --quitar   # saca los checkpoints de las fichas
+python3 scripts/gen_diagramas.py # tras editar data/diagramas.yml
+python3 scripts/gen_audio.py     # tras cambiar el texto de una ficha (lento: ~40 min todo)
 bash scripts/render_puml.sh      # tras editar cualquier .puml
+python3 scripts/chequear_links.py  # DESPUÉS de npm run build, antes de publicar
 mkdocs build --strict            # tiene que pasar limpio
 mkdocs serve                     # previsualizar
 ```
@@ -427,6 +434,170 @@ dato no está en la fuente, no se anima.
 !!! warning "SVG colapsa los espacios repetidos"
     `"IRR   0000 0001"` sale como `IRR00000001`. Usar un separador visible
     (`·`) y agrupar los bits de a 4.
+
+### Los diagramas mnemotécnicos (`data/diagramas.yml`)
+
+**Los 13 diagramas de PlantUML se reemplazaron el 11/12/2026** por HTML y CSS
+propios. Los `.puml` **siguen en el repo y siguen haciendo falta**: alimentan
+el ejercicio «elegí el diagrama correcto» de `docs/practica/diagramas.md`, y
+`gen_practica.py` aborta si falta alguno. No borrarlos.
+
+Dos cosas los distinguen de los SVG viejos:
+
+- **La forma ES la mnemotecnia.** La jerarquía de memoria es una **pirámide**
+  que se ensancha hacia abajo; Flynn es una **cuadrícula 2 × 2** con los flujos
+  de instrucciones en un eje y los de datos en el otro; el ciclo de instrucción
+  es un **lazo** con los pasos numerados sobre un riel; el cauce es la
+  **diagonal** de un cronograma. Las 6 formas son `piramide`, `cuadricula`,
+  `ciclo`, `columnas`, `cauce` y `bloques`; un diagrama puede encadenar varias
+  en `partes`.
+- **El color es un solo número.** Cada nodo lleva `--h`, el tono en grados, y
+  el CSS saca de ahí el borde, el fondo, la chapita y el riel con `hsl()`. No
+  hay colores escritos a mano. El tono sale del **rol** cuando el rol
+  significa algo (`ok` verde, `mal` rojo, `aviso` naranja) y de la **posición
+  en una rampa** cuando no: la pirámide va de rojo a violeta como un mapa de
+  calor, el ciclo recorre la rueda, las columnas se reparten tonos separados.
+  Eso es lo que saca al diagrama de «cajas grises con texto adentro».
+- **Las siglas cortas (≤ 7 caracteres) se repiten de fondo, gigantes y
+  desvaídas.** `SISD`, `IRR`, `IMR`, `ISR`: es lo que los hace reconocibles
+  sin leer. Lo decide `eco()` en el generador.
+- **Las descripciones se esconden.** Cada nodo tiene un rótulo siempre visible
+  y una descripción plegable. El botón «Esconder las descripciones» deja sólo
+  los rótulos y convierte el diagrama en una autoevaluación. Se recuerda por
+  diagrama en `localStorage` (`ac.diagramas`).
+
+Cómo está armado:
+
+| | Dónde |
+|---|---|
+| Contenido | `data/diagramas.yml` |
+| Generador | `scripts/gen_diagramas.py` (idempotente, `--quitar`) |
+| Plegado | `web/public/diagramas.js` |
+| Estilos | la sección «Diagramas mnemotécnicos» de `web/src/styles/astro.css` |
+
+El HTML se **escribe dentro de la ficha**, entre `<!-- diagrama:inicio N -->` y
+`<!-- diagrama:fin N -->`, igual que `gen_inline.py`. Sin JS el diagrama se ve
+completo: el script sólo agrega los botones.
+
+**La regla número uno rige igual.** El contenido no es nuevo: es el de los
+`.puml`, que se escribieron leyendo las filminas y están citados. Lo único que
+se agrega es el campo `mnemo`, que resume **la forma**, no el tema.
+
+!!! danger "Tres trampas que ya costaron un rato"
+    - **`:nth-of-type` cuenta hermanos del mismo ELEMENTO, no de la misma
+      clase.** Como en la cuadrícula son todos `div`, los selectores de los
+      ejes caían sobre las celdas equivocadas. Ahora la celda la fija el
+      generador en el `style`.
+    - **Una negrita no puede cruzar un salto de línea** si cada línea se
+      convierte por separado. Los textos vienen cortados a 79 columnas, así
+      que `rico()` junta las líneas seguidas antes de convertir, como manda
+      markdown. Una línea en blanco abre párrafo; una línea que es toda código
+      va sola, con los espacios respetados.
+    - **`overflow: hidden` se come lo posicionado afuera.** Los números del
+      ciclo van sobre el riel, fuera del nodo: hay que darles `overflow:
+      visible`.
+    - **Un rol que comparten TODOS los hermanos no distingue nada.** Las 4
+      fases de la interrupción son las 4 `aviso` y salían las 4 del mismo
+      naranja. Por eso `tonos()` abre en abanico las corridas de nodos con el
+      mismo rol: siguen siendo la misma familia de color, pero se distinguen.
+      Si la parte entera comparte el rol, el abanico se abre al doble. Y donde
+      el rol no significaba nada —SMP/NUMA/Clusters eran los tres `ok`— se
+      sacó del YAML, que es donde estaba el error.
+
+!!! warning "Nunca dejar una línea en blanco dentro del HTML generado"
+    El procesador de markdown vuelve a modo markdown y mete `<p>` en el medio.
+    Por eso `diagrama_html()` devuelve **todo en una sola línea**.
+
+### El audiolibro (`scripts/gen_audio.py`)
+
+Las 11 fichas leídas en voz alta, **3 h 45 min**, para escuchar yendo a la
+facultad. Agregado el 11/12/2026.
+
+La voz es **Piper** con `es_AR-daniela-high`, la misma que usa
+`motor-animaciones` para narrar los videos. Corre en la máquina: **no manda el
+texto a ningún servidor y no cuesta nada**. Hace falta `pip install piper-tts`
+y la voz en `%LOCALAPPDATA%\motor-animaciones\voces\` (o apuntar `VOZ_PIPER`
+al `.onnx`). Para el MP3 usa el ffmpeg de `../motor-animaciones/node_modules/`
+o el del PATH.
+
+**Es la ficha leída, no un resumen.** No se reescribe ni se condensa: eso sería
+contenido inventado con otro nombre. Lo único que se toca son unas pocas
+sustituciones de **pronunciación** (`E/S` → «entrada salida», `n.º` →
+«número»), que están en la constante `PRONUNCIACION` y no cambian lo que dice.
+
+Lo que no se puede decir en voz alta se saltea: **tablas** (se avisa con «acá
+va una tabla: está en la ficha», que es lo único que el audio dice y la ficha
+no), **widgets de práctica**, **código** y **pies de fuente**. Los
+**diagramas sí se narran**, desde `data/diagramas.yml`.
+
+| | Dónde |
+|---|---|
+| MP3, capítulos y hash | `web/public/audio/<slug>.{mp3,json,sha}` — **versionados** |
+| Reproductor | `web/public/audio.js` + la sección «Audiolibro» de `astro.css` |
+| Página con todo junto | `docs/audio.md` — **generada**, no editar |
+
+Detalles que conviene no deshacer:
+
+- **El modelo se carga una sola vez** para los 11 temas: pesa 114 MB y tarda
+  varios segundos. Cargarlo por segmento multiplicaría por diez el tiempo.
+- **Cada segmento se sintetiza aparte** aunque todo vaya a un solo WAV: es la
+  única forma de saber en qué segundo arranca cada sección, que es lo que hace
+  posible el salto por capítulo.
+- **El `.sha` evita regenerar al pedo.** Una corrida completa son ~40 min.
+- El reproductor **retoma en el primer `play`, no al cargar**: con
+  `preload="none"` el navegador todavía no sabe la duración y fijar
+  `currentTime` antes de tener metadata se ignora sin avisar.
+- Los MP3 son **32 kbps mono**: ~48 MB en total. A más bitrate el repo se va de
+  escala sin que una voz sintética suene mejor.
+
+### Las barras laterales se pueden achicar
+
+Portado del sitio de Pensamiento Computacional
+(`public/sidebars-resizable.js`), con los nombres de este proyecto:
+`web/public/barras.js` y el prefijo `ac-`. Se arrastra la manija sobre el borde
+interno de cada barra; doble clic la esconde; ←/→ con la manija enfocada
+ajustan; el botón ↺ restablece. Se recuerda en `localStorage` bajo
+`ac.barras`.
+
+En el celular Starlight no muestra las barras como columnas fijas, así que las
+manijas quedan ocultas por media query: **esto es de escritorio y no puede
+estorbar en el teléfono**, que es donde se lee.
+
+!!! warning "La manija derecha hay que reubicarla cuando el layout se asienta"
+    El índice de la derecha toma su ancho DESPUÉS de que corre el script:
+    hasta entonces mide 0 y su borde izquierdo coincide con el de la
+    navegación, así que **las dos manijas quedaban una encima de la otra** y
+    parecía que la derecha no existía. Con temporizadores fijos no alcanza
+    (depende de la máquina): va un `ResizeObserver` sobre las dos barras y el
+    encabezado.
+
+!!! warning "Starlight reusa `--sl-sidebar-width` para el índice derecho"
+    Da por sentado que las dos barras miden igual. Al achicar la navegación,
+    el ancho interno del índice se calculaba como `0 - 2*pad` y el texto salía
+    de a una letra. Por eso `.right-sidebar .sl-container` se ata a
+    `--ac-der-w`.
+
+### El encabezado se puede esconder
+
+También portado del sitio de Pensamiento Computacional
+(`public/header-plegable.js`): `web/public/encabezado.js`, clave
+`ac.encabezado`, atajo **Shift + E**, botón redondo abajo a la derecha. Acá el
+para qué es otro: no es dar clase, es **ganar alto en el celular**, donde el
+encabezado y la barra «En esta página» se comen unos 100 px.
+
+No hay ni una posición escrita a mano: Starlight calcula todo el layout desde
+`--sl-nav-height` y `--sl-mobile-toc-height`, así que poniéndolas en cero y
+escondiendo las dos barras sube todo solo.
+
+!!! danger "El script del encabezado va SIN `defer` y PRIMERO"
+    Es el único de los cinco que no lleva `defer`. Aplica el estado guardado
+    **antes de que el navegador pinte**; con `defer` se ve el encabezado
+    aparecer y desaparecer en cada carga. Es el mismo truco con el que
+    Starlight evita el parpadeo del tema oscuro. El resto del script sí va
+    aparte y diferido.
+
+    Con el encabezado plegado en el celular, **ese botón es el único camino
+    de vuelta al menú ☰**: no esconderlo nunca.
 
 ### El camino (`practica/camino.md`)
 

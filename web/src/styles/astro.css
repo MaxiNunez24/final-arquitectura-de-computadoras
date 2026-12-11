@@ -144,3 +144,1039 @@
   font-size: var(--sl-text-xs);
   color: var(--sl-color-gray-3);
 }
+
+/* ---------- Barras laterales redimensionables (ver public/barras.js) ----------
+
+   Portado del sitio de Pensamiento Computacional. El JS mueve estas dos
+   variables; acá se las enlaza con las de Starlight.                       */
+
+:root {
+  /* Anchos ajustables. Arrancan en estos valores. */
+  --ac-izq-w: 16rem;   /* navegación (más angosta que el default 18.75rem) */
+  --ac-der-w: 22rem;   /* índice de la página (el default de Starlight) */
+  /* La navegación de Starlight sigue el ancho ajustable. */
+  --sl-sidebar-width: var(--ac-izq-w);
+}
+
+/* El índice de la derecha sigue su propio ancho. flex-shrink:0 para que
+   MANTENGA el ancho pedido: si no, el flex lo encoge y el arrastre no va 1:1.
+   El que cede es el panel de contenido, que ya tiene min-width:0. */
+.right-sidebar-container {
+  width: var(--ac-der-w);
+  flex-shrink: 0;
+}
+
+/* Starlight REUSA --sl-sidebar-width para el ancho interno del índice derecho
+   (da por sentado que las dos barras miden igual). Eso rompe el índice al
+   achicar o esconder la navegación: width = 0 - 2*pad y el texto sale de a una
+   letra. Se lo ata a NUESTRA variable del lado derecho. */
+.right-sidebar .sl-container {
+  width: calc(var(--ac-der-w) - 2 * var(--sl-sidebar-pad-x));
+  max-width: none;
+}
+
+/* El contenido CRECE para ocupar lo que liberan las barras: Starlight lo deja
+   fijo en --sl-content-width y al achicarlas quedaba lugar sin usar. El hijo
+   flex real es .main-pane, no .content-panel. */
+.main-pane {
+  flex-grow: 1;
+  /* Sin esto el panel es un ítem flex con min-width:auto, o sea que NO puede
+     bajar de su ancho min-content. Cuando el índice pide sus 22rem y no entran,
+     el que sobra no es el panel: es la página entera, que se corre al costado y
+     aparece scroll horizontal. Con min-width:0 cede el panel, y lo ancho de
+     adentro (código, tablas) ya tiene su propio overflow-x. */
+  min-width: 0;
+}
+
+/* Manija de arrastre, una por barra. Fija; el JS la ubica sobre el borde
+   interno. Fina y discreta: se ilumina al pasar el cursor. */
+.ac-manija {
+  position: fixed;
+  z-index: 50;
+  width: 11px;
+  display: none;          /* en el celular no hay barras fijas: media query */
+  cursor: col-resize;
+  touch-action: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.ac-manija::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--sl-color-gray-5);
+  transition: background 0.15s ease, width 0.15s ease;
+}
+
+.ac-manija:hover::before,
+.ac-manija:focus-visible::before,
+.ac-manija.se-arrastra::before {
+  width: 4px;
+  background: var(--sl-color-accent);
+}
+
+/* Agarradera de puntos, sólo al pasar el cursor. */
+.ac-manija:hover::after,
+.ac-manija:focus-visible::after,
+.ac-manija.se-arrastra::after {
+  content: "⋮";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--sl-color-accent);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.ac-manija:focus-visible { outline: none; }
+
+/* Botón ↺. Oculto; aparece al pasar el cursor por la manija, y queda fijo si
+   esa barra fue modificada. */
+.ac-reset {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--sl-color-gray-4);
+  background: var(--sl-color-gray-6);
+  color: var(--sl-color-text);
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ac-manija:hover .ac-reset,
+.ac-manija:focus-within .ac-reset,
+.ac-manija.es-propio .ac-reset {
+  opacity: 1;
+}
+
+.ac-reset:hover,
+.ac-reset:focus-visible {
+  color: var(--sl-color-accent);
+  border-color: var(--sl-color-accent);
+}
+
+/* Sólo cuando Starlight muestra las barras como columnas fijas. */
+@media (min-width: 50rem) {
+  .ac-manija--izq { display: block; }
+}
+@media (min-width: 72rem) {
+  .ac-manija--der { display: block; }
+}
+
+/* Mientras se arrastra: sin selección de texto y cursor de redimensionar. */
+body.ac-arrastrando,
+body.ac-arrastrando * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+/* ================= Diagramas mnemotécnicos =================================
+
+   El HTML lo escribe scripts/gen_diagramas.py dentro de la ficha; el plegado
+   lo agrega public/diagramas.js. Acá vive la FORMA y el COLOR, que es lo que
+   se tiene que recordar: la pirámide de la jerarquía de memoria, la
+   cuadrícula 2x2 de Flynn, el lazo del ciclo de instrucción, la diagonal del
+   cauce.
+
+   TODO el color sale de UN número por nodo: `--h`, el tono en grados, que lo
+   calcula el generador (ver el bloque «Color» de gen_diagramas.py). Acá no
+   hay colores escritos a mano salvo los grises de Starlight: borde, fondo,
+   chapita y riel salen todos del mismo tono con `hsl()`. Un solo número en
+   vez de tres colores sueltos es lo que mantiene el modo claro y el oscuro
+   en fase.
+
+   Sin JS se ve todo desplegado y la forma igual se lee: el CSS no depende de
+   ninguna clase que ponga el script.
+
+   Mobile-first: todo lo que es "al lado de" colapsa a "debajo de" por abajo
+   de 48rem, salvo la cuadrícula de Flynn y la diagonal del cauce, que SON la
+   forma y no se pueden apilar.
+   ========================================================================= */
+
+.dg {
+  /* Saturación y luminosidad de la paleta. En claro hace falta bajar la
+     luminosidad del borde y la mezcla del fondo, o el color se lava contra
+     el papel blanco. */
+  --dg-sat: 62%;
+  --dg-luz: 62%;
+  --dg-mez: 18%;
+  margin: 1.8rem 0;
+  padding: 0;
+}
+
+:root[data-theme="light"] .dg {
+  --dg-sat: 58%;
+  --dg-luz: 42%;
+  --dg-mez: 13%;
+}
+
+.dg__titulo {
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--sl-color-accent);
+}
+
+/* La frase mnemotécnica: lo que hay que poder repetir de memoria. */
+.dg__mnemo {
+  margin: 0;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-text-accent);
+  font-weight: 600;
+}
+
+.dg__ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.dg__ctrl-b {
+  font-family: inherit;
+  font-size: var(--sl-text-xs);
+  font-weight: 600;
+  padding: 0.35em 0.8em;
+  border-radius: 999px;
+  border: 1px solid var(--sl-color-gray-5);
+  background: var(--sl-color-gray-6);
+  color: var(--sl-color-text);
+  cursor: pointer;
+}
+
+.dg__ctrl-b:hover {
+  border-color: var(--sl-color-accent);
+  color: var(--sl-color-text-accent);
+}
+
+/* En modo autoevaluación el botón queda marcado, para que se vea de un golpe
+   que lo que falta está escondido a propósito y no es que el diagrama esté
+   roto. */
+.dg__ctrl.es-estudio .dg__ctrl-b:first-child {
+  border-color: var(--sl-color-accent);
+  background: var(--sl-color-accent);
+  color: var(--sl-color-black);
+}
+
+.dg__parte { margin: 1.4rem 0; }
+
+.dg__pt {
+  margin: 0 0 0.7rem;
+  font-size: var(--sl-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--sl-color-gray-2);
+}
+
+/* ---------- El nodo, común a todas las formas ---------- */
+
+.dg__n {
+  --dg-b: hsl(var(--h, 210) var(--dg-sat) var(--dg-luz));
+  --dg-f: color-mix(in srgb,
+            hsl(var(--h, 210) var(--dg-sat) 50%) var(--dg-mez),
+            var(--sl-color-gray-6));
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--dg-b) 45%, transparent);
+  border-left: 4px solid var(--dg-b);
+  border-radius: 8px;
+  background: var(--dg-f);
+  overflow: hidden;
+}
+
+/* `clave` es el nodo que no hay que saltearse: mismo tono, más presencia. */
+.dg__n[data-rol="clave"] {
+  border-color: var(--dg-b);
+  border-left-width: 6px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--dg-b) 35%, transparent);
+}
+
+/* Marca de agua: la sigla gigante y desvaída detrás del texto. Es lo que
+   hace que SISD, IRR o DMA se reconozcan sin leer. Sólo donde el rótulo es
+   corto (lo decide el generador) y sólo en las formas donde hay lugar. */
+.dg-cuadricula .dg__n[data-eco]::after,
+.dg-bloques .dg__n[data-eco]:not(.dg__col)::after,
+.dg__col > .dg__cab[data-eco]::after {
+  content: attr(data-eco);
+  position: absolute;
+  right: 0.2rem;
+  bottom: -0.35em;
+  z-index: 0;
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--dg-b);
+  opacity: 0.16;
+  pointer-events: none;
+  user-select: none;
+}
+
+.dg__cab,
+.dg__d { position: relative; z-index: 1; }
+
+/* La cabecera tiene que verse IGUAL tenga o no descripción: los nodos sin
+   descripción no se vuelven botón, así que el mismo flex va en los dos
+   lados. Sin esto el rótulo y la clave quedaban pegados justo en esos. */
+.dg__cab {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  line-height: 1.3;
+}
+
+/* Cuando el JS la vuelve plegable, el flex y el padding pasan al botón. */
+.dg__cab.es-boton { display: block; padding: 0; }
+
+.dg__boton {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1.3;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dg__boton:hover { background: color-mix(in srgb, var(--dg-b) 16%, transparent); }
+
+.dg__r {
+  font-weight: 700;
+  color: var(--sl-color-white);
+}
+
+.dg__c {
+  flex: 1;
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-2);
+}
+
+/* Galón: apunta para abajo cuando está abierto, para la derecha cerrado. */
+.dg__ch {
+  flex: 0 0 auto;
+  align-self: center;
+  width: 0;
+  height: 0;
+  border: 0.3rem solid transparent;
+  border-top-color: var(--dg-b);
+  margin-top: 0.3rem;
+  transition: transform 0.15s ease;
+}
+
+.dg__n.esta-cerrado .dg__ch { transform: rotate(-90deg); }
+
+.dg__d {
+  padding: 0.55rem 0.75rem 0.65rem;
+  font-size: var(--sl-text-sm);
+  border-top: 1px dashed color-mix(in srgb, var(--dg-b) 45%, transparent);
+}
+
+.dg__d > *:first-child { margin-top: 0; }
+.dg__d > *:last-child { margin-bottom: 0; }
+.dg__d ul { margin: 0.3rem 0; padding-left: 1.1rem; }
+.dg__d li { margin: 0.15rem 0; }
+.dg__d li::marker { color: var(--dg-b); }
+
+/* Listados de instrucciones. Van con los espacios respetados porque el
+   alineado de las columnas es parte de lo que se lee (los modos de
+   direccionamiento, las máquinas de N direcciones). */
+.dg__cod {
+  margin: 0.4rem 0;
+  padding: 0.5rem 0.65rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--sl-color-black) 55%, var(--dg-f));
+  border-left: 3px solid var(--dg-b);
+  overflow-x: auto;
+}
+
+.dg__codl {
+  display: block;
+  white-space: pre;
+  font-family: var(--__sl-font-mono, monospace);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--sl-color-white);
+}
+
+/* Etiqueta de la flecha que entra a un nodo. */
+.dg__via {
+  display: block;
+  margin: 0.45rem 0 0.15rem;
+  text-align: center;
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-3);
+}
+
+.dg__via::before {
+  content: "↓";
+  display: block;
+  font-size: 1.05rem;
+  line-height: 0.9;
+  color: var(--sl-color-accent);
+}
+
+/* Flecha pelada entre dos bloques encadenados. */
+.dg__flecha {
+  display: block;
+  width: 2px;
+  height: 1.1rem;
+  margin: 0 auto;
+  background: linear-gradient(var(--sl-color-gray-4), var(--sl-color-accent));
+  position: relative;
+}
+
+.dg__flecha::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  transform: translateX(-50%);
+  border: 0.3rem solid transparent;
+  border-top-color: var(--sl-color-accent);
+}
+
+/* ---------- Forma: PIRÁMIDE (jerarquía de memoria) ----------
+   El ancho de cada nivel crece con la profundidad y el tono va del rojo al
+   violeta: eso ES el contenido —arriba más rápido, más caro y más chico—.
+   Detrás se dibuja la silueta del triángulo, para que se lea como pirámide
+   y no como una lista de cajas de distinto ancho. */
+
+.dg__piram {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.dg-piramide .dg__nodos {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0;
+  counter-reset: dgniv;
+}
+
+/* La silueta. Va detrás de los niveles, muy tenue: sugiere la forma sin
+   competir con el texto. */
+.dg-piramide .dg__nodos::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: linear-gradient(
+    hsl(2 70% 50% / 0.22),
+    hsl(45 70% 50% / 0.16),
+    hsl(205 70% 50% / 0.16),
+    hsl(265 70% 50% / 0.22)
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dg-piramide .dg__n {
+  position: relative;
+  z-index: 1;
+  /* 78% arriba → 100% abajo. En el celular el mínimo es alto para que el
+     rótulo del primer nivel no se corte en dos líneas. */
+  width: calc(78% + (100% - 78%) * var(--i) / max(var(--n) - 1, 1));
+  text-align: center;
+  border-left-width: 1px;
+  border-top: 3px solid var(--dg-b);
+}
+
+/* El número del nivel, en una chapita del color del nivel. */
+.dg-piramide .dg__n::before {
+  counter-increment: dgniv;
+  content: counter(dgniv);
+  position: absolute;
+  top: 0.45rem;
+  left: 0.5rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: var(--dg-b);
+  color: var(--sl-color-black);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.dg-piramide .dg__boton,
+.dg-piramide .dg__cab {
+  justify-content: center;
+  text-align: center;
+  padding-left: 2.2rem;
+  padding-right: 1.2rem;
+}
+
+.dg-piramide .dg__cab.es-boton { padding: 0; }
+.dg-piramide .dg__c { flex: 0 0 auto; }
+.dg-piramide .dg__d { text-align: left; }
+
+/* Los dos ejes. En el celular van arriba y abajo; desde 48rem se paran a los
+   costados como las flechas del original de la cátedra. */
+.dg__eje {
+  margin: 0.2rem 0;
+  text-align: center;
+  font-size: var(--sl-text-xs);
+  font-weight: 700;
+  color: var(--sl-color-text-accent);
+}
+
+@media (min-width: 48rem) {
+  .dg__piram {
+    grid-template-columns: 1.6rem 1fr 1.6rem;
+    grid-template-areas: "a nodos b";
+  }
+  .dg-piramide .dg__nodos { grid-area: nodos; }
+  .dg__eje--a { grid-area: a; }
+  .dg__eje--b { grid-area: b; }
+  .dg__eje {
+    writing-mode: vertical-rl;
+    margin: 0;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    line-height: 1.2;
+  }
+  .dg__eje--a { transform: rotate(180deg); }
+  .dg-piramide .dg__n {
+    width: calc(50% + (100% - 50%) * var(--i) / max(var(--n) - 1, 1));
+  }
+}
+
+/* ---------- Forma: CUADRÍCULA 2x2 (taxonomía de Flynn) ----------
+   NO colapsa en el celular: la cuadrícula es la mnemotecnia (un eje son los
+   flujos de instrucciones, el otro los de datos). Se achica el texto. */
+
+.dg-cuadricula .dg__nodos {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 0.45rem;
+  align-items: stretch;
+}
+
+.dg-cuadricula .dg__ejeX,
+.dg-cuadricula .dg__ejeY {
+  font-size: var(--sl-text-xs);
+  font-weight: 700;
+  color: var(--sl-color-text-accent);
+  text-align: center;
+  align-self: center;
+}
+
+/* La celda de cada eje la fija el generador en el `style`: ver el comentario
+   de forma_cuadricula() en gen_diagramas.py. */
+.dg-cuadricula .dg__ejeY {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  max-width: 1.4rem;
+  justify-self: center;
+}
+
+.dg-cuadricula .dg__n {
+  font-size: var(--sl-text-xs);
+  border-left-width: 1px;
+  border-top: 4px solid var(--dg-b);
+  min-height: 5.5rem;
+}
+
+.dg-cuadricula .dg__boton,
+.dg-cuadricula .dg__cab {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+}
+
+.dg-cuadricula .dg__cab.es-boton { padding: 0; }
+.dg-cuadricula .dg__r { font-size: 1rem; letter-spacing: 0.02em; }
+.dg-cuadricula .dg__c { flex: 0 0 auto; }
+.dg-cuadricula .dg__ch { align-self: flex-start; }
+
+.dg__col > .dg__cab[data-eco]::after {
+  font-size: 2.4rem;
+  bottom: -0.3em;
+  opacity: 0.22;
+}
+
+@media (min-width: 48rem) {
+  .dg-cuadricula .dg__n { font-size: var(--sl-text-sm); }
+  .dg-cuadricula .dg__n[data-eco]::after { font-size: 4rem; }
+}
+
+/* ---------- Forma: CICLO (ciclo de instrucción) ----------
+   Columna de pasos numerados con un riel a la izquierda que vuelve del
+   último al primero: se ve que es un lazo, no una lista. El riel va pintado
+   con un degradado del tono del primer paso al del último, así el lazo
+   tiene dirección. */
+
+.dg-ciclo .dg__nodos {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-left: 2.3rem;
+  counter-reset: dgpaso;
+}
+
+.dg-ciclo .dg__nodos::before {
+  content: "";
+  position: absolute;
+  left: 0.62rem;
+  top: 0.9rem;
+  bottom: 0.9rem;
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    hsl(var(--h0, 205) 60% 55%),
+    hsl(var(--h1, 330) 60% 55%)
+  );
+}
+
+/* El número va FUERA del nodo, sobre el riel: sin esto el overflow:hidden
+   que recorta las esquinas redondeadas se lo come. */
+.dg-ciclo .dg__n { position: relative; overflow: visible; }
+
+.dg-ciclo .dg__n::before {
+  counter-increment: dgpaso;
+  content: counter(dgpaso);
+  position: absolute;
+  left: -2.3rem;
+  top: 0.45rem;
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  background: var(--dg-b);
+  color: var(--sl-color-black);
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 0 0 0 3px var(--sl-color-bg);
+}
+
+/* El cierre del lazo: la flecha que vuelve arriba. */
+.dg-ciclo .dg__vuelta {
+  position: relative;
+  margin: 0.6rem 0 0 2.3rem;
+  padding: 0.45rem 0.8rem;
+  border: 2px dashed var(--sl-color-accent);
+  border-radius: 8px;
+  font-size: var(--sl-text-xs);
+  font-weight: 700;
+  color: var(--sl-color-text-accent);
+}
+
+.dg-ciclo .dg__vuelta::before {
+  content: "↺";
+  margin-right: 0.35rem;
+  font-size: 1.15rem;
+  vertical-align: -0.1em;
+}
+
+/* ---------- Forma: COLUMNAS (comparaciones de 2 a 5 casos) ----------
+   En el celular quedan una debajo de otra; desde 52rem van al lado, que es
+   cuando la comparación se lee de una mirada. Cada columna tiene su tono y
+   los pasos lo heredan: se ve de un golpe qué pertenece a qué. */
+
+.dg-columnas .dg__nodos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  align-items: start;
+}
+
+@media (min-width: 52rem) {
+  .dg-columnas .dg__nodos {
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  }
+}
+
+.dg__col {
+  border-left-width: 1px;
+  border-top: 5px solid var(--dg-b);
+  background: transparent;
+}
+
+/* La banda de la cabecera, del color de la columna. */
+.dg__col > .dg__cab {
+  position: relative;
+  overflow: hidden;
+  background: var(--dg-f);
+  border-bottom: 1px solid color-mix(in srgb, var(--dg-b) 40%, transparent);
+}
+
+.dg__col > .dg__cab,
+.dg__col > .dg__cab > .dg__boton {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.1rem;
+}
+
+/* El galón de la cabecera de columna va arriba a la derecha, no al final de
+   la pila: si no, queda solo en un renglón propio debajo del subtítulo. */
+.dg__col > .dg__cab > .dg__boton { padding-right: 1.6rem; }
+.dg__col > .dg__cab .dg__ch { position: absolute; top: 0.9rem; right: 0.6rem; }
+
+.dg__col-h {
+  display: block;
+  font-weight: 800;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-white);
+}
+
+.dg__col-c {
+  display: block;
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-2);
+}
+
+/* Cada columna es un nodo con subnodos (los pasos). */
+.dg-columnas .dg__sub {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  counter-reset: dgpas;
+}
+
+.dg-columnas .dg__sub .dg__n { border-left-width: 3px; }
+
+/* Las columnas son angostas: en los pasos, la clave va DEBAJO del rótulo.
+   Al lado se parte en tres o cuatro renglones de dos palabras. */
+.dg-columnas .dg__sub .dg__boton,
+.dg-columnas .dg__sub .dg__cab {
+  flex-wrap: wrap;
+  gap: 0.1rem 0.4rem;
+  padding: 0.45rem 0.6rem;
+}
+
+.dg-columnas .dg__sub .dg__cab.es-boton { padding: 0; }
+.dg-columnas .dg__sub .dg__r { flex: 1 0 100%; }
+.dg-columnas .dg__sub .dg__c { flex: 1 0 100%; }
+.dg-columnas .dg__sub .dg__ch { position: absolute; top: 0.6rem; right: 0.6rem; }
+.dg-columnas .dg__sub .dg__d { padding-left: 0.6rem; padding-right: 0.6rem; }
+
+/* Las flechas entre pasos de una columna. */
+.dg-columnas .dg__sub .dg__n + .dg__n::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.35rem;
+  width: 2px;
+  height: 0.35rem;
+  background: var(--dg-b);
+}
+
+/* ---------- Forma: CAUCE (la diagonal) ----------
+   Es una tabla de ciclos x instrucciones. NO se apila: la diagonal es la
+   mnemotecnia. En el celular se desplaza en horizontal, que es lo esperable
+   en un cronograma. Cada etapa tiene su color fijo, el mismo en la tabla y
+   en la referencia. */
+
+.dg-cauce .dg__grilla {
+  overflow-x: auto;
+  margin: 0.5rem 0;
+  padding-bottom: 0.3rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dg-cauce table {
+  border-collapse: separate;
+  border-spacing: 3px;
+  margin: 0;
+  font-size: 0.72rem;
+}
+
+.dg-cauce th,
+.dg-cauce td {
+  padding: 0.35rem 0.1rem;
+  text-align: center;
+  border: 0;
+  white-space: nowrap;
+  min-width: 2.2rem;
+}
+
+.dg-cauce thead th {
+  font-size: 0.68rem;
+  color: var(--sl-color-gray-2);
+  font-weight: 600;
+}
+
+.dg-cauce tbody th {
+  text-align: right;
+  padding-right: 0.5rem;
+  font-family: var(--__sl-font-mono, monospace);
+  font-size: 0.7rem;
+  color: var(--sl-color-white);
+}
+
+.dg-cauce td.et {
+  border-radius: 6px;
+  font-weight: 800;
+  background: hsl(var(--h, 210) 55% 42%);
+  color: #fff;
+  box-shadow: inset 0 -2px 0 hsl(var(--h, 210) 55% 30%);
+}
+
+.dg-cauce td.et[data-e="–"] {
+  background: repeating-linear-gradient(45deg,
+    var(--sl-color-gray-5) 0 4px, transparent 4px 8px);
+  color: var(--sl-color-gray-2);
+  font-weight: 400;
+  box-shadow: none;
+}
+
+.dg-cauce .dg__ref {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+  margin: 0.5rem 0 0;
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-2);
+}
+
+.dg-cauce .dg__ref span::before {
+  content: "";
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 3px;
+  margin-right: 0.35rem;
+  vertical-align: -1px;
+  background: hsl(var(--h, 210) 55% 42%);
+}
+
+/* ---------- Forma: BLOQUES (flujos y estructuras) ----------
+   Columna de bloques con flechas. Los grupos (un PIC, un módulo de E/S) van
+   enmarcados, con su nombre arriba y en su color. */
+
+.dg-bloques .dg__nodos {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.dg-bloques .dg__n { border-top: 3px solid var(--dg-b); border-left-width: 1px; }
+
+.dg__grupo {
+  --dg-b: hsl(var(--h, 210) var(--dg-sat) var(--dg-luz));
+  border: 2px dashed color-mix(in srgb, var(--dg-b) 60%, transparent);
+  border-radius: 12px;
+  padding: 0.6rem;
+  margin: 0.2rem 0;
+  background: color-mix(in srgb, var(--dg-b) 6%, transparent);
+}
+
+.dg__grupo-h {
+  margin: 0 0 0.5rem;
+  font-size: var(--sl-text-xs);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--dg-b);
+}
+
+.dg__grupo .dg__n { margin-bottom: 0.3rem; }
+.dg__grupo .dg__n:last-child { margin-bottom: 0; }
+
+/* ---------- Notas al pie del diagrama ---------- */
+
+.dg__nota {
+  margin: 0.9rem 0 0;
+  padding: 0.6rem 0.85rem;
+  border-left: 4px solid var(--sl-color-accent);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--sl-color-accent) 9%, transparent);
+  font-size: var(--sl-text-sm);
+}
+
+.dg__nota > *:first-child { margin-top: 0; }
+.dg__nota > *:last-child { margin-bottom: 0; }
+.dg__nota ul { margin: 0.3rem 0; padding-left: 1.1rem; }
+
+.dg .fuentes { margin-top: 0.9rem; }
+
+/* ================= Audiolibro (ver public/audio.js) ====================== */
+
+.audio {
+  margin: 1.2rem 0 1.8rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-left: 4px solid var(--sl-color-accent);
+  border-radius: 8px;
+  background: var(--sl-color-gray-6);
+}
+
+.audio__cab {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: 0 0 0.5rem;
+  font-size: var(--sl-text-sm);
+}
+
+.audio__dur {
+  font-variant-numeric: tabular-nums;
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-xs);
+}
+
+.audio__el {
+  display: block;
+  width: 100%;
+  height: 2.4rem;
+}
+
+.audio__ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.audio__b {
+  font-family: inherit;
+  font-size: var(--sl-text-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 0.3em 0.75em;
+  border-radius: 999px;
+  border: 1px solid var(--sl-color-gray-5);
+  background: transparent;
+  color: var(--sl-color-text);
+  cursor: pointer;
+}
+
+.audio__b:hover {
+  border-color: var(--sl-color-accent);
+  color: var(--sl-color-text-accent);
+}
+
+.audio__aviso {
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-text-accent);
+}
+
+.audio__caps {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  max-height: 16rem;
+  overflow-y: auto;
+  border-top: 1px dashed var(--sl-color-gray-5);
+}
+
+.audio__caps li { margin: 0; }
+
+.audio__cap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.4rem 0.3rem;
+  font-family: inherit;
+  font-size: var(--sl-text-xs);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--sl-color-gray-6);
+  color: var(--sl-color-text);
+  cursor: pointer;
+}
+
+.audio__cap:hover { background: color-mix(in srgb, var(--sl-color-accent) 12%, transparent); }
+
+.audio__cap.es-actual {
+  color: var(--sl-color-text-accent);
+  font-weight: 700;
+}
+
+.audio__cap.es-actual .audio__cap-t::before { content: "▸ "; }
+
+.audio__cap-h {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--sl-color-gray-3);
+}
+
+/* ================= Esconder el encabezado (ver public/encabezado.js) ======
+
+   Starlight calcula todo el layout desde --sl-nav-height y
+   --sl-mobile-toc-height. Poniéndolas en cero y escondiendo las dos barras,
+   el resto sube solo: no hay ni una posición escrita a mano.
+   ========================================================================= */
+
+:root[data-ac-sin-encabezado] {
+  --sl-nav-height: 0rem;
+  --sl-mobile-toc-height: 0rem;
+}
+
+:root[data-ac-sin-encabezado] .page > header.header,
+:root[data-ac-sin-encabezado] mobile-starlight-toc {
+  display: none;
+}
+
+/* El botón vive abajo a la derecha, que es la esquina que menos estorba
+   leyendo. Está SIEMPRE: con el encabezado plegado en el celular es el único
+   camino de vuelta al menú. */
+.ac-encabezado-btn {
+  position: fixed;
+  right: 1rem;
+  bottom: 1.2rem;
+  z-index: 90;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 50%;
+  border: 1px solid var(--sl-color-gray-5);
+  background: var(--sl-color-bg-nav, var(--sl-color-black));
+  color: var(--sl-color-gray-3);
+  opacity: 0.45;
+  transition: opacity 0.15s, color 0.15s, border-color 0.15s;
+}
+
+/* Discreto mientras se lee, visible cuando se lo busca. */
+.ac-encabezado-btn:hover,
+.ac-encabezado-btn:focus-visible {
+  opacity: 1;
+  color: var(--sl-color-white);
+  border-color: var(--sl-color-accent);
+}
+
+@media print {
+  .ac-encabezado-btn { display: none; }
+}

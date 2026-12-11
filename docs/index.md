@@ -27,6 +27,11 @@ Sitio de estudio para el final de **Arquitectura de Computadoras** (UNLP).
 
     Qué toca hoy, cuánto tiempo lleva y qué metas cumplir.
 
+- :material-headphones: **[Audiolibro](audio.md)**
+
+    Las 11 fichas leídas en voz alta, con capítulos y velocidad ajustable.
+    Para el viaje a la facultad.
+
 - :material-file-document-multiple: **[Fichas por tema](temas/index.md)**
 
     Los 11 temas del programa, cada uno con definición, desarrollo, diagrama,
