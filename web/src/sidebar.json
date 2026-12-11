@@ -12,6 +12,10 @@
     "link": "/audio/"
   },
   {
+    "label": "Videos",
+    "link": "/video/"
+  },
+  {
     "label": "Qué leer de Stallings",
     "link": "/stallings/"
   },

@@ -433,7 +433,11 @@ def segmentos(md: str) -> tuple[list[tuple[int, str]], list[dict]]:
             t = limpiar_linea(m.group(2))
             if t:
                 nivel = min(len(m.group(1)), 3)
-                if nivel == 2:
+                # El título MÁS CERCANO, sea de nivel 2 o de 3. Con sólo el
+                # de nivel 2, las tres tablas de la comparación del DMA
+                # decían las tres «en Ventajas y desventajas»: cierto, y
+                # completamente inútil para encontrarlas.
+                if nivel in (2, 3):
                     seccion = sin_marcado(m.group(2)).rstrip(".")
                 salida.append((nivel, t.rstrip(".") + "."))
             continue
@@ -761,10 +765,13 @@ def main() -> int:
         if not segs:
             continue
 
+        # La firma es SÓLO lo que se dice. El anexo queda afuera a
+        # propósito: su numeración ya viaja dentro de los segmentos («Ver
+        # la tabla 3 en el anexo»), y lo demás —las columnas, la sección—
+        # es texto impreso que no cambia un solo segundo de audio.
+        # Metiéndolo, retocar un título obligaba a resintetizar 3 h 30.
         firma = hashlib.sha256(
-            ("\n".join(f"{n}|{t}" for n, t in segs)
-             + "\n--anexo--\n"
-             + json.dumps(anexo, ensure_ascii=False, sort_keys=True)).encode("utf-8")
+            "\n".join(f"{n}|{t}" for n, t in segs).encode("utf-8")
         ).hexdigest()
         hsh = SALIDA / f"{slug}.sha"
         mp3 = SALIDA / f"{slug}.mp3"

@@ -1,38 +1,182 @@
-[
- {
-  "t": 0.0,
-  "titulo": "Soluciones a los riesgos de segmentación"
- },
- {
-  "t": 3.15,
-  "titulo": "Definición"
- },
- {
-  "t": 71.39,
-  "titulo": "Desarrollo"
- },
- {
-  "t": 782.51,
-  "titulo": "Diagrama"
- },
- {
-  "t": 962.66,
-  "titulo": "Ventajas y desventajas o comparaciones"
- },
- {
-  "t": 984.99,
-  "titulo": "Ejemplo del curso"
- },
- {
-  "t": 1179.26,
-  "titulo": "Repaso de este tema"
- },
- {
-  "t": 1184.72,
-  "titulo": "Preguntas de final sobre este tema"
- },
- {
-  "t": 1191.49,
-  "titulo": "Fuentes citadas"
- }
-]
+{
+ "capitulos": [
+  {
+   "t": 0.0,
+   "titulo": "Soluciones a los riesgos de segmentación"
+  },
+  {
+   "t": 3.1,
+   "titulo": "Definición"
+  },
+  {
+   "t": 66.97,
+   "titulo": "Desarrollo"
+  },
+  {
+   "t": 748.66,
+   "titulo": "Diagrama"
+  },
+  {
+   "t": 932.13,
+   "titulo": "Ventajas y desventajas o comparaciones"
+  },
+  {
+   "t": 953.1,
+   "titulo": "Ejemplo del curso"
+  },
+  {
+   "t": 1136.12,
+   "titulo": "Repaso de este tema"
+  },
+  {
+   "t": 1141.65,
+   "titulo": "Preguntas de final sobre este tema"
+  },
+  {
+   "t": 1148.5,
+   "titulo": "Fuentes citadas"
+  }
+ ],
+ "anexo": [
+  {
+   "tipo": "tabla",
+   "n": 1,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "#",
+    "Estrategia",
+    "Ejemplo"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 2,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Por hardware",
+    "Por software"
+   ]
+  },
+  {
+   "tipo": "listado",
+   "n": 1,
+   "seccion": "Desarrollo",
+   "lineas": [
+    "LW  R1, 100(R2)",
+    "ADD R3, R1, R4"
+   ]
+  },
+  {
+   "tipo": "listado",
+   "n": 2,
+   "seccion": "Desarrollo",
+   "lineas": [
+    "LW R1, 100(R2)    F  D  X  M  W",
+    "SW R1, 0(R10)        F  D  X  M  W"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 3,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Caso",
+    "Secuencia",
+    "Adelantamiento requerido"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 4,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Ventajas",
+    "Desventajas"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 5,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Caso",
+    "Origen de la instrucción",
+    "Comentario"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 6,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Ciclos de parada",
+    "Adelantamiento (forwarding)"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 7,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Por hardware",
+    "Por software"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 8,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Estática",
+    "Dinámica"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 9,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Caso 1 — antes del salto",
+    "Caso 2 — destino del salto",
+    "Caso 3 — a continuación del salto"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 10,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Etapa",
+    "Nombre"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 11,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Caso",
+    "Situación",
+    "Penalización"
+   ]
+  },
+  {
+   "tipo": "listado",
+   "n": 3,
+   "seccion": "Ejemplo del curso",
+   "lineas": [
+    "ADD.D F1, F2, F3",
+    "ADD.D F4, F5, F6"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 12,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Unidad de punto flotante",
+    "Etapas"
+   ]
+  }
+ ]
+}

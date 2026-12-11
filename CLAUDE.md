@@ -639,6 +639,12 @@ Detalles que conviene no deshacer:
   única forma de saber en qué segundo arranca cada sección, que es lo que hace
   posible el salto por capítulo.
 - **El `.sha` evita regenerar al pedo.** Una corrida completa son ~40 min.
+  **La firma es sólo lo que se DICE**, no el anexo: su numeración ya viaja
+  dentro de los segmentos («ver la tabla 3 en el anexo»), y las columnas y
+  la sección son texto impreso que no cambia un segundo de audio.
+  Metiéndolos en la firma, retocar un título obligaba a resintetizar 3 h 30.
+  **Si cambiás el texto hablado de un tema, el `.sha` de los otros diez
+  sigue valiendo:** regenerá sólo ése con `--tema <slug>`.
 - El reproductor **retoma en el primer `play`, no al cargar**: con
   `preload="none"` el navegador todavía no sabe la duración y fijar
   `currentTime` antes de tener metadata se ignora sin avisar.
@@ -849,6 +855,12 @@ orden, aunque alguna quede vacía con TODO:
   `gen_inline.py`, que es **idempotente** y tiene `--quitar` como inverso exacto.
   El plan pasó a **4 bloques semanales con fechas relativas** a `meta.final`.
   `site_url` dejó de estar vacío.
+- **11/12/2026 — audiolibro, videos y el modo de arrastrar.** El audiolibro
+  se corrigió entero: las siglas se deletrean, los ítems de lista partidos a
+  79 columnas dejaron de leerse como dos frases con los asteriscos adentro, y
+  las tablas van numeradas con su anexo. Se grabaron los **8 videos** de las
+  escenas. Los diagramas ganaron el botón **«Armá el diagrama»**. El quiz
+  llegó a **58 ítems** (RISC y DMA pasaron de 3 a 7 cada uno).
 - **Tarea 8 — El camino.** Hecha (28/8/2026). La práctica entera repartida en
   **11 unidades y 30 lecciones** con corazones, XP, meta diaria, racha con
   protectores, coronas y decaimiento del oro. Es la nueva puerta de entrada

@@ -1,38 +1,146 @@
-[
- {
-  "t": 0.0,
-  "titulo": "Interrupciones"
- },
- {
-  "t": 1.91,
-  "titulo": "Definición"
- },
- {
-  "t": 55.01,
-  "titulo": "Desarrollo"
- },
- {
-  "t": 519.41,
-  "titulo": "Diagrama"
- },
- {
-  "t": 658.46,
-  "titulo": "Ventajas y desventajas o comparaciones"
- },
- {
-  "t": 701.81,
-  "titulo": "Ejemplo del curso"
- },
- {
-  "t": 1020.29,
-  "titulo": "Repaso de este tema"
- },
- {
-  "t": 1025.8,
-  "titulo": "Preguntas de final sobre este tema"
- },
- {
-  "t": 1031.96,
-  "titulo": "Fuentes citadas"
- }
-]
+{
+ "capitulos": [
+  {
+   "t": 0.0,
+   "titulo": "Interrupciones"
+  },
+  {
+   "t": 1.94,
+   "titulo": "Definición"
+  },
+  {
+   "t": 53.39,
+   "titulo": "Desarrollo"
+  },
+  {
+   "t": 496.94,
+   "titulo": "Diagrama"
+  },
+  {
+   "t": 638.28,
+   "titulo": "Ventajas y desventajas o comparaciones"
+  },
+  {
+   "t": 681.01,
+   "titulo": "Ejemplo del curso"
+  },
+  {
+   "t": 992.41,
+   "titulo": "Repaso de este tema"
+  },
+  {
+   "t": 997.86,
+   "titulo": "Preguntas de final sobre este tema"
+  },
+  {
+   "t": 1004.03,
+   "titulo": "Fuentes citadas"
+  }
+ ],
+ "anexo": [
+  {
+   "tipo": "tabla",
+   "n": 1,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Tipo",
+    "Descripción",
+    "Ejemplos"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 2,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Opción",
+    "Mecanismo",
+    "Características"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 3,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Registro",
+    "Función"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 4,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Opción 1 — línea por interrupción",
+    "Opción 2 — polling",
+    "Opción 3 — vectorizada (PIC)"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 5,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Externas (interrupt request)",
+    "Internas (trap / excepción)"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 6,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Enmascarables",
+    "No enmascarables"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 7,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Tipo",
+    "Servicio"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 8,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Línea",
+    "Fuente"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 9,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Dirección",
+    "Registro"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 10,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Dir",
+    "Registro",
+    "Función",
+    "Ejemplo y qué significa"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 11,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Dispositivos habilitados",
+    "IMR"
+   ]
+  }
+ ]
+}

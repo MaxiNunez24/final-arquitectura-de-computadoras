@@ -1,38 +1,70 @@
-[
- {
-  "t": 0.0,
-  "titulo": "DMA, Acceso Directo a Memoria"
- },
- {
-  "t": 2.89,
-  "titulo": "Definición"
- },
- {
-  "t": 36.63,
-  "titulo": "Desarrollo"
- },
- {
-  "t": 426.62,
-  "titulo": "Diagrama"
- },
- {
-  "t": 531.35,
-  "titulo": "Ventajas y desventajas o comparaciones"
- },
- {
-  "t": 606.67,
-  "titulo": "Ejemplo del curso"
- },
- {
-  "t": 648.85,
-  "titulo": "Repaso de este tema"
- },
- {
-  "t": 654.27,
-  "titulo": "Preguntas de final sobre este tema"
- },
- {
-  "t": 659.99,
-  "titulo": "Fuentes citadas"
- }
-]
+{
+ "capitulos": [
+  {
+   "t": 0.0,
+   "titulo": "de eme a, Acceso Directo a Memoria"
+  },
+  {
+   "t": 2.97,
+   "titulo": "Definición"
+  },
+  {
+   "t": 36.98,
+   "titulo": "Desarrollo"
+  },
+  {
+   "t": 405.53,
+   "titulo": "Diagrama"
+  },
+  {
+   "t": 513.03,
+   "titulo": "Ventajas y desventajas o comparaciones"
+  },
+  {
+   "t": 584.62,
+   "titulo": "Ejemplo del curso"
+  },
+  {
+   "t": 627.5,
+   "titulo": "Repaso de este tema"
+  },
+  {
+   "t": 632.98,
+   "titulo": "Preguntas de final sobre este tema"
+  },
+  {
+   "t": 638.9,
+   "titulo": "Fuentes citadas"
+  }
+ ],
+ "anexo": [
+  {
+   "tipo": "tabla",
+   "n": 1,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Por ráfagas (burst)",
+    "Por robo de ciclo (cycle-stealing)"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 2,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Programada con espera",
+    "Por interrupción",
+    "DMA"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 3,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Selector",
+    "Multiplexor"
+   ]
+  }
+ ]
+}

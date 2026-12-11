@@ -1,38 +1,157 @@
-[
- {
-  "t": 0.0,
-  "titulo": "Memoria caché"
- },
- {
-  "t": 1.95,
-  "titulo": "Definición"
- },
- {
-  "t": 36.2,
-  "titulo": "Desarrollo"
- },
- {
-  "t": 623.61,
-  "titulo": "Diagrama"
- },
- {
-  "t": 833.61,
-  "titulo": "Ventajas y desventajas o comparaciones"
- },
- {
-  "t": 877.05,
-  "titulo": "Ejemplo del curso"
- },
- {
-  "t": 1094.71,
-  "titulo": "Repaso de este tema"
- },
- {
-  "t": 1100.22,
-  "titulo": "Preguntas de final sobre este tema"
- },
- {
-  "t": 1112.86,
-  "titulo": "Fuentes citadas"
- }
-]
+{
+ "capitulos": [
+  {
+   "t": 0.0,
+   "titulo": "Memoria caché"
+  },
+  {
+   "t": 1.93,
+   "titulo": "Definición"
+  },
+  {
+   "t": 36.07,
+   "titulo": "Desarrollo"
+  },
+  {
+   "t": 586.5,
+   "titulo": "Diagrama"
+  },
+  {
+   "t": 802.41,
+   "titulo": "Ventajas y desventajas o comparaciones"
+  },
+  {
+   "t": 846.0,
+   "titulo": "Ejemplo del curso"
+  },
+  {
+   "t": 1065.66,
+   "titulo": "Repaso de este tema"
+  },
+  {
+   "t": 1071.06,
+   "titulo": "Preguntas de final sobre este tema"
+  },
+  {
+   "t": 1083.85,
+   "titulo": "Fuentes citadas"
+  }
+ ],
+ "anexo": [
+  {
+   "tipo": "tabla",
+   "n": 1,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Nivel",
+    "Descripción",
+    "Velocidad orientativa",
+    "Tamaño orientativo"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 2,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Nivel",
+    "Administrado por"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 3,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "ACIERTO (hit)",
+    "FALLO (miss)"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 4,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "#",
+    "Consideración",
+    "Qué hay que tener en cuenta"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 5,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "#",
+    "Algoritmo",
+    "Qué reemplaza",
+    "Requisitos"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 6,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Write-through (escritura inmediata)",
+    "Write-back (post-escritura)"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 7,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "No-write allocate",
+    "Write allocate"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 8,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Directa",
+    "Totalmente asociativa",
+    "Asociativa por conjuntos"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 9,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Caché de instrucciones (CI)",
+    "Caché de datos (CD)"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 10,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Política",
+    "Reparto de bits"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 11,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Política",
+    "Reparto de los 24 bits",
+    "Organización de la caché"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 12,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Caché de datos",
+    "Caché de instrucciones"
+   ]
+  }
+ ]
+}

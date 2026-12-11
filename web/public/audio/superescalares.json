@@ -1,38 +1,226 @@
-[
- {
-  "t": 0.0,
-  "titulo": "Procesadores superescalares"
- },
- {
-  "t": 2.61,
-  "titulo": "Definición"
- },
- {
-  "t": 42.56,
-  "titulo": "Desarrollo"
- },
- {
-  "t": 760.88,
-  "titulo": "Diagrama"
- },
- {
-  "t": 896.47,
-  "titulo": "Ventajas y desventajas o comparaciones"
- },
- {
-  "t": 952.03,
-  "titulo": "Ejemplo del curso"
- },
- {
-  "t": 1077.92,
-  "titulo": "Repaso de este tema"
- },
- {
-  "t": 1083.42,
-  "titulo": "Preguntas de final sobre este tema"
- },
- {
-  "t": 1089.63,
-  "titulo": "Fuentes citadas"
- }
-]
+{
+ "capitulos": [
+  {
+   "t": 0.0,
+   "titulo": "Procesadores superescalares"
+  },
+  {
+   "t": 2.63,
+   "titulo": "Definición"
+  },
+  {
+   "t": 42.92,
+   "titulo": "Desarrollo"
+  },
+  {
+   "t": 709.56,
+   "titulo": "Diagrama"
+  },
+  {
+   "t": 846.93,
+   "titulo": "Ventajas y desventajas o comparaciones"
+  },
+  {
+   "t": 909.58,
+   "titulo": "Ejemplo del curso"
+  },
+  {
+   "t": 1024.96,
+   "titulo": "Repaso de este tema"
+  },
+  {
+   "t": 1030.45,
+   "titulo": "Preguntas de final sobre este tema"
+  },
+  {
+   "t": 1036.78,
+   "titulo": "Fuentes citadas"
+  }
+ ],
+ "anexo": [
+  {
+   "tipo": "tabla",
+   "n": 1,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Generación",
+    "Modelo de ejecución",
+    "Características",
+    "Ejemplos"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 2,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Ejemplo",
+    "Conflicto"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 3,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "IPL — paralelismo a nivel de programa",
+    "MPL — paralelismo a nivel de máquina"
+   ]
+  },
+  {
+   "tipo": "listado",
+   "n": 1,
+   "seccion": "Desarrollo",
+   "lineas": [
+    "R3 := R3 op R5    (I1)",
+    "R4 := R3 + 1      (I2)",
+    "R3 := R5 + 1      (I3)",
+    "R7 := R3 op R4    (I4)"
+   ]
+  },
+  {
+   "tipo": "listado",
+   "n": 2,
+   "seccion": "Desarrollo",
+   "lineas": [
+    "R3b := R3a op R5a    (I1)",
+    "R4a := R3b + 1       (I2)",
+    "R3c := R5a + 1       (I3)",
+    "R7a := R3c op R4a    (I4)"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 4,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Bloque",
+    "Qué hace"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 5,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Excepciones precisas",
+    "Excepciones imprecisas"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 6,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Grado",
+    "Comportamiento"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 7,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Segmentada (máquina base)",
+    "Supersegmentada",
+    "Superescalar"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 8,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Emisión y finalización ordenada",
+    "Emisión ordenada, finalización desordenada",
+    "Emisión y finalización desordenada"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 9,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Sin renombrado",
+    "Con renombrado"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 10,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Sistema",
+    "Tipo de excepción",
+    "Performance"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 11,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Instrucción",
+    "Característica"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 12,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Ciclo",
+    "D1",
+    "D2",
+    "E1",
+    "E2",
+    "E3",
+    "W1",
+    "W2"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 13,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Ciclo",
+    "Decodificación",
+    "Ejecución",
+    "Escritura"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 14,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Ciclo",
+    "Decodificación",
+    "Ventana de instrucciones",
+    "Ejecución",
+    "Escritura"
+   ]
+  },
+  {
+   "tipo": "listado",
+   "n": 3,
+   "seccion": "Ejemplo del curso",
+   "lineas": [
+    "R3 := R2 op R5    (I1)",
+    "R4 := R3 + 1      (I2)",
+    "R3 := R5 + 1      (I3)",
+    "R7 := R3 op R4    (I4)"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 15,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Riesgo",
+    "Explicación"
+   ]
+  }
+ ]
+}

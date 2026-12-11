@@ -50,12 +50,16 @@
         alto: angosta ? 86 : 94, radio: 14, texto: "", tamano: angosta ? 20 : 25,
         peso: 700, opacidad: 0, relleno: "superficie", color: "texto",
       }),
+      // Ojo con estas dos: la y de una caja es su CENTRO, así que la
+      // primera celda empieza en yTope - HC/2. Con -58/-38 el «crece
+      // hacia direcciones más chicas» caía justo sobre el borde de
+      // arriba de la celda 0 y se leía partido.
       rotulo: texto({
-        x: xPila, y: yTope - (angosta ? 58 : 66), texto: "LA PILA",
+        x: xPila, y: yTope - (angosta ? 94 : 104), texto: "LA PILA",
         tamano: angosta ? 20 : 24, peso: 800, color: "suave",
       }),
       crece: texto({
-        x: xPila, y: yTope - (angosta ? 32 : 38),
+        x: xPila, y: yTope - (angosta ? 64 : 72),
         texto: "crece hacia direcciones MÁS CHICAS",
         tamano: angosta ? 14 : 17, color: "suave",
       }),

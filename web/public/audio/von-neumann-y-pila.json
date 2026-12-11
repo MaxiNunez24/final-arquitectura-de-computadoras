@@ -1,38 +1,268 @@
-[
- {
-  "t": 0.0,
-  "titulo": "Von Neumann y pila"
- },
- {
-  "t": 41.1,
-  "titulo": "Definición"
- },
- {
-  "t": 96.36,
-  "titulo": "Desarrollo"
- },
- {
-  "t": 1398.33,
-  "titulo": "Diagrama"
- },
- {
-  "t": 1541.42,
-  "titulo": "Ventajas y desventajas o comparaciones"
- },
- {
-  "t": 1600.25,
-  "titulo": "Ejemplo del curso"
- },
- {
-  "t": 1786.31,
-  "titulo": "Repaso de este tema"
- },
- {
-  "t": 1791.8,
-  "titulo": "Preguntas de final sobre este tema"
- },
- {
-  "t": 1797.88,
-  "titulo": "Fuentes citadas"
- }
-]
+{
+ "capitulos": [
+  {
+   "t": 0.0,
+   "titulo": "Von Neumann y pila"
+  },
+  {
+   "t": 41.31,
+   "titulo": "Definición"
+  },
+  {
+   "t": 96.38,
+   "titulo": "Desarrollo"
+  },
+  {
+   "t": 1357.27,
+   "titulo": "Diagrama"
+  },
+  {
+   "t": 1503.0,
+   "titulo": "Ventajas y desventajas o comparaciones"
+  },
+  {
+   "t": 1561.65,
+   "titulo": "Ejemplo del curso"
+  },
+  {
+   "t": 1743.26,
+   "titulo": "Repaso de este tema"
+  },
+  {
+   "t": 1748.76,
+   "titulo": "Preguntas de final sobre este tema"
+  },
+  {
+   "t": 1754.96,
+   "titulo": "Fuentes citadas"
+  }
+ ],
+ "anexo": [
+  {
+   "tipo": "tabla",
+   "n": 1,
+   "seccion": "Ciclo de ejecución",
+   "columnas": [
+    "Tipo",
+    "Ejemplo"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 2,
+   "seccion": "Decisiones de diseño del repertorio de instrucciones",
+   "columnas": [
+    "#",
+    "Decisión",
+    "Qué hay que resolver"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 3,
+   "seccion": "1) Formato de instrucción",
+   "columnas": [
+    "Formato fijo",
+    "Formato variable"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 4,
+   "seccion": "1) Formato de instrucción",
+   "columnas": [
+    "Más referencias de direcciones",
+    "Menos referencias de direcciones"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 5,
+   "seccion": "A dónde llevan estas decisiones: CISC y RISC",
+   "columnas": [
+    "CISC",
+    "RISC"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 6,
+   "seccion": "Orden de los bytes: big-endian y little-endian",
+   "columnas": [
+    "Dirección de memoria",
+    "Big-endian",
+    "Little-endian"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 7,
+   "seccion": "Orden de los bytes: big-endian y little-endian",
+   "columnas": [
+    "Little-endian",
+    "Big-endian"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 8,
+   "seccion": "Alineación",
+   "columnas": [
+    "Tamaño del dato",
+    "El almacenamiento es alineado si arranca en una dirección…"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 9,
+   "seccion": "Modos de direccionamiento",
+   "columnas": [
+    "Familia",
+    "Variantes"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 10,
+   "seccion": "Modos de direccionamiento",
+   "columnas": [
+    "Modo",
+    "Algoritmo",
+    "Principal ventaja",
+    "Principal desventaja"
+   ]
+  },
+  {
+   "tipo": "listado",
+   "n": 1,
+   "seccion": "Máquinas de N direcciones",
+   "lineas": [
+    "    I0   ADD dirB, dirC, dirA, dirI3",
+    "    I1   HALT",
+    "    I2   DIV dirA, dirE, dirA, dirI1",
+    "    I3   MUL dirA, dirD, dirA, dirI2"
+   ]
+  },
+  {
+   "tipo": "listado",
+   "n": 2,
+   "seccion": "Máquinas de N direcciones",
+   "lineas": [
+    "    I0   ADD dirB, dirC, dirA",
+    "    I1   MUL dirA, dirD, dirA",
+    "    I2   DIV dirA, dirE, dirA",
+    "    I3   HALT"
+   ]
+  },
+  {
+   "tipo": "listado",
+   "n": 3,
+   "seccion": "Máquinas de N direcciones",
+   "lineas": [
+    "    I0   MOV dirA, dirB",
+    "    I1   ADD dirA, dirC",
+    "    I2   MUL dirA, dirD",
+    "    I4   DIV dirA, dirE",
+    "    I5   HALT"
+   ]
+  },
+  {
+   "tipo": "listado",
+   "n": 4,
+   "seccion": "Máquinas de N direcciones",
+   "lineas": [
+    "    I0   LOAD  dirB",
+    "    I1   ADD   dirC",
+    "    I2   MUL   dirD",
+    "    I4   DIV   dirE",
+    "    I5   STORE dirA",
+    "    I6   HALT"
+   ]
+  },
+  {
+   "tipo": "listado",
+   "n": 5,
+   "seccion": "Máquinas de N direcciones",
+   "lineas": [
+    "    I0   PUSH dirE",
+    "    I1   PUSH dirD",
+    "    I2   PUSH dirC",
+    "    I3   PUSH dirB",
+    "    I4   ADD",
+    "    I5   MUL",
+    "    I6   DIV",
+    "    I7   POP  dirA",
+    "    I8   HALT"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 11,
+   "seccion": "Implementación de la pila",
+   "columnas": [
+    "Registro",
+    "Qué contiene",
+    "Control de error"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 12,
+   "seccion": "Pasaje de parámetros",
+   "columnas": [
+    "Por valor",
+    "Por referencia"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 13,
+   "seccion": "Comparación de las máquinas de N direcciones",
+   "columnas": [
+    "Máquina",
+    "Formato de instrucción",
+    "Recursos que necesita la CPU",
+    "Instrucciones del programa"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 14,
+   "seccion": "Los 3 métodos de pasaje de parámetros",
+   "columnas": [
+    "Vía registros",
+    "Vía memoria",
+    "Vía pila"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 15,
+   "seccion": "Convención de registros del MIPS",
+   "columnas": [
+    "Registro",
+    "Rol en la convención",
+    "¿Se preserva?"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 16,
+   "seccion": "Los errores típicos de convención que corrige la práctica",
+   "columnas": [
+    "Error",
+    "Por qué está mal",
+    "Cómo se arregla"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 17,
+   "seccion": "PUSH y POP implementados a mano",
+   "columnas": [
+    "Operación",
+    "Qué hace"
+   ]
+  }
+ ]
+}

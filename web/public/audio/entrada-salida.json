@@ -1,38 +1,118 @@
-[
- {
-  "t": 0.0,
-  "titulo": "Entrada/Salida"
- },
- {
-  "t": 2.08,
-  "titulo": "Definición"
- },
- {
-  "t": 52.64,
-  "titulo": "Desarrollo"
- },
- {
-  "t": 618.77,
-  "titulo": "Diagrama"
- },
- {
-  "t": 801.25,
-  "titulo": "Ventajas y desventajas o comparaciones"
- },
- {
-  "t": 867.18,
-  "titulo": "Ejemplo del curso"
- },
- {
-  "t": 1206.84,
-  "titulo": "Repaso de este tema"
- },
- {
-  "t": 1212.34,
-  "titulo": "Preguntas de final sobre este tema"
- },
- {
-  "t": 1218.54,
-  "titulo": "Fuentes citadas"
- }
-]
+{
+ "capitulos": [
+  {
+   "t": 0.0,
+   "titulo": "Entrada/Salida"
+  },
+  {
+   "t": 2.06,
+   "titulo": "Definición"
+  },
+  {
+   "t": 52.41,
+   "titulo": "Desarrollo"
+  },
+  {
+   "t": 590.63,
+   "titulo": "Diagrama"
+  },
+  {
+   "t": 774.88,
+   "titulo": "Ventajas y desventajas o comparaciones"
+  },
+  {
+   "t": 839.63,
+   "titulo": "Ejemplo del curso"
+  },
+  {
+   "t": 1174.53,
+   "titulo": "Repaso de este tema"
+  },
+  {
+   "t": 1179.97,
+   "titulo": "Preguntas de final sobre este tema"
+  },
+  {
+   "t": 1186.29,
+   "titulo": "Fuentes citadas"
+  }
+ ],
+ "anexo": [
+  {
+   "tipo": "tabla",
+   "n": 1,
+   "seccion": "Definición",
+   "columnas": [
+    "Categoría",
+    "Ejemplos"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 2,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Paralelo",
+    "Serie"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 3,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "#",
+    "Estrategia",
+    "Descripción"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 4,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Nivel",
+    "Composición",
+    "Participación de la CPU"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 5,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Con espera de respuesta",
+    "Administrada por interrupción"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 6,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Memory-mapped",
+    "Espacio separado (Intel)"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 7,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Registro",
+    "Dirección",
+    "Rol"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 8,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Señal",
+    "Sentido",
+    "Función"
+   ]
+  }
+ ]
+}

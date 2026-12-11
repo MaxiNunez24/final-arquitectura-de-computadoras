@@ -1,38 +1,149 @@
-[
- {
-  "t": 0.0,
-  "titulo": "RISC vs CISC"
- },
- {
-  "t": 1.99,
-  "titulo": "Definición"
- },
- {
-  "t": 87.15,
-  "titulo": "Desarrollo"
- },
- {
-  "t": 691.65,
-  "titulo": "Diagrama"
- },
- {
-  "t": 839.54,
-  "titulo": "Ventajas y desventajas o comparaciones"
- },
- {
-  "t": 969.18,
-  "titulo": "Ejemplo del curso"
- },
- {
-  "t": 1089.97,
-  "titulo": "Repaso de este tema"
- },
- {
-  "t": 1095.46,
-  "titulo": "Preguntas de final sobre este tema"
- },
- {
-  "t": 1101.68,
-  "titulo": "Fuentes citadas"
- }
-]
+{
+ "capitulos": [
+  {
+   "t": 0.0,
+   "titulo": "RISC vs CISC"
+  },
+  {
+   "t": 1.92,
+   "titulo": "Definición"
+  },
+  {
+   "t": 82.63,
+   "titulo": "Desarrollo"
+  },
+  {
+   "t": 645.6,
+   "titulo": "Diagrama"
+  },
+  {
+   "t": 793.58,
+   "titulo": "Ventajas y desventajas o comparaciones"
+  },
+  {
+   "t": 907.51,
+   "titulo": "Ejemplo del curso"
+  },
+  {
+   "t": 1024.68,
+   "titulo": "Repaso de este tema"
+  },
+  {
+   "t": 1030.08,
+   "titulo": "Preguntas de final sobre este tema"
+  },
+  {
+   "t": 1036.51,
+   "titulo": "Fuentes citadas"
+  }
+ ],
+ "anexo": [
+  {
+   "tipo": "tabla",
+   "n": 1,
+   "seccion": "Hitos en la evolución de los sistemas de cómputo",
+   "columnas": [
+    "Hito",
+    "Descripción"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 2,
+   "seccion": "Los estudios sobre el comportamiento de los programas",
+   "columnas": [
+    "Estáticos",
+    "Dinámicos"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 3,
+   "seccion": "Estudio sobre el uso de instrucciones",
+   "columnas": [
+    "Aparición dinámicaPascal",
+    "Aparición dinámicaC",
+    "Instruc. máquina (pond.)Pascal",
+    "Instruc. máquina (pond.)C",
+    "Refs. a memoria (pond.)Pascal",
+    "Refs. a memoria (pond.)C"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 4,
+   "seccion": "Estudios sobre uso de operandos",
+   "columnas": [
+    "Pascal",
+    "C",
+    "Promedio"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 5,
+   "seccion": "Registros en procesadores RISC",
+   "columnas": [
+    "Ventajas",
+    "Desventajas"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 6,
+   "seccion": "La ventana de registros",
+   "columnas": [
+    "Tipo de dato",
+    "Banco de registros",
+    "Ejemplo (8 variables por tipo)"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 7,
+   "seccion": "Comparación general RISC vs. CISC",
+   "columnas": [
+    "Aspecto",
+    "CISC",
+    "RISC"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 8,
+   "seccion": "Ventajas y desventajas de los procesadores CISC",
+   "columnas": [
+    "Detalle"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 9,
+   "seccion": "Ventana de registros vs. memoria caché",
+   "columnas": [
+    "Banco de registros amplio",
+    "Caché"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 10,
+   "seccion": "Procesadores RISC comerciales",
+   "columnas": [
+    "Generación",
+    "Año",
+    "Reloj",
+    "Arquitectura"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 11,
+   "seccion": "El MIPS64 del simulador WinMIPS64",
+   "columnas": [
+    "Etapa",
+    "Qué hace"
+   ]
+  }
+ ]
+}

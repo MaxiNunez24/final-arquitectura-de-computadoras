@@ -1,38 +1,148 @@
-[
- {
-  "t": 0.0,
-  "titulo": "Procesamiento paralelo"
- },
- {
-  "t": 2.38,
-  "titulo": "Definición"
- },
- {
-  "t": 17.32,
-  "titulo": "Desarrollo"
- },
- {
-  "t": 648.97,
-  "titulo": "Diagrama"
- },
- {
-  "t": 814.43,
-  "titulo": "Ventajas y desventajas o comparaciones"
- },
- {
-  "t": 937.24,
-  "titulo": "Ejemplo del curso"
- },
- {
-  "t": 987.98,
-  "titulo": "Repaso de este tema"
- },
- {
-  "t": 993.42,
-  "titulo": "Preguntas de final sobre este tema"
- },
- {
-  "t": 999.46,
-  "titulo": "Fuentes citadas"
- }
-]
+{
+ "capitulos": [
+  {
+   "t": 0.0,
+   "titulo": "Procesamiento paralelo"
+  },
+  {
+   "t": 2.28,
+   "titulo": "Definición"
+  },
+  {
+   "t": 16.65,
+   "titulo": "Desarrollo"
+  },
+  {
+   "t": 613.51,
+   "titulo": "Diagrama"
+  },
+  {
+   "t": 779.52,
+   "titulo": "Ventajas y desventajas o comparaciones"
+  },
+  {
+   "t": 882.58,
+   "titulo": "Ejemplo del curso"
+  },
+  {
+   "t": 932.07,
+   "titulo": "Repaso de este tema"
+  },
+  {
+   "t": 937.47,
+   "titulo": "Preguntas de final sobre este tema"
+  },
+  {
+   "t": 943.57,
+   "titulo": "Fuentes citadas"
+  }
+ ],
+ "anexo": [
+  {
+   "tipo": "tabla",
+   "n": 1,
+   "seccion": "Definición",
+   "columnas": [
+    "Camino",
+    "Qué requiere"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 2,
+   "seccion": "Taxonomía de Flynn",
+   "columnas": [
+    "Sigla",
+    "Significado",
+    "Ejemplos"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 3,
+   "seccion": "Tipos de acceso a memoria: UMA, NUMA, CC-NUMA",
+   "columnas": [
+    "Tipo",
+    "Características",
+    "Ejemplo que da la teoría"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 4,
+   "seccion": "Proceso vs. hebra",
+   "columnas": [
+    "Proceso",
+    "Hebra (thread) o hilo"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 5,
+   "seccion": "Cambios de contexto de hebras",
+   "columnas": [
+    "Tradicional",
+    "Rápido (por hardware)"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 6,
+   "seccion": "Las 4 políticas de ejecución multihebra",
+   "columnas": [
+    "Política",
+    "Qué hace",
+    "Tipo de partición",
+    "Ejemplos"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 7,
+   "seccion": "Cluster vs. SMP",
+   "columnas": [
+    "SMP",
+    "Cluster"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 8,
+   "seccion": "SMP vs. NUMA vs. Cluster",
+   "columnas": [
+    "SMP",
+    "NUMA",
+    "Cluster"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 9,
+   "seccion": "Comparación de las 4 políticas multihebra",
+   "columnas": [
+    "CMP",
+    "FGMT",
+    "CGMT",
+    "SMT"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 10,
+   "seccion": "El Pentium 4 y el Hyper-threading",
+   "columnas": [
+    "Etapas",
+    "Política"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 11,
+   "seccion": "Otros ejemplos concretos que da la teoría",
+   "columnas": [
+    "Máquina / familia",
+    "Qué ejemplifica"
+   ]
+  }
+ ]
+}

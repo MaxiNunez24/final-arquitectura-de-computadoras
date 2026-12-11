@@ -1,38 +1,173 @@
-[
- {
-  "t": 0.0,
-  "titulo": "Segmentación de cauce"
- },
- {
-  "t": 2.29,
-  "titulo": "Definición"
- },
- {
-  "t": 37.06,
-  "titulo": "Desarrollo"
- },
- {
-  "t": 805.23,
-  "titulo": "Diagrama"
- },
- {
-  "t": 993.04,
-  "titulo": "Ventajas y desventajas o comparaciones"
- },
- {
-  "t": 1080.51,
-  "titulo": "Ejemplo del curso"
- },
- {
-  "t": 1142.84,
-  "titulo": "Repaso de este tema"
- },
- {
-  "t": 1148.32,
-  "titulo": "Preguntas de final sobre este tema"
- },
- {
-  "t": 1154.44,
-  "titulo": "Fuentes citadas"
- }
-]
+{
+ "capitulos": [
+  {
+   "t": 0.0,
+   "titulo": "Segmentación de cauce"
+  },
+  {
+   "t": 2.31,
+   "titulo": "Definición"
+  },
+  {
+   "t": 34.14,
+   "titulo": "Desarrollo"
+  },
+  {
+   "t": 773.6,
+   "titulo": "Diagrama"
+  },
+  {
+   "t": 963.69,
+   "titulo": "Ventajas y desventajas o comparaciones"
+  },
+  {
+   "t": 1038.19,
+   "titulo": "Ejemplo del curso"
+  },
+  {
+   "t": 1096.11,
+   "titulo": "Repaso de este tema"
+  },
+  {
+   "t": 1101.7,
+   "titulo": "Preguntas de final sobre este tema"
+  },
+  {
+   "t": 1107.98,
+   "titulo": "Fuentes citadas"
+  }
+ ],
+ "anexo": [
+  {
+   "tipo": "tabla",
+   "n": 1,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Tipo",
+    "Instrucciones",
+    "Campos"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 2,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Modo",
+    "Descripción"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 3,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Tipo",
+    "Instrucción",
+    "Pseudocódigo",
+    "Descripción"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 4,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Fase",
+    "Nombre",
+    "¿En qué instrucciones ocurre?",
+    "Qué hace"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 5,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Instrucción",
+    "Secuencia",
+    "Fases"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 6,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Etapa",
+    "Duración"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 7,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Segmento",
+    "Qué hace",
+    "Recurso"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 8,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Sigla",
+    "Nombre",
+    "Qué ocurre",
+    "Observación"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 9,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Monociclo",
+    "Multiciclo",
+    "Segmentado"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 10,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Máquina",
+    "Segmentado",
+    "Secuencial",
+    "Ciclos por instrucción"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 11,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Estructural",
+    "Dependencia de datos",
+    "Dependencia de control"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 12,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Modo",
+    "Tiempo total"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 13,
+   "seccion": "Ejemplo del curso",
+   "columnas": [
+    "Riesgo",
+    "Instrucciones",
+    "Resolución mostrada"
+   ]
+  }
+ ]
+}

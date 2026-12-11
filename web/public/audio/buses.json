@@ -1,38 +1,118 @@
-[
- {
-  "t": 0.0,
-  "titulo": "Buses"
- },
- {
-  "t": 1.52,
-  "titulo": "Definición"
- },
- {
-  "t": 23.43,
-  "titulo": "Desarrollo"
- },
- {
-  "t": 375.24,
-  "titulo": "Diagrama"
- },
- {
-  "t": 479.15,
-  "titulo": "Ventajas y desventajas o comparaciones"
- },
- {
-  "t": 538.39,
-  "titulo": "Ejemplo del curso"
- },
- {
-  "t": 722.93,
-  "titulo": "Repaso de este tema"
- },
- {
-  "t": 728.44,
-  "titulo": "Preguntas de final sobre este tema"
- },
- {
-  "t": 734.31,
-  "titulo": "Fuentes citadas"
- }
-]
+{
+ "capitulos": [
+  {
+   "t": 0.0,
+   "titulo": "Buses"
+  },
+  {
+   "t": 1.52,
+   "titulo": "Definición"
+  },
+  {
+   "t": 23.55,
+   "titulo": "Desarrollo"
+  },
+  {
+   "t": 364.5,
+   "titulo": "Diagrama"
+  },
+  {
+   "t": 469.96,
+   "titulo": "Ventajas y desventajas o comparaciones"
+  },
+  {
+   "t": 528.28,
+   "titulo": "Ejemplo del curso"
+  },
+  {
+   "t": 707.82,
+   "titulo": "Repaso de este tema"
+  },
+  {
+   "t": 713.42,
+   "titulo": "Preguntas de final sobre este tema"
+  },
+  {
+   "t": 719.3,
+   "titulo": "Fuentes citadas"
+  }
+ ],
+ "anexo": [
+  {
+   "tipo": "tabla",
+   "n": 1,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Unidad",
+    "Qué recibe y qué envía"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 2,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Bus",
+    "Qué transmite",
+    "Factor clave"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 3,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Dedicados",
+    "Multiplexados"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 4,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Centralizado",
+    "Distribuido"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 5,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "Grupo",
+    "Contenido"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 6,
+   "seccion": "Desarrollo",
+   "columnas": [
+    "SCSI (paralela)",
+    "FireWire (serie, IEEE 1394)"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 7,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Un único bus",
+    "Jerarquía de buses"
+   ]
+  },
+  {
+   "tipo": "tabla",
+   "n": 8,
+   "seccion": "Ventajas y desventajas o comparaciones",
+   "columnas": [
+    "Sistema",
+    "FSB (Front Side Bus)",
+    "Bus gráfico",
+    "Memoria",
+    "ATA-UDMA"
+   ]
+  }
+ ]
+}
