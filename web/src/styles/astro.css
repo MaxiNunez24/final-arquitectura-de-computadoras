@@ -1491,3 +1491,33 @@ body.ac-arrastrando * {
   font-size: var(--sl-text-xs);
   color: var(--sl-color-gray-3);
 }
+
+/* ---- El anexo enlaza con la tabla de verdad ----------------------------
+   Cada entrada del anexo es un link. Al llegar, la tabla se marca un
+   momento: sin eso uno cae en el medio de la ficha y no sabe a qué.
+   ------------------------------------------------------------------------ */
+
+a.audio__nx { text-decoration: none; }
+a.audio__nx:hover,
+a.audio__nx:focus-visible { text-decoration: underline; }
+
+/* scroll-margin para que el encabezado pegajoso no tape el destino. */
+.sl-markdown-content :target {
+  scroll-margin-top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height) + 1rem);
+}
+
+.sl-markdown-content table:target,
+.sl-markdown-content p:target,
+.sl-markdown-content li:target,
+.sl-markdown-content pre:target {
+  animation: ac-destello 2.2s ease-out 1;
+  border-radius: 8px;
+}
+
+@keyframes ac-destello {
+  0%, 55% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--sl-color-text-accent) 55%, transparent);
+    background: color-mix(in srgb, var(--sl-color-text-accent) 12%, transparent);
+  }
+  100% { box-shadow: 0 0 0 4px transparent; background: transparent; }
+}

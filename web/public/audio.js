@@ -184,11 +184,107 @@
 
     caja.appendChild(barra);
     if (lista) caja.appendChild(lista);
+    anclar(caja, (function () {
+      try { return (JSON.parse(datos.textContent) || {}).anexo || []; }
+      catch (e) { return []; }
+    })());
     caja.dataset.montado = "1";
+  }
+
+  // ---- Los vínculos del anexo --------------------------------------
+  //
+  // El anexo dice «Tabla 3» y hay que poder tocarlo e ir a la tabla 3.
+  // El id no viene escrito en el HTML: se lo ponemos acá, buscando cada
+  // cosa POR SU CONTENIDO —los encabezados de la tabla, el texto de la
+  // fórmula—, no por su posición.
+  //
+  // Por posición no sirve: la numeración del anexo es la del markdown,
+  // y el DOM tiene tablas de más. El cronograma del cauce es un diagrama
+  // dibujado como <table>: el audio lo saltea (se narra aparte) y el
+  // navegador lo cuenta igual. En segmentación eso ya corre todo en uno.
+
+  function norm(s) {
+    return (s || "").replace(/\s+/g, " ").trim();
+  }
+
+  function encabezados(tabla) {
+    return [].slice.call(tabla.querySelectorAll("th"))
+      .map(function (th) { return norm(th.textContent); })
+      .filter(Boolean);
+  }
+
+  function iguales(a, b) {
+    return a.length === b.length && a.every(function (x, i) {
+      return x === norm(b[i]);
+    });
+  }
+
+  function anclar(caja, anexo) {
+    if (!anexo || !anexo.length) return;
+    // En /audio/ el anexo apunta a OTRA página: ahí no hay nada que
+    // resolver ni que limpiar, el link ya es bueno tal como está.
+    var primero = caja.querySelector(".audio__nx");
+    if (!primero || (primero.getAttribute("href") || "").charAt(0) !== "#") return;
+    // El artículo, no la caja: lo que se busca está FUERA del reproductor.
+    var raiz = caja.closest(".sl-markdown-content") || document.body;
+    var tablas = [].slice.call(raiz.querySelectorAll("table"))
+      .filter(function (t) { return !t.closest(".audio"); });
+    var textos = [].slice.call(raiz.querySelectorAll("blockquote p, p, li, pre"))
+      .filter(function (e) { return !e.closest(".audio"); });
+    var usados = [];
+
+    anexo.forEach(function (x) {
+      var destino = null;
+      if (x.tipo === "tabla") {
+        destino = tablas.find(function (t) {
+          return usados.indexOf(t) < 0 && iguales(x.cols || [], encabezados(t));
+        });
+      } else {
+        destino = textos.find(function (e) {
+          return usados.indexOf(e) < 0 && norm(e.textContent).indexOf(norm(x.texto)) === 0;
+        });
+        // Varias fórmulas seguidas son UN solo <p> del blockquote: las
+        // tres del ejemplo de caché están en el mismo bloque. Si ya se
+        // consumió por la primera, se apunta igual ahí, que es donde
+        // están. Por eso el segundo intento no exige estar sin usar.
+        if (!destino) {
+          destino = textos.find(function (e) {
+            return norm(e.textContent).indexOf(norm(x.texto)) >= 0;
+          });
+        }
+      }
+      if (!destino) return;
+      usados.push(destino);
+      if (!destino.id) destino.id = x.id;
+      // Si ya tenía id propio, el link va al que tenga.
+      var a = caja.querySelector('.audio__nx[href$="#' + x.id + '"]');
+      if (a && destino.id !== x.id) a.setAttribute("href", "#" + destino.id);
+      if (a) a.dataset.resuelto = "1";
+    });
+
+    // Lo que no se encontró no puede quedar como un link que no hace nada.
+    [].slice.call(caja.querySelectorAll(".audio__nx")).forEach(function (a) {
+      if (!a.dataset.resuelto) {
+        var s = document.createElement("span");
+        s.className = a.className;
+        s.textContent = a.textContent;
+        a.parentNode.replaceChild(s, a);
+      }
+    });
+  }
+
+  // El navegador ya intentó saltar al ancla ANTES de que existiera: con
+  // la página recién cargada desde /audio/ el hash no apunta a nada
+  // todavía. Hay que repetir el salto una vez puestos los id.
+  function saltarAlHash() {
+    if (!location.hash) return;
+    var e = document.getElementById(location.hash.slice(1));
+    if (e) e.scrollIntoView({ block: "start" });
   }
 
   function iniciar() {
     [].slice.call(document.querySelectorAll(".audio")).forEach(montar);
+    saltarAlHash();
   }
 
   if (document.readyState === "loading") {

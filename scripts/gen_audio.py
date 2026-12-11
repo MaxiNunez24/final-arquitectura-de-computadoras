@@ -656,12 +656,30 @@ def esc(s: str) -> str:
     return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
 
 
-def anexo_html(anexo: list[dict]) -> str:
-    """El anexo: lo que el audio NO pudo leer, numerado y ubicado.
+def ancla(x: dict) -> str:
+    """El id que va a tener en la página lo que el anexo nombra."""
+    return f"ac-{x['tipo']}-{x['n']}"
 
-    Es la otra mitad de «Ver la tabla 3 en el anexo». Escuchando, el número
-    sólo sirve si hay dónde mirarlo; acá está, abajo del reproductor, con
-    las columnas de cada tabla y la sección donde vive.
+
+def anexo_html(anexo: list[dict], slug: str, aqui: bool = True) -> str:
+    """El anexo: lo que el audio NO pudo leer, numerado y ENLAZADO.
+
+    Es la otra mitad de «Ver la tabla 3 en el anexo». Escuchando, el
+    número sólo sirve si hay dónde mirarlo, así que cada entrada es un
+    link que lleva a la tabla de verdad.
+
+    El id al que apunta **no está en el HTML**: se lo pone `audio.js` al
+    cargar, buscando la tabla por sus encabezados y la fórmula por su
+    texto. Se hace así y no escribiendo anclas dentro de la ficha por dos
+    razones: no hay que mutar el contenido en veinte lugares por tema, y
+    la numeración NO coincide con el orden de los `<table>` del DOM —el
+    cronograma del cauce es un diagrama dibujado como tabla, que el audio
+    saltea y el navegador cuenta igual—. Buscando por contenido eso no
+    importa.
+
+    `aqui` distingue los dos lugares donde sale el anexo: dentro de la
+    ficha el link es un `#ancla`; en la página del audiolibro, que no
+    tiene las tablas, va a la ficha y después al ancla.
     """
     if not anexo:
         return ""
@@ -678,8 +696,10 @@ def anexo_html(anexo: list[dict]) -> str:
             etiqueta = f"Listado {x['n']}"
         donde = f'<span class="audio__donde">{esc(x["seccion"])}</span>' \
             if x.get("seccion") else ""
+        destino = f"#{ancla(x)}" if aqui \
+            else f"{base_del_config()}/temas/{slug}/#{ancla(x)}"
         filas.append(
-            f'<li><span class="audio__nx">{etiqueta}</span>'
+            f'<li><a class="audio__nx" href="{destino}">{etiqueta}</a>'
             f'<span class="audio__que">{que}</span>{donde}</li>'
         )
     n = len(anexo)
@@ -693,15 +713,36 @@ def anexo_html(anexo: list[dict]) -> str:
     )
 
 
+def buscadores(anexo: list[dict]) -> list[dict]:
+    """Con qué encontrar en la página cada cosa del anexo.
+
+    Viaja en el JSON del reproductor. Es lo mínimo para identificarla:
+    los encabezados de una tabla, el texto de una fórmula, la primera
+    línea de un listado.
+    """
+    out = []
+    for x in anexo:
+        d = {"id": ancla(x), "tipo": x["tipo"]}
+        if x["tipo"] == "tabla":
+            d["cols"] = x["columnas"]
+        elif x["tipo"] == "formula":
+            d["texto"] = x["texto"]
+        else:
+            d["texto"] = next((l.strip() for l in x["lineas"] if l.strip()), "")
+        out.append(d)
+    return out
+
+
 def reproductor(slug: str, dur: int, capitulos: list[dict],
-                anexo: list[dict] | None = None) -> str:
+                anexo: list[dict] | None = None, aqui: bool = True) -> str:
     """HTML del reproductor. Los capítulos van embebidos, como los widgets.
 
     En una sola línea: una línea en blanco adentro de un bloque de HTML hace
     que el procesador de markdown vuelva a modo markdown.
     """
     mm, ss = divmod(dur, 60)
-    datos = json.dumps({"slug": slug, "capitulos": capitulos}, ensure_ascii=False)
+    datos = json.dumps({"slug": slug, "capitulos": capitulos,
+                        "anexo": buscadores(anexo or [])}, ensure_ascii=False)
     return (
         f'<div class="audio" data-slug="{slug}">'
         f'<p class="audio__cab"><strong>Escuchar esta ficha</strong>'
@@ -709,7 +750,7 @@ def reproductor(slug: str, dur: int, capitulos: list[dict],
         f'<audio class="audio__el" controls preload="none" '
         f'src="{base_del_config()}/audio/{slug}.mp3"></audio>'
         f'<script type="application/json" class="audio__datos">{datos}</script>'
-        + anexo_html(anexo or [])
+        + anexo_html(anexo or [], slug, aqui)
         + "</div>"
     )
 
@@ -776,7 +817,7 @@ def pagina(temas: list[tuple[str, str, int, list[dict], list[dict]]]) -> None:
             f"## {titulo}",
             "",
             INICIO.format(slug),
-            reproductor(slug, dur, caps, anexo),
+            reproductor(slug, dur, caps, anexo, aqui=False),
             FIN.format(slug),
             "",
             f"[Ver la ficha escrita](temas/{slug}.md)",
