@@ -217,6 +217,23 @@ diagramas:
     reemplaza: ciclo-instruccion-interrupcion
     alt: Ciclo de instrucción con fase de gestión de interrupciones
     fuente: "<code>Teorías/02 Arq clase2 Interrupciones.pdf</code>, fil. 22–23, 26–27."
+    oficial:
+      archivo: ciclo-instruccion-interrupcion.svg
+      resumen: "la fil. 23, con el lazo de vuelta dibujado"
+      cita: "<code>Teorías/02 Arq clase2 Interrupciones.pdf</code>, fil. 23"
+      nota: |
+        La cátedra lo da como **diagrama de flujo horizontal**, no como
+        lazo: INICIO → captar → ejecutar → **¿Int?** → GESTOR, y de ahí el
+        camino de vuelta a «captar la siguiente instrucción».
+
+        Dos cosas que conviene notar porque el mnemotécnico de arriba las
+        comprime: la **PARADA** cuelga de la fase de ejecución, no del
+        lazo; y **el «No» y la salida del GESTOR van al mismo lugar**, que
+        es exactamente lo que significa que el gestor se intercale sin
+        romper el ciclo.
+
+        **El óvalo rojo es de la cátedra**, no de este sitio: así está
+        marcado en la filmina para señalar la fase que se agrega.
     partes:
       - forma: ciclo
         vuelta: "PARADA o vuelve a captar la siguiente instrucción"
@@ -257,6 +274,24 @@ diagramas:
     reemplaza: pic
     alt: Interrupciones vectorizadas con el PIC
     fuente: "<code>Teorías/02 Arq clase2 Interrupciones.pdf</code>, fil. 33–36, 43–45 y <code>Prácticas/Practica 3 - Interrupciones por Hardware - Resolución - AC25.pdf</code>, p. 1–2."
+    oficial:
+      archivo: pic.svg
+      resumen: "la fil. 35: la estructura interna completa"
+      cita: "<code>Teorías/02 Arq clase2 Interrupciones.pdf</code>, fil. 35"
+      nota: |
+        El esquema completo tiene **dos lados separados por el bus
+        interno**. Del lado del **bus del sistema**: el buffer del bus de
+        datos (`D0..D7`), la lógica de lectura y escritura (`−RD`, `−WR`,
+        `A0`, `−CS`) y el buffer de cascada y comparador (`CAS 0..2`,
+        `−SP/−EN`). Del otro lado: la **lógica de control**, que es la que
+        maneja `INT` e `INTA`, y abajo los tres registros con la **lógica
+        de gestión de prioridad** en el medio.
+
+        **Los tres marcados en rojo son los que señaló la cátedra**: `ISR`, `IRR` e
+        `IMR`, que son los que hay que saber. Lo que agrega esta figura
+        sobre el diagrama de arriba es **dónde están**: `IRR` es el que
+        recibe las ocho líneas `IR0..IR7`, e `IMR` está debajo de los
+        tres, atravesado, porque filtra lo que pasa.
     partes:
       - forma: bloques
         nodos:
@@ -330,6 +365,22 @@ diagramas:
     reemplaza: modulo-es
     alt: Estructura interna del módulo de E/S
     fuente: "<code>Teorías/03 Arq clase3 EntradaSalida.pdf</code>, fil. 10–13."
+    oficial:
+      archivo: modulo-es.svg
+      resumen: "la fil. 12, con las dos interfaces separadas"
+      cita: "<code>Teorías/03 Arq clase3 EntradaSalida.pdf</code>, fil. 12"
+      nota: |
+        Lo que organiza la figura es **la línea de puntos**: a la
+        izquierda el **interfaz al bus del sistema**, a la derecha el
+        **interfaz a dispositivos externos**. Un módulo de E/S es
+        exactamente eso, el puente entre las dos.
+
+        **La línea de puntos y el óvalo son de la cátedra.** El óvalo
+        encierra los **registros de datos** y los de **estado/control**, y
+        está rotulado *«Recursos visibles a la CPU»*: son los únicos que
+        la CPU direcciona, y por eso son los que aparecen en los
+        ejercicios. La **lógica de E/S** y la **lógica del interfaz** no
+        se ven desde afuera.
     partes:
       - forma: bloques
         nodos:
@@ -387,6 +438,23 @@ diagramas:
     reemplaza: tecnicas-es
     alt: Comparación de las tres técnicas de gestión de E/S
     fuente: "<code>Teorías/03 Arq clase3 EntradaSalida.pdf</code>, fil. 24–28, 44–52."
+    oficial:
+      archivo: dmac-en-el-bus.svg
+      resumen: "la fil. 44: dónde está físicamente el DMAC"
+      cita: "<code>Teorías/03 Arq clase3 EntradaSalida.pdf</code>, fil. 44"
+      nota: |
+        **La cátedra no da ninguna figura que compare las tres técnicas.**
+        Las fil. 24 a 28 son **texto**: la lista de las 3 estrategias, y
+        después la secuencia de pasos de cada una escrita en palabras. La
+        comparación de arriba es un armado de este sitio sobre ese texto.
+
+        Lo que las filminas **sí dibujan** para este tema es esto: dónde
+        queda el **DMAC**. Y el dibujo es la explicación: la CPU, la
+        memoria, el DMAC y el módulo de E/S **cuelgan los cuatro de los
+        mismos tres buses**. Por eso el DMAC puede hablar con la memoria
+        sin pasar por la CPU, y por eso le tiene que **pedir el bus**.
+
+        **El óvalo y «Flujo de datos» son de la cátedra.**
     partes:
       - forma: columnas
         nodos:

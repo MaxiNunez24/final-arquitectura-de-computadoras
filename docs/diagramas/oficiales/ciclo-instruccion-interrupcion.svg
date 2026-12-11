@@ -1,0 +1,36 @@
+<!-- Redibujo de Teorías/02 Arq clase2 Interrupciones.pdf, fil. 23.
+     No es la imagen de la filmina: misma estructura y mismos rótulos,
+     dibujados de nuevo. El círculo rojo alrededor de «Int?» y «GESTOR»
+     es la marca que hizo la propia cátedra sobre la figura. -->
+<svg class="of of--ancha" viewBox="0 0 770 320" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Ciclo de instrucción con la fase de gestión de interrupciones: inicio, captar la siguiente instrucción, ejecutar la instrucción, preguntar si hay interrupción y, si la hay, pasar al gestor antes de volver a captar">
+  <defs><marker id="of-pta-ciclo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="of-pta2" d="M 0 0 L 10 5 L 0 10 z" /></marker></defs>
+  <text class="of-t of-b of-rot" x="225" y="46" text-anchor="middle">Fase de captación</text>
+  <text class="of-t of-b of-rot" x="390" y="46" text-anchor="middle">Fase de ejecución</text>
+  <ellipse class="of-marca" cx="600" cy="118" rx="152" ry="66" />
+  <rect class="of-caja of-h-cpu" x="20" y="98" width="104" height="42" rx="21" />
+  <text class="of-t of-b" x="72" y="124" text-anchor="middle">INICIO</text>
+  <rect class="of-caja of-h-mp" x="160" y="82" width="132" height="74" rx="4" />
+  <text class="of-t of-b" x="226" y="106" text-anchor="middle">Captar la</text>
+  <text class="of-t of-b" x="226" y="124" text-anchor="middle">siguiente</text>
+  <text class="of-t of-b" x="226" y="142" text-anchor="middle">instrucción</text>
+  <rect class="of-caja of-h-mp" x="332" y="92" width="124" height="54" rx="4" />
+  <text class="of-t of-b" x="394" y="114" text-anchor="middle">Ejecutar la</text>
+  <text class="of-t of-b" x="394" y="132" text-anchor="middle">instrucción</text>
+  <path class="of-caja of-h-pri" d="M 528 118 L 574 86 L 620 118 L 574 150 Z" />
+  <text class="of-t of-b" x="574" y="124" text-anchor="middle">Int?</text>
+  <rect class="of-caja of-h-cac" x="656" y="94" width="100" height="48" rx="4" />
+  <text class="of-t of-b" x="706" y="124" text-anchor="middle">GESTOR</text>
+  <rect class="of-caja of-h-dis" x="336" y="196" width="116" height="42" rx="4" />
+  <text class="of-t of-b" x="394" y="222" text-anchor="middle">PARADA</text>
+  <text class="of-t of-b of-si" x="638" y="80" text-anchor="middle">Sí</text>
+  <text class="of-t of-b of-si" x="556" y="180" text-anchor="end">No</text>
+  <path class="of-fl2" d="M 124 119 L 156 119" marker-end="url(#of-pta-ciclo)" />
+  <path class="of-fl2" d="M 292 119 L 328 119" marker-end="url(#of-pta-ciclo)" />
+  <path class="of-fl2" d="M 456 119 L 524 119" marker-end="url(#of-pta-ciclo)" />
+  <path class="of-fl2" d="M 620 118 L 652 118" marker-end="url(#of-pta-ciclo)" />
+  <path class="of-fl2" d="M 394 146 L 394 192" marker-end="url(#of-pta-ciclo)" />
+  <path class="of-fl2" d="M 574 150 L 574 278 L 226 278 L 226 160" marker-end="url(#of-pta-ciclo)" />
+  <path class="of-fl2" d="M 706 142 L 706 278 L 578 278" />
+  <text class="of-t of-b of-rot" x="600" y="302" text-anchor="middle">Fase de gestión de interrupciones</text>
+</svg>

@@ -23,8 +23,16 @@ inventó uno.
 
     **El contenido no cambió.** Son los mismos esquemas de las teorías de
     cátedra que ya estaban dibujados en PlantUML, reorganizados en una forma que
-    se pueda recordar. Los `.puml` siguen en el repo y son los que usa el
-    ejercicio [Elegí el diagrama correcto](../practica/diagramas.md).
+    se pueda recordar. Los dibujos viejos **ya no se muestran en ninguna parte
+    del sitio**: el ejercicio [Elegí el diagrama correcto](../practica/diagramas.md)
+    usa estos mismos. Los `.puml` quedan en el repo sólo como rastro de dónde
+    salió cada uno.
+
+!!! tip "Varios traen la versión de la cátedra"
+    Donde el diagrama de la cátedra tiene una forma distinta de la
+    mnemotécnica, va abajo un bloque plegado **«Como lo dio la cátedra»** con
+    la figura redibujada. El mnemotécnico sirve para **acordarse**; el oficial,
+    para **reconocer** la figura que el profesor espera ver en la hoja.
 
 ## Interrupciones
 

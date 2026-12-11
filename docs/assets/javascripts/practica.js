@@ -79,6 +79,45 @@
     return String.fromCharCode(97 + i); // a, b, c…
   }
 
+  // ---- Las opciones de «elegí el diagrama correcto» -------------------
+  //
+  // Antes eran los SVG de PlantUML: una captura de 1000 px apretada en un
+  // tercio de pantalla, ilegible, y encima las tres se parecían entre sí
+  // —cajas grises con texto chico—, que es lo contrario de lo que el
+  // ejercicio entrena. Ahora son LOS DIAGRAMAS DEL SITIO: la forma de cada
+  // uno (pirámide, cuadrícula, lazo, columnas, diagonal) se reconoce de un
+  // vistazo, que es de lo que se trata.
+  //
+  // El HTML lo escribe gen_practica.py pidiéndoselo a gen_diagramas.py, así
+  // que es exactamente el mismo diagrama que está en la ficha. Las
+  // descripciones las esconde el CSS de `.pract-dif`.
+  function miniatura(o, n) {
+    var d = el("div", "pract-dif__fig");
+    d.setAttribute("role", "img");
+    d.setAttribute("aria-label", "Opción " + letra(n));
+    if (o.html) {
+      d.innerHTML = o.html;
+    } else if (o.svg) {
+      // Compatibilidad con datos viejos ya guardados en una pestaña abierta.
+      var img = el("img");
+      img.alt = "Opción " + letra(n);
+      img.src = o.svg;
+      d.appendChild(img);
+    }
+    return d;
+  }
+
+  // La versión de la cátedra del diagrama correcto, si la tiene. Va DESPUÉS
+  // de contestar: antes sería dar la respuesta.
+  function oficialDe(it) {
+    if (!it.oficial) return null;
+    var d = el("div", "pract-dif__of");
+    d.innerHTML = it.oficial;
+    var det = d.querySelector("details");
+    if (det) det.open = true;
+    return d;
+  }
+
   function fuenteAlPie(texto) {
     var s = el("small", "pract-fuente");
     s.innerHTML = "Fuente: <code>" + texto + "</code>";
@@ -745,21 +784,7 @@
       orden.forEach(function (i, n) {
         var o = it.opciones[i];
         var b = el("button", "pract-dif");
-        var img = el("img");
-        img.alt = "Opción " + letra(n);
-        // El listener va ANTES de asignar src: el navegador arranca la
-        // descarga apenas se lo asigna, y un 404 rápido llegaría antes de
-        // que estuviéramos escuchando. Sin lazy por el mismo motivo: una
-        // imagen diferida fuera del viewport nunca dispara el error.
-        img.addEventListener("error", function () {
-          img.remove();
-          var a = el("div", "pract-aviso");
-          a.textContent =
-            "Falta " + o.svg.split("/").pop() + ". Corré scripts/render_puml.sh.";
-          b.insertBefore(a, b.firstChild);
-        });
-        img.src = o.svg;
-        b.appendChild(img);
+        b.appendChild(miniatura(o, n));
         b.appendChild(el("span", "pract-dif__n", letra(n) + ")"));
 
         b.addEventListener("click", function () {
@@ -779,6 +804,8 @@
           var exp = el("div", "pract-veredicto pract-veredicto--" + (bien ? "ok" : "mal"));
           exp.textContent = (bien ? "Bien. " : "No. ") + it.explicacion;
           card.appendChild(exp);
+          var of = oficialDe(it);
+          if (of) card.appendChild(of);
           if (it.fuente) card.appendChild(fuenteAlPie(it.fuente));
 
           var sig = el("button", "pract-btn", "Siguiente");
@@ -2462,15 +2489,7 @@
       orden.forEach(function (i, n) {
         var o = it.opciones[i];
         var b = el("button", "pract-dif");
-        var img = el("img");
-        img.alt = "Opción " + letra(n);
-        img.addEventListener("error", function () {
-          img.remove();
-          b.insertBefore(el("div", "pract-aviso",
-            "Falta " + o.svg.split("/").pop() + "."), b.firstChild);
-        });
-        img.src = o.svg;
-        b.appendChild(img);
+        b.appendChild(miniatura(o, n));
         b.appendChild(el("span", "pract-dif__n", letra(n) + ")"));
         b.addEventListener("click", function () {
           if (resuelto) return;
@@ -2480,6 +2499,8 @@
             if (orden[k] === it.correcta) h.classList.add("pract-dif--ok");
             else if (orden[k] === i) h.classList.add("pract-dif--mal");
           });
+          var of = oficialDe(it);
+          if (of) card.appendChild(of);
           listo(i === it.correcta, it.explicacion);
         });
         grilla.appendChild(b);

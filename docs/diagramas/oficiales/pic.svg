@@ -1,0 +1,70 @@
+<!-- Redibujo de Teorías/02 Arq clase2 Interrupciones.pdf, fil. 35.
+     No es la imagen de la filmina: misma estructura y mismos rótulos.
+     Los tres óvalos sobre ISR, IRR e IMR son la marca que hizo la propia
+     cátedra sobre la figura: son los tres registros que hay que saber. -->
+<svg class="of of--ancha" viewBox="0 0 720 390" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Estructura interna del PIC: del lado del bus del sistema el buffer del bus de datos, la lógica de lectura y escritura y el buffer de cascada; del otro lado del bus interno la lógica de control con INT e INTA, y los tres registros ISR, IRR e IMR con la lógica de gestión de prioridad">
+  <defs><marker id="of-pta-pic" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="of-pta2" d="M 0 0 L 10 5 L 0 10 z" /></marker></defs>
+  <text class="of-t of-b of-rot" x="14" y="362" text-anchor="start">BUS del SISTEMA</text>
+  <rect class="of-caja of-h-mp" x="118" y="44" width="118" height="46" rx="4" />
+  <text class="of-t of-b of-chico" x="177" y="64" text-anchor="middle">BUFFER DEL</text>
+  <text class="of-t of-b of-chico" x="177" y="80" text-anchor="middle">BUS DE DATOS</text>
+  <rect class="of-caja of-h-mp" x="118" y="146" width="118" height="58" rx="4" />
+  <text class="of-t of-b of-chico" x="177" y="168" text-anchor="middle">LÓGICA DE</text>
+  <text class="of-t of-b of-chico" x="177" y="183" text-anchor="middle">LECTURA Y</text>
+  <text class="of-t of-b of-chico" x="177" y="198" text-anchor="middle">ESCRITURA</text>
+  <rect class="of-caja of-h-mp" x="118" y="252" width="118" height="58" rx="4" />
+  <text class="of-t of-b of-chico" x="177" y="274" text-anchor="middle">BUFFER DE</text>
+  <text class="of-t of-b of-chico" x="177" y="289" text-anchor="middle">CASCADA Y</text>
+  <text class="of-t of-b of-chico" x="177" y="304" text-anchor="middle">COMPARADOR</text>
+  <text class="of-t of-num" x="110" y="72" text-anchor="end">D0..D7</text>
+  <text class="of-t of-num" x="110" y="160" text-anchor="end">−RD</text>
+  <text class="of-t of-num" x="110" y="175" text-anchor="end">−WR</text>
+  <text class="of-t of-num" x="110" y="190" text-anchor="end">A0</text>
+  <text class="of-t of-num" x="110" y="205" text-anchor="end">−CS</text>
+  <text class="of-t of-num" x="110" y="266" text-anchor="end">CAS 0</text>
+  <text class="of-t of-num" x="110" y="281" text-anchor="end">CAS 1</text>
+  <text class="of-t of-num" x="110" y="296" text-anchor="end">CAS 2</text>
+  <text class="of-t of-num" x="110" y="311" text-anchor="end">−SP/−EN</text>
+  <path class="of-busint" d="M 256 34 L 256 340" />
+  <path class="of-busint" d="M 264 34 L 264 340" />
+  <text class="of-t of-num" x="260" y="360" text-anchor="middle">bus interno</text>
+  <rect class="of-caja of-h-log" x="292" y="44" width="400" height="46" rx="4" />
+  <text class="of-t of-b of-chico" x="492" y="64" text-anchor="middle">LÓGICA</text>
+  <text class="of-t of-b of-chico" x="492" y="80" text-anchor="middle">DE CONTROL</text>
+  <text class="of-t of-num" x="392" y="26" text-anchor="middle">INTA</text>
+  <text class="of-t of-num" x="600" y="26" text-anchor="middle">INT</text>
+  <path class="of-fl2" d="M 392 34 L 392 42" marker-end="url(#of-pta-pic)" />
+  <path class="of-fl2" d="M 600 42 L 600 34" marker-end="url(#of-pta-pic)" />
+  <rect class="of-caja of-h-cac of-resalta" x="292" y="136" width="112" height="150" rx="4" />
+  <text class="of-t of-b" x="348" y="196" text-anchor="middle">I.S.R.</text>
+  <text class="of-t of-b of-chico" x="348" y="222" text-anchor="middle">(In Service</text>
+  <text class="of-t of-b of-chico" x="348" y="237" text-anchor="middle">Register)</text>
+  <rect class="of-caja of-h-pri" x="420" y="136" width="110" height="150" rx="4" />
+  <text class="of-t of-b of-chico" x="475" y="190" text-anchor="middle">LÓGICA DE</text>
+  <text class="of-t of-b of-chico" x="475" y="205" text-anchor="middle">GESTIÓN DE</text>
+  <text class="of-t of-b of-chico" x="475" y="220" text-anchor="middle">PRIORIDAD</text>
+  <rect class="of-caja of-h-cac of-resalta" x="546" y="136" width="112" height="150" rx="4" />
+  <text class="of-t of-b" x="602" y="196" text-anchor="middle">I.R.R.</text>
+  <text class="of-t of-b of-chico" x="602" y="222" text-anchor="middle">(Interrupt</text>
+  <text class="of-t of-b of-chico" x="602" y="237" text-anchor="middle">Request Reg.)</text>
+  <rect class="of-caja of-h-cac of-resalta" x="292" y="300" width="366" height="40" rx="4" />
+  <text class="of-t of-b" x="475" y="318" text-anchor="middle">IMR</text>
+  <text class="of-t of-b of-chico" x="475" y="334" text-anchor="middle">(Interrupt Mask Register)</text>
+  <text class="of-t of-num" x="700" y="152" text-anchor="start">IR0</text>
+  <path class="of-fl2" d="M 694 148 L 662 148" marker-end="url(#of-pta-pic)" />
+  <text class="of-t of-num" x="700" y="169" text-anchor="start">IR1</text>
+  <path class="of-fl2" d="M 694 165 L 662 165" marker-end="url(#of-pta-pic)" />
+  <text class="of-t of-num" x="700" y="186" text-anchor="start">IR2</text>
+  <path class="of-fl2" d="M 694 182 L 662 182" marker-end="url(#of-pta-pic)" />
+  <text class="of-t of-num" x="700" y="203" text-anchor="start">IR3</text>
+  <path class="of-fl2" d="M 694 199 L 662 199" marker-end="url(#of-pta-pic)" />
+  <text class="of-t of-num" x="700" y="220" text-anchor="start">IR4</text>
+  <path class="of-fl2" d="M 694 216 L 662 216" marker-end="url(#of-pta-pic)" />
+  <text class="of-t of-num" x="700" y="237" text-anchor="start">IR5</text>
+  <path class="of-fl2" d="M 694 233 L 662 233" marker-end="url(#of-pta-pic)" />
+  <text class="of-t of-num" x="700" y="254" text-anchor="start">IR6</text>
+  <path class="of-fl2" d="M 694 250 L 662 250" marker-end="url(#of-pta-pic)" />
+  <text class="of-t of-num" x="700" y="271" text-anchor="start">IR7</text>
+  <path class="of-fl2" d="M 694 267 L 662 267" marker-end="url(#of-pta-pic)" />
+</svg>

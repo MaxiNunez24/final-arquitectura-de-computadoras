@@ -25,9 +25,17 @@ from collections import defaultdict
 
 import yaml
 
+# Las opciones de «elegí el diagrama correcto» son los diagramas de verdad,
+# así que este generador los pide prestados al que los dibuja.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import gen_diagramas as gd  # noqa: E402
+
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 DATA = RAIZ / "data"
 OUT = RAIZ / "docs" / "practica"
+DIAGRAMAS = yaml.safe_load(
+    (RAIZ / "data" / "diagramas.yml").read_text(encoding="utf-8")
+)["diagramas"]
 
 AVISO = (
     "<!-- Generado por scripts/gen_practica.py desde data/*.yml.\n"
@@ -119,8 +127,8 @@ def validar(ejercicios: dict, rubricas: list[dict], temas: dict) -> list[str]:
         if len(set(nombres)) != n:
             fallos.append(f"{ide}: el mismo diagrama aparece dos veces como opción")
         for nom in nombres:
-            if not (RAIZ / "docs" / "diagramas" / f"{nom}.puml").exists():
-                fallos.append(f"{ide}: no existe docs/diagramas/{nom}.puml")
+            if nom not in DIAGRAMAS:
+                fallos.append(f"{ide}: `{nom}` no está en data/diagramas.yml")
 
     ids_banco = set()
     for r in rubricas:
@@ -544,20 +552,36 @@ def main() -> int:
     # ------------------------------------------------------------------
     # 5) Elegí el diagrama correcto
     # ------------------------------------------------------------------
-    # docs/practica/diagramas.md se sirve en /practica/diagramas/, así que
-    # los SVG de docs/diagramas/ quedan dos niveles arriba.
+    # Las opciones son LOS DIAGRAMAS DEL SITIO, no las miniaturas viejas de
+    # PlantUML. Aquéllas eran una captura de 1000 px metida en un tercio de
+    # pantalla: ilegibles, y encima las tres se parecían entre sí, que es
+    # justo lo contrario de lo que el ejercicio quiere entrenar. Las formas
+    # —pirámide, cuadrícula, lazo, columnas, diagonal— se distinguen de un
+    # vistazo, que es de lo que se trata.
+    #
+    # Las descripciones van escondidas por CSS: si estuvieran abiertas, la
+    # miniatura mediría una pantalla y además regalaría la respuesta.
+    #
+    # Al contestar se muestra además **la versión de la cátedra** del
+    # diagrama correcto, cuando la tiene: es la forma que el profesor va a
+    # esperar en la hoja.
     difs = []
     for it in ejercicios["diagramas"]:
+        opciones = []
+        for o in it["opciones"]:
+            nom = o["svg"]
+            opciones.append({"html": gd.diagrama_html(nom, DIAGRAMAS[nom],
+                                                      con_fuente=False)})
+        correcto = it["opciones"][it["correcta"]]["svg"]
         difs.append({
             "id": it["id"],
             "tema": it["tema"],
             "tema_nombre": temas.get(it["tema"], it["tema"]),
             "consigna": " ".join(it["consigna"].split()),
-            "opciones": [
-                {"svg": f"../../diagramas/{o['svg']}.svg"} for o in it["opciones"]
-            ],
+            "opciones": opciones,
             "correcta": it["correcta"],
             "explicacion": " ".join(it["explicacion"].split()),
+            "oficial": gd.oficial_html(DIAGRAMAS[correcto]),
             "fuente": it.get("fuente", ""),
         })
 
@@ -570,14 +594,14 @@ def main() -> int:
         "    Varios enunciados arrancan con **«esquematice y describa»**. Si el "
         "dibujo no te sale solo, la respuesta empieza mal. Acá el objetivo es que "
         "reconozcas la **forma** del diagrama antes de tener que reproducirla.\n\n"
-        '!!! warning "Si no ves las miniaturas"\n'
-        "    Los `.svg` se generan en el build y no están versionados. En un "
-        "checkout limpio hay que correr `bash scripts/render_puml.sh` antes de "
-        "`mkdocs serve`. En el sitio publicado ya vienen renderizados.\n\n"
+        '!!! tip "Al contestar aparece la versión de la cátedra"\n'
+        "    Donde el diagrama tiene su versión oficial redibujada, se muestra "
+        "junto con la explicación. Es la forma que el profesor dio en clase y "
+        "la que va a esperar ver en la hoja.\n\n"
         + widget("diagramas", "d-difs", {"items": difs})
         + "\n"
-        '<p class="fuentes">Fuente: <code>data/ejercicios.yml</code> y los '
-        "<code>.puml</code> de <code>docs/diagramas/</code>.</p>\n",
+        '<p class="fuentes">Fuente: <code>data/ejercicios.yml</code> y '
+        "<code>data/diagramas.yml</code>.</p>\n",
         encoding="utf-8",
     )
 
@@ -662,6 +686,9 @@ def main() -> int:
             "opciones": d["opciones"],
             "correcta": d["correcta"],
             "explicacion": d["explicacion"],
+            # La versión de la cátedra también va al camino: es donde más
+            # se practica, y es la forma que el profesor espera en la hoja.
+            "oficial": d["oficial"],
             "fuente": d["fuente"],
         })
 

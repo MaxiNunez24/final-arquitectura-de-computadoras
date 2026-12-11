@@ -21,7 +21,7 @@ versionado** (está en `.gitignore`: son PDFs pesados y material de cátedra).
     | Contenido | `docs/` (igual que siempre) |
     | Config de Astro | `web/astro.config.mjs` |
     | Conversor | `scripts/a_astro.py` |
-    | Motor de widgets | `web/public/practica.js` (copiado de `docs/assets/`) |
+    | Motor de widgets | **`docs/assets/javascripts/practica.js`** ← la fuente de verdad |
     | Animaciones | `web/public/escenas/*.js` + `web/public/motor.min.js` |
     | Estilos propios de Starlight | `web/src/styles/astro.css` |
 
@@ -409,7 +409,7 @@ transfieren son todos los que dependen de ejecutar código.
 | `fichas.md` | Recuperación activa con repetición espaciada por cajones | `banco-finales.yml` + `rubricas.yml` |
 | `quiz.md` | Opción múltiple (admite varias correctas) | `ejercicios.yml`, `tipo: multiple` |
 | `afirmaciones.md` | Detectá la afirmación falsa | `ejercicios.yml`, `tipo: falsa` |
-| `diagramas.md` | Elegí el diagrama correcto | `ejercicios.yml`, sección `diagramas` |
+| `diagramas.md` | Elegí el diagrama correcto | `ejercicios.yml`, sección `diagramas`; las opciones son los diagramas de `diagramas.yml` |
 
 `quiz.md`, `afirmaciones.md` y `diagramas.md` comparten el mismo motor: una
 consigna, N opciones, una o varias correctas y explicación por opción.
@@ -457,9 +457,29 @@ dato no está en la fuente, no se anima.
 ### Los diagramas mnemotécnicos (`data/diagramas.yml`)
 
 **Los 13 diagramas de PlantUML se reemplazaron el 11/12/2026** por HTML y CSS
-propios. Los `.puml` **siguen en el repo y siguen haciendo falta**: alimentan
-el ejercicio «elegí el diagrama correcto» de `docs/practica/diagramas.md`, y
-`gen_practica.py` aborta si falta alguno. No borrarlos.
+propios.
+
+!!! danger "Los PlantUML ya NO se muestran en ninguna parte del sitio"
+    El último lugar donde sobrevivían era el ejercicio «elegí el diagrama
+    correcto», y ahí eran el problema: una captura de 1000 px apretada en un
+    tercio de pantalla, **ilegible en el celular**, y encima las tres
+    opciones se parecían entre sí —cajas grises con texto chico—, que es lo
+    contrario de lo que el ejercicio entrena. Desde el **11/12/2026** las
+    opciones son **los diagramas del sitio**: `gen_practica.py` se los pide a
+    `gen_diagramas.py` y los manda como HTML en el JSON del widget.
+
+    Consecuencias, todas ya aplicadas:
+
+    - **`render_puml.sh` no corre más en CI**, y con él se fueron del
+      workflow **Java (Temurin 17) y Graphviz** —el paso de `apt-get` que una
+      vez colgó el deploy 55 minutos—.
+    - `gen_practica.py` ya **no valida que exista el `.puml`**: valida que el
+      nombre esté en `data/diagramas.yml`.
+    - Los `.puml` **quedan en el repo** sólo como rastro de dónde salió cada
+      diagrama. No se renderizan ni se linkean. La cita de la filmina, que es
+      la que importa para la regla número uno, está en `data/diagramas.yml`.
+    - Java 8 en esta máquina y las 28 advertencias de `.svg` faltantes
+      **dejaron de ser un problema**: no hay nada que renderizar.
 
 Dos cosas los distinguen de los SVG viejos:
 
@@ -520,12 +540,24 @@ esperar ver en la hoja—.
 `validar()` **aborta** si un `oficial` apunta a un SVG que no está, o si le
 falta `archivo`, `resumen` o `cita`.
 
-Al 11/12/2026 hay **2**, los de caché:
+Al 11/12/2026 hay **6**: los de caché, los de interrupciones y los de E/S.
 
 | Oficial | Filmina | Qué cambia respecto del mnemotécnico |
 |---|---|---|
-| `jerarquia-memoria.svg` | fil. 11 | **No es una pirámide**: es un embudo que se abre del procesador hacia la cinta, con velocidad en ns y tamaño en bytes en dos filas debajo. La pirámide sale del *texto* de la fil. 8 |
-| `correspondencias-cache.svg` | fil. 43 | No compara campos de la dirección: muestra **el bloque 5 y adónde llega la flecha** — una línea en directa, las cuatro en asociativa, las dos del conjunto 1 en 2 vías |
+| `jerarquia-memoria.svg` | 07 clase7, fil. 11 | **No es una pirámide**: es un embudo que se abre del procesador hacia la cinta, con velocidad en ns y tamaño en bytes en dos filas debajo. La pirámide sale del *texto* de la fil. 8 |
+| `correspondencias-cache.svg` | 07 clase7, fil. 43 | No compara campos de la dirección: muestra **el bloque 5 y adónde llega la flecha** — una línea en directa, las cuatro en asociativa, las dos del conjunto 1 en 2 vías |
+| `ciclo-instruccion-interrupcion.svg` | 02 clase2, fil. 23 | Es un **flujo horizontal**, no un lazo. La PARADA cuelga de la ejecución, no del lazo; el «No» y la salida del GESTOR van al mismo lugar |
+| `pic.svg` | 02 clase2, fil. 35 | La estructura **completa**: dos lados separados por el bus interno. Agrega **dónde están** los tres registros — el IRR recibe IR0..IR7, el IMR está atravesado debajo de los tres |
+| `modulo-es.svg` | 03 clase3, fil. 12 | Lo que organiza la figura es **la línea de puntos**: interfaz al bus / interfaz a dispositivos. El óvalo marca los **recursos visibles a la CPU** |
+| `dmac-en-el-bus.svg` | 03 clase3, fil. 44 | **Para las 3 técnicas la cátedra no da figura** (fil. 24–28 son texto). Lo que sí dibuja es dónde queda el DMAC: los cuatro cuelgan de los mismos tres buses |
+
+!!! warning "Lo que la cátedra marcó en rojo se dibuja en rojo"
+    En varias filminas el profesor marcó a mano sobre la figura: los tres
+    registros del PIC, los recursos visibles a la CPU, el DMAC, la fase que
+    se agrega al ciclo. **Esa marca es contenido**: dice qué mirar, y la nota
+    de cada diagrama aclara que es de la cátedra y no del sitio. Las clases
+    son `of-marca` (óvalos y llamadas), `of-punteada` (la cruz del módulo de
+    E/S) y `of-resalta` (el borde rojo de ISR/IRR/IMR).
 
 !!! warning "El embudo se desliza, no se achica"
     Es ancho por naturaleza. Metido a la fuerza en 375 px la letra queda en
@@ -802,6 +834,23 @@ ajustan; el botón ↺ restablece. Se recuerda en `localStorage` bajo
 En el celular Starlight no muestra las barras como columnas fijas, así que las
 manijas quedan ocultas por media query: **esto es de escritorio y no puede
 estorbar en el teléfono**, que es donde se lee.
+
+!!! danger "NO editar `web/public/practica.js`: lo pisa `a_astro.py`"
+    El conversor **copia** `docs/assets/javascripts/practica.js` encima en
+    cada corrida. Una edición hecha del lado de `web/public/` sobrevive hasta
+    el siguiente `python scripts/a_astro.py` y desaparece sin avisar: el
+    build pasa, el sitio queda con la versión vieja y no hay error en ningún
+    lado. Lo mismo vale para `practica.css`. **Editar siempre en `docs/`.**
+
+!!! warning "Al achicar una barra, el contenido se ENSANCHA"
+    Starlight le pone al contenido `max-width: var(--sl-content-width)` y,
+    cuando hay índice a la derecha, `margin-inline-start: auto`. Con eso el
+    texto quedaba pegado al índice y todo lo que liberaba la barra se juntaba
+    del lado izquierdo como un hueco: **achicar una barra corría el texto en
+    vez de ensancharlo**, o sea lo contrario de para qué están las manijas.
+    Corregido el **11/12/2026**: de `72rem` para arriba el contenido ocupa lo
+    que el panel le da. Para leer con la columna más angosta ahora se
+    ensancha una barra, que es una acción con sentido.
 
 !!! warning "La manija derecha hay que reubicarla cuando el layout se asienta"
     El índice de la derecha toma su ancho DESPUÉS de que corre el script:

@@ -188,6 +188,26 @@
   min-width: 0;
 }
 
+/* ...pero el que crecía era el PANEL, no el texto. Starlight le pone al
+   contenido `max-width: var(--sl-content-width)` y, cuando hay índice a la
+   derecha, `margin-inline-start: auto`: el texto queda pegado al índice y
+   todo lo que liberaba la barra se juntaba del lado izquierdo como un hueco.
+   Achicar una barra corría el texto en vez de ensancharlo, que es justo lo
+   contrario de para qué están las manijas.
+
+   Así que el contenido ocupa lo que el panel le da. Para leer con la columna
+   más angosta ahora se ensancha una barra, que es una acción con sentido;
+   antes ensanchar la barra sólo movía el texto de lugar.
+
+   Sólo de 72rem para arriba: abajo de eso no hay barras fijas ni índice a la
+   derecha, y Starlight ya centra el contenido él solo. */
+@media (min-width: 72rem) {
+  .main-pane .content-panel .sl-container {
+    max-width: none;
+    margin-inline: 0;
+  }
+}
+
 /* Manija de arrastre, una por barra. Fija; el JS la ubica sobre el borde
    interno. Fina y discreta: se ilumina al pasar el cursor. */
 .ac-manija {
@@ -1603,6 +1623,9 @@ a.audio__nx:focus-visible { text-decoration: underline; }
 .of-h-mp  { --of-h: 215; }
 .of-h-dis { --of-h: 150; }
 .of-h-cin { --of-h: 95; }
+.of-h-log { --of-h: 190; }
+.of-h-pri { --of-h: 55; }
+.of-h-ext { --of-h: 320; }
 
 .of-cab { fill: color-mix(in srgb, hsl(15 60% 50%) 32%, transparent); }
 .of-linea { --of-h: 15; fill: none; }
@@ -1620,6 +1643,34 @@ a.audio__nx:focus-visible { text-decoration: underline; }
 .of-llave { fill: none; stroke: var(--sl-color-gray-4); stroke-width: 1.5; }
 .of-fl { fill: none; stroke: hsl(0 80% 60%); stroke-width: 2; }
 .of-pta { fill: hsl(0 80% 60%); }
+.of-pta2 { fill: var(--sl-color-gray-3); }
+
+.of-chico { font-size: 11.5px; }
+
+/* El rojo es de la CÁTEDRA, no mío: en varias filminas el profesor marcó
+   a mano lo que hay que mirar —los tres registros del PIC, los recursos
+   visibles a la CPU, el DMAC—. Esa marca es contenido y se conserva. */
+.of-marca { fill: none; stroke: hsl(0 80% 58%); stroke-width: 2.5; }
+.of-si { fill: hsl(0 80% 66%); font-size: 12.5px; }
+/* Lo que la cátedra marcó en rojo sobre la figura queda marcado en rojo:
+   es contenido, dice qué mirar. */
+.of-resalta { stroke: hsl(0 80% 58%); stroke-width: 3; }
+
+.of-punteada {
+  fill: none;
+  stroke: hsl(0 80% 58%);
+  stroke-width: 2;
+  stroke-dasharray: 9 7;
+}
+
+.of-fl2 { fill: none; stroke: var(--sl-color-gray-3); stroke-width: 1.6; }
+.of-busint { fill: none; stroke: var(--sl-color-gray-4); stroke-width: 2.5; }
+.of-pata { fill: none; stroke: var(--sl-color-gray-4); stroke-width: 1.6; }
+.of-bus {
+  fill: color-mix(in srgb, hsl(215 60% 50%) 14%, transparent);
+  stroke: hsl(215 60% 62%);
+  stroke-width: 1.5;
+}
 
 .of__nota {
   margin: 0;
@@ -1637,8 +1688,68 @@ a.audio__nx:focus-visible { text-decoration: underline; }
   stroke: hsl(var(--of-h, 220) 55% 42%);
 }
 :root[data-theme="light"] .of-cab { fill: color-mix(in srgb, hsl(15 60% 50%) 26%, white); }
+:root[data-theme="light"] .of-bus {
+  fill: color-mix(in srgb, hsl(215 60% 50%) 12%, white);
+  stroke: hsl(215 55% 42%);
+}
 :root[data-theme="light"] .of-li--ok,
 :root[data-theme="light"] .of-mp--5 {
   fill: color-mix(in srgb, hsl(38 95% 55%) 48%, white);
   stroke: hsl(38 80% 40%);
+}
+
+/* ---- Las opciones de «elegí el diagrama correcto» ----------------------
+   Antes eran los SVG de PlantUML: una captura de 1000 px apretada en un
+   tercio de pantalla. Ilegibles, y encima las tres se parecían entre sí
+   —cajas grises con texto chico—, que es lo contrario de lo que el
+   ejercicio entrena. Ahora la opción ES el diagrama del sitio.
+   ------------------------------------------------------------------------ */
+
+/* El `background: #fff` de practica.css es de la época de MkDocs y rompe
+   el tema oscuro: el diagrama viene con sus propios colores. */
+.pract-dif {
+  background: var(--sl-color-black);
+  border-color: var(--sl-color-gray-5);
+}
+
+.pract-dif__fig {
+  width: 100%;
+  max-height: 16rem;
+  overflow: hidden;
+  /* El diagrama es decorativo acá: el que recibe el clic es el botón. */
+  pointer-events: none;
+}
+
+.pract-dif__fig > .dg {
+  zoom: 0.55;
+  margin: 0;
+}
+
+@supports not (zoom: 1) {
+  .pract-dif__fig > .dg {
+    transform: scale(0.55);
+    transform-origin: top left;
+    width: 182%;
+  }
+}
+
+/* Las descripciones abiertas harían una miniatura de una pantalla de alto.
+   La frase mnemotécnica se esconde aparte: dice la forma con todas las
+   letras («Una pirámide: para arriba…»), o sea, regala la respuesta. */
+/* diagramas.js y armar.js también enganchan estos diagramas y les cuelgan
+   su barra de botones. Dentro de una miniatura no tiene sentido: el que
+   recibe el clic es el botón de la opción. */
+.pract-dif__fig .dg__ctrl,
+.pract-dif__fig .dg__d,
+.pract-dif__fig .dg__mnemo,
+.pract-dif__fig .dg__nota,
+.pract-dif__fig .fuentes { display: none; }
+
+.pract-dif__of { margin-top: 0.7rem; }
+.pract-dif__of .of__caja { margin-top: 0; }
+
+/* En la grilla de dos columnas una miniatura queda angosta; en el celular
+   la grilla ya baja a una sola. */
+@media (max-width: 50em) {
+  .pract-dif__fig > .dg { zoom: 0.7; }
 }
