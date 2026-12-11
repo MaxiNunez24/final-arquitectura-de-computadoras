@@ -43,6 +43,19 @@ diagramas:
     reemplaza: jerarquia-memoria
     alt: Jerarquía de memoria
     fuente: "<code>Teorías/07 Arq clase7 Memoria.pdf</code>, fil. 8, 10, 11, 15."
+    oficial:
+      archivo: jerarquia-memoria.svg
+      resumen: "la fil. 11, que NO es una pirámide"
+      cita: "<code>Teorías/07 Arq clase7 Memoria.pdf</code>, fil. 11"
+      nota: |
+        La cátedra no la dibuja como pirámide: la dibuja como un **embudo
+        que se abre** del procesador hacia la cinta, con la **velocidad en
+        ns** y el **tamaño en bytes** de cada nivel en dos filas debajo.
+        La pirámide de arriba sale de la fil. 8, donde el texto dice que la
+        jerarquía «se puede pensar como una pirámide de múltiples capas»:
+        es la misma idea con otra forma, y sirve para acordársela. Pero
+        **la figura que el profesor dio en clase es ésta**, así que es la
+        que conviene reconocer y poder reproducir en la hoja.
     partes:
       - forma: piramide
         ejes:
@@ -92,6 +105,28 @@ diagramas:
     reemplaza: correspondencias-cache
     alt: Las tres correspondencias de caché
     fuente: "<code>Teorías/07 Arq clase7 Memoria.pdf</code>, fil. 42–55."
+    oficial:
+      archivo: correspondencias-cache.svg
+      resumen: "la fil. 43: dónde puede ir el bloque 5"
+      cita: "<code>Teorías/07 Arq clase7 Memoria.pdf</code>, fil. 43"
+      nota: |
+        La filmina no compara los tres campos de la dirección: muestra
+        **un solo bloque, el 5, y adónde llega la flecha** en cada
+        política. Eso es lo que hay que poder dibujar de memoria.
+
+        **Directa**: una sola flecha, a la línea 1.
+        `Bloque 5 mod 4 líneas = 1`.
+
+        **Asociativa**: cuatro flechas, una a cada línea.
+
+        **Asociativa de 2 vías**: dos flechas, a las dos líneas del
+        conjunto 1. `Bloque 5 mod 2 conjuntos = 1`.
+
+        Las fil. 45, 49 y 53 agregan, una por política, el **esquema de
+        operación completo** (dirección partida en campos, directorio,
+        comparación, acierto y fallo). Ésos son figuras de Stallings
+        reproducidas en la filmina: están desarrolladas en texto más
+        arriba en esta misma ficha.
     partes:
       - forma: columnas
         titulo: "Ejemplo de la teoría: MP de 16 MB (24 bits), caché de 64 KB, bloques de 4 bytes"

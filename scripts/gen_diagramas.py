@@ -526,6 +526,51 @@ RENDER = {
 }
 
 
+OFICIALES = Path(__file__).resolve().parent.parent / "docs" / "diagramas" / "oficiales"
+
+
+def oficial_html(d: dict) -> str:
+    """El mismo tema, con la FORMA que le dio la cátedra.
+
+    El diagrama mnemotécnico de arriba está pensado para acordarse; éste
+    está para reconocer. Es el que el profesor dibujó en clase y el que
+    va a esperar ver en la hoja, así que los dos hacen falta y ninguno
+    reemplaza al otro.
+
+    **No es la imagen de la filmina.** Es un redibujo: la misma
+    estructura y los mismos rótulos, hechos de nuevo en SVG. Las fuentes
+    son material de cátedra y el repo es público —`fuentes/` está en
+    `.gitignore` justamente por eso—, así que acá no se publica ni un
+    byte del PDF. La regla número uno rige igual: lo que dice el dibujo
+    sale de la filmina citada y nada más.
+
+    Arranca plegado. El orden pedagógico es intentar el mnemotécnico
+    primero y recién después mirar el oficial.
+    """
+    o = d.get("oficial")
+    if not o:
+        return ""
+    svg = (OFICIALES / o["archivo"]).read_text(encoding="utf-8")
+    # El comentario de cabecera dice de qué filmina sale; no va al HTML.
+    svg = re.sub(r"<!--.*?-->", "", svg, flags=re.S)
+    # Una línea en blanco acá devuelve el markdown a modo markdown y mete
+    # un <p> en el medio. Es la misma trampa que en diagrama_html().
+    svg = " ".join(l.strip() for l in svg.splitlines() if l.strip())
+    # div, no p: rico() emite párrafos y un <p> dentro de otro es HTML
+    # inválido —el navegador lo parte y se pierde el estilo—.
+    nota = f'<div class="of__nota">{rico(o["nota"])}</div>' if o.get("nota") else ""
+    return (
+        '<details class="of__caja">'
+        f'<summary><strong>Como lo dio la cátedra</strong> '
+        f'<span>{linea(o["resumen"])}</span></summary>'
+        f'<div class="of__marco">{svg}</div>'
+        f"{nota}"
+        f'<p class="fuentes">Redibujado de: {o["cita"]}. '
+        "No es la imagen de la filmina.</p>"
+        "</details>"
+    )
+
+
 def diagrama_html(nombre: str, d: dict, con_fuente: bool = True) -> str:
     """La figura completa, en UNA línea (ver el comentario de rico()).
 
@@ -565,6 +610,7 @@ def diagrama_html(nombre: str, d: dict, con_fuente: bool = True) -> str:
         + "".join(partes)
         + notas
         + fuente
+        + (oficial_html(d) if con_fuente else "")
         + "</figure>"
     )
 
@@ -578,6 +624,17 @@ def diagrama_html(nombre: str, d: dict, con_fuente: bool = True) -> str:
 
 def validar(ds: dict) -> list[str]:
     fallos = []
+    # Un `oficial` que apunta a un SVG que no está publica el diagrama sin
+    # la versión de la cátedra y sin avisar. Se aborta, como todo acá.
+    for nombre, d in ds.items():
+        o = (d or {}).get("oficial")
+        if not o:
+            continue
+        for campo in ("archivo", "resumen", "cita"):
+            if not o.get(campo):
+                fallos.append(f"{nombre}: oficial sin `{campo}`")
+        if o.get("archivo") and not (OFICIALES / o["archivo"]).exists():
+            fallos.append(f"{nombre}: no existe docs/diagramas/oficiales/{o['archivo']}")
     for nombre, d in ds.items():
         pre = f"{nombre}:"
         for campo in ("titulo", "fuente", "partes", "fichas", "reemplaza", "alt"):

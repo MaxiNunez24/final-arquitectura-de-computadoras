@@ -1,0 +1,66 @@
+<!-- Redibujo de la figura de Teorías/07 Arq clase7 Memoria.pdf, fil. 11.
+     No es la imagen de la filmina: es la MISMA estructura y los MISMOS
+     rótulos, dibujados de nuevo acá para que se vean en el celular y en
+     modo oscuro. Los números (1's / 10's / 100's / 10.000.000's / ...)
+     y los tamaños (100B / KB / MB / GB / TB) salen tal cual de la filmina.
+     La forma —el embudo que se abre del procesador hacia la cinta— es lo
+     que hay que reconocer: NO es una pirámide. -->
+<svg class="of of--ancha" viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Jerarquía de memoria como la da la cátedra: un embudo que se abre desde el procesador hacia el almacenamiento terciario, con la velocidad y el tamaño de cada nivel debajo">
+
+  <!-- el embudo: se abre desde el vértice inferior derecho del procesador -->
+  <path class="of-embudo" d="M 250 262 L 600 70" />
+  <path class="of-embudo" d="M 250 262 L 600 292" />
+
+  <!-- procesador -->
+  <rect class="of-caja of-h-cpu" x="20" y="60" width="230" height="202" rx="4" />
+  <text class="of-t of-b" x="135" y="78" text-anchor="middle">Processor</text>
+  <rect class="of-caja of-h-cpu" x="40" y="86" width="196" height="34" rx="3" />
+  <text class="of-t of-b" x="138" y="108" text-anchor="middle">Control</text>
+  <rect class="of-caja of-h-cpu" x="40" y="132" width="196" height="112" rx="3" />
+  <text class="of-t of-b" x="88" y="222" text-anchor="middle">Datapath</text>
+  <rect class="of-caja of-h-reg" x="146" y="140" width="34" height="96" rx="3" />
+  <text class="of-t of-b of-vert" x="163" y="188" text-anchor="middle"
+        transform="rotate(-90 163 188)">Registers</text>
+  <rect class="of-caja of-h-cac" x="190" y="140" width="38" height="96" rx="3" />
+  <text class="of-t of-b of-vert" x="209" y="188" text-anchor="middle"
+        transform="rotate(-90 209 188)">On-Chip Cache</text>
+
+  <!-- los niveles, cada vez más altos -->
+  <rect class="of-caja of-h-cac" x="276" y="126" width="82" height="110" rx="3" />
+  <text class="of-t of-b" x="317" y="166" text-anchor="middle">Second</text>
+  <text class="of-t of-b" x="317" y="182" text-anchor="middle">Level Cache</text>
+  <text class="of-t of-b" x="317" y="198" text-anchor="middle">(SRAM)</text>
+
+  <rect class="of-caja of-h-mp" x="378" y="114" width="90" height="134" rx="3" />
+  <text class="of-t of-b" x="423" y="166" text-anchor="middle">Main</text>
+  <text class="of-t of-b" x="423" y="182" text-anchor="middle">Memory</text>
+  <text class="of-t of-b" x="423" y="198" text-anchor="middle">(DRAM)</text>
+
+  <rect class="of-caja of-h-dis" x="490" y="94" width="92" height="174" rx="3" />
+  <text class="of-t of-b" x="536" y="166" text-anchor="middle">Secondary</text>
+  <text class="of-t of-b" x="536" y="182" text-anchor="middle">Storage</text>
+  <text class="of-t of-b" x="536" y="198" text-anchor="middle">(Disk)</text>
+
+  <rect class="of-caja of-h-cin" x="600" y="70" width="90" height="222" rx="3" />
+  <text class="of-t of-b" x="645" y="166" text-anchor="middle">Tertiary</text>
+  <text class="of-t of-b" x="645" y="182" text-anchor="middle">Storage</text>
+  <text class="of-t of-b" x="645" y="198" text-anchor="middle">(Tape)</text>
+
+  <!-- velocidad y tamaño, fil. 11 -->
+  <text class="of-t of-b" x="20" y="340">Velocidad <tspan class="of-mini">(ns)</tspan>:</text>
+  <text class="of-t of-b of-dato" x="163" y="340" text-anchor="middle">1's</text>
+  <text class="of-t of-b of-dato" x="317" y="340" text-anchor="middle">10's</text>
+  <text class="of-t of-b of-dato" x="423" y="340" text-anchor="middle">100's</text>
+  <text class="of-t of-b of-dato" x="536" y="332" text-anchor="middle">10.000.000's</text>
+  <text class="of-t of-b of-dato" x="536" y="350" text-anchor="middle">(10's ms)</text>
+  <text class="of-t of-b of-dato" x="645" y="332" text-anchor="middle">10.000.000.000's</text>
+  <text class="of-t of-b of-dato" x="645" y="350" text-anchor="middle">(10s seg)</text>
+
+  <text class="of-t of-b" x="20" y="392">Tamaño <tspan class="of-mini">(bytes)</tspan>:</text>
+  <text class="of-t of-b of-dato" x="163" y="392" text-anchor="middle">100B</text>
+  <text class="of-t of-b of-dato" x="317" y="392" text-anchor="middle">KB</text>
+  <text class="of-t of-b of-dato" x="423" y="392" text-anchor="middle">MB</text>
+  <text class="of-t of-b of-dato" x="536" y="392" text-anchor="middle">GB</text>
+  <text class="of-t of-b of-dato" x="645" y="392" text-anchor="middle">TB</text>
+</svg>

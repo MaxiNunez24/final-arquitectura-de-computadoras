@@ -1521,3 +1521,124 @@ a.audio__nx:focus-visible { text-decoration: underline; }
   }
   100% { box-shadow: 0 0 0 4px transparent; background: transparent; }
 }
+
+/* ---- Como lo dio la cátedra -------------------------------------------
+   El diagrama mnemotécnico sirve para ACORDARSE; éste, para RECONOCER:
+   es la forma que el profesor dibujó en clase y la que va a esperar ver
+   en la hoja. Van los dos, y arranca plegado para que primero se intente
+   el otro.
+
+   No es la imagen de la filmina: es un redibujo en SVG, así que no hay
+   ningún byte del PDF publicado y además se adapta al ancho y al tema.
+   ------------------------------------------------------------------------ */
+
+.of__caja {
+  margin: 1rem 0 0;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 10px;
+  background: var(--sl-color-black);
+}
+
+.of__caja > summary {
+  cursor: pointer;
+  padding: 0.6rem 0.9rem;
+  font-size: var(--sl-text-sm);
+  line-height: 1.4;
+}
+
+.of__caja > summary > span {
+  color: var(--sl-color-gray-3);
+  display: block;
+}
+
+.of__caja[open] > summary { border-bottom: 1px solid var(--sl-color-gray-5); }
+
+/* El embudo de la jerarquía es ancho por naturaleza: achicarlo para que
+   entre en 375 px deja la letra en 5 px. Se desliza de costado. */
+.of__marco { padding: 0.9rem; }
+.of--ancha { min-width: 620px; }
+.of__marco:has(.of--ancha) { overflow-x: auto; }
+
+/* Sin el aviso, en el celular se ve media figura y parece que está
+   cortada. El ancho del aviso es el del marco, no el del dibujo. */
+@media (max-width: 760px) {
+  .of__marco:has(.of--ancha)::after {
+    content: "Deslizá de costado para ver el resto →";
+    display: block;
+    position: sticky;
+    left: 0;
+    width: max-content;
+    max-width: 100%;
+    margin-top: 0.5rem;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+  }
+}
+
+.of { width: 100%; height: auto; display: block; }
+
+.of-t {
+  fill: var(--sl-color-white);
+  font-family: var(--sl-font-system, sans-serif);
+  font-size: 14px;
+}
+.of-b { font-weight: 600; }
+.of-rot { font-size: 15px; }
+.of-mini { font-size: 11px; font-weight: 400; }
+.of-dato { font-size: 13px; }
+.of-num { fill: var(--sl-color-gray-3); font-size: 12px; }
+.of-pie { fill: var(--sl-color-gray-2); font-size: 12.5px; }
+
+.of-caja {
+  fill: color-mix(in srgb, hsl(var(--of-h, 220) 60% 50%) 14%, transparent);
+  stroke: hsl(var(--of-h, 220) 60% 62%);
+  stroke-width: 1.5;
+}
+
+/* Un tono por familia, como en los diagramas mnemotécnicos: el color no
+   se escribe a mano, sale de --of-h. */
+.of-h-cpu { --of-h: 265; }
+.of-h-reg { --of-h: 0; }
+.of-h-cac { --of-h: 15; }
+.of-h-mp  { --of-h: 215; }
+.of-h-dis { --of-h: 150; }
+.of-h-cin { --of-h: 95; }
+
+.of-cab { fill: color-mix(in srgb, hsl(15 60% 50%) 32%, transparent); }
+.of-linea { --of-h: 15; fill: none; }
+.of-li--ok {
+  fill: color-mix(in srgb, hsl(38 95% 55%) 55%, transparent);
+  stroke: hsl(38 95% 62%);
+}
+.of-mp--5 {
+  fill: color-mix(in srgb, hsl(38 95% 55%) 50%, transparent);
+  stroke: hsl(38 95% 62%);
+  stroke-width: 2;
+}
+
+.of-embudo { fill: none; stroke: var(--sl-color-gray-4); stroke-width: 1.5; }
+.of-llave { fill: none; stroke: var(--sl-color-gray-4); stroke-width: 1.5; }
+.of-fl { fill: none; stroke: hsl(0 80% 60%); stroke-width: 2; }
+.of-pta { fill: hsl(0 80% 60%); }
+
+.of__nota {
+  margin: 0;
+  padding: 0 0.9rem 0.3rem;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-2);
+}
+.of__nota p { margin: 0 0 0.5rem; }
+.of__caja .fuentes { padding: 0 0.9rem 0.7rem; margin: 0; }
+
+/* En claro el relleno translúcido sobre blanco queda lavado. */
+:root[data-theme="light"] .of__caja { background: var(--sl-color-gray-7); }
+:root[data-theme="light"] .of-caja {
+  fill: color-mix(in srgb, hsl(var(--of-h, 220) 60% 50%) 12%, white);
+  stroke: hsl(var(--of-h, 220) 55% 42%);
+}
+:root[data-theme="light"] .of-cab { fill: color-mix(in srgb, hsl(15 60% 50%) 26%, white); }
+:root[data-theme="light"] .of-li--ok,
+:root[data-theme="light"] .of-mp--5 {
+  fill: color-mix(in srgb, hsl(38 95% 55%) 48%, white);
+  stroke: hsl(38 80% 40%);
+}
