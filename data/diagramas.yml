@@ -98,6 +98,60 @@ diagramas:
         • **Inclusión:** los datos de un nivel están también en los inferiores
         • **Coherencia:** las copias en distintos niveles tienen los mismos valores
 
+  # Agregados el 12/12/2026: las dos figuras de la clase 7 que el sitio no
+  # tenía y que son las primeras que se ven del tema.
+  cache-palabra-bloque:
+    titulo: "Dónde se sienta la caché: palabra contra bloque"
+    mnemo: "Tres cajas en fila. Hacia la CPU viaja UNA PALABRA; hacia la memoria principal, UN BLOQUE entero."
+    fichas: [memoria-cache]
+    reemplaza: cache-palabra-bloque
+    alt: La caché entre la CPU y la memoria principal
+    fuente: "<code>Teorías/07 Arq clase7 Memoria.pdf</code>, fil. 16, 19."
+    oficial:
+      archivo: cache-palabra-bloque.svg
+      resumen: "la fil. 16: CPU · Cache · Main Memory"
+      cita: "<code>Teorías/07 Arq clase7 Memoria.pdf</code>, fil. 16"
+      nota: |
+        Es la primera figura del tema y la más fácil de reproducir en la
+        hoja: **tres cajas en fila y dos flechas con nombre distinto**.
+
+        Los rótulos de la filmina están **en inglés** —`Word Transfer` y
+        `Block Transfer`—; la traducción va debajo, en chico.
+
+        Lo único que hay que no olvidarse es **la asimetría**: la flecha
+        de la izquierda mueve **una palabra** y la de la derecha mueve
+        **un bloque**. De ahí sale todo lo demás del tema.
+    partes:
+      - forma: bloques
+        nodos:
+          - r: CPU
+            rol: clave
+            d: |
+              Cuando necesita un dato, **genera 1 dirección de memoria**.
+          - r: Caché
+            c: "pequeña y muy rápida"
+            via: "Word Transfer · 1 palabra"
+            d: |
+              **Intercepta** esa dirección y determina si tiene el dato.
+              Puede estar en **un chip separado, dentro de la CPU, o en
+              ambos lugares**.
+              **ACIERTO:** se lo envía a la CPU **a la velocidad de la
+              caché**.
+          - r: Memoria principal
+            c: "grande y lenta"
+            via: "Block Transfer · 1 bloque"
+            d: |
+              **FALLO:** se trae **el bloque que contiene esa dirección**
+              —no sólo la palabra— y recién ahí la caché entrega el dato
+              requerido a la CPU.
+    notas:
+      - |
+        **Por qué un bloque y no una palabra sola**
+        Por el **principio de localidad espacial**: es altamente probable
+        que los próximos elementos referenciados estén en las
+        proximidades de los últimos referenciados. Traer sólo la palabra
+        pedida desaprovecharía esa probabilidad.
+
   correspondencias-cache:
     titulo: Las 3 correspondencias de caché
     mnemo: "Libertad total, lugar fijo, o un conjunto de lugares. Cuanta más libertad, más caro el directorio."
@@ -205,6 +259,81 @@ diagramas:
       - |
         **Reemplazo:** en la **directa no hay elección**, porque la asignación es
         fija. En las otras dos se elige con **LRU, FIFO, LFU o aleatorio**.
+
+  cache-bloques-ranuras:
+    titulo: Relación entre bloques y ranuras
+    mnemo: "Una línea de caché son DOS cosas: la etiqueta, que dice de dónde vino, y la ranura, que son k palabras. Todas las etiquetas juntas son el directorio."
+    fichas: [memoria-cache]
+    reemplaza: cache-bloques-ranuras
+    alt: Relación entre los bloques de la memoria principal y las ranuras de la caché
+    fuente: "<code>Teorías/07 Arq clase7 Memoria.pdf</code>, fil. 17–18."
+    oficial:
+      archivo: cache-bloques-ranuras.svg
+      resumen: "la fil. 18: la caché a la izquierda, la MP a la derecha"
+      cita: "<code>Teorías/07 Arq clase7 Memoria.pdf</code>, fil. 18"
+      nota: |
+        La figura pone **la caché a la izquierda y la memoria principal a
+        la derecha**, y lo que las une es **una sola flecha**: el bloque
+        `000–003` de la MP copiado en la ranura de la línea 0.
+
+        Las tres medidas que la figura nombra y que conviene saber
+        señalar son **longitud de palabra** (el ancho de una celda de la
+        MP), **longitud de bloque** = **k palabras** (el ancho de una
+        ranura) y el rango de direcciones de la MP, de `000` a
+        **2ᴺ − 1**.
+
+        **Lo rojo es de la cátedra, no del sitio:** el recuadro sobre la
+        columna de etiquetas —que es el **DIRECTORIO**—, la flecha que
+        señala el **número de línea**, la flecha del bloque de la MP a la
+        ranura, y el óvalo sobre **«Bloque (k palabras)»**.
+    partes:
+      - forma: columnas
+        nodos:
+          - r: Caché
+            c: "C líneas: 0, 1, 2 … C-1"
+            rol: clave
+            sub:
+              - r: Etiqueta
+                c: una por línea
+                d: |
+                  **Identifica el bloque de la memoria que tiene
+                  copiado** esa ranura.
+              - r: Bloque o ranura
+                c: k palabras
+                d: |
+                  La información se organiza en **bloques (también
+                  llamados ranuras) de longitud fija**: 8 bytes, 16
+                  bytes, 32 bytes, etc.
+              - r: DIRECTORIO
+                c: el conjunto de etiquetas
+                d: |
+                  **El conjunto de etiquetas forma el directorio de la
+                  caché.** Es lo que la cátedra recuadra en rojo en la
+                  figura.
+          - r: Memoria principal
+            c: "direcciones 000 … 2ᴺ − 1"
+            sub:
+              - r: Palabra
+                c: longitud de palabra
+                d: |
+                  La unidad direccionable: una celda de la columna de
+                  datos.
+              - r: Bloque
+                c: k palabras
+                d: |
+                  En los bloques de la caché **se copian algunos bloques
+                  de idéntico tamaño** de la memoria principal.
+              - r: Cuántos entran
+                d: |
+                  La **cantidad de bloques copiados** depende del
+                  **tamaño de la memoria caché** y del **tamaño del
+                  bloque**.
+    notas:
+      - |
+        **La misma `k` de los dos lados.** Un bloque de la MP y una
+        ranura de la caché miden lo mismo: por eso uno entra en la otra
+        sin más. Lo que la caché agrega es **la etiqueta**, que la MP no
+        necesita porque ahí la dirección ya dice dónde está cada cosa.
 
   # ======================================================================
   # BLOQUE 1 — interrupciones

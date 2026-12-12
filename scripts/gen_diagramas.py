@@ -643,9 +643,19 @@ def validar(ds: dict) -> list[str]:
         if not d.get("partes"):
             continue
 
-        if not (DIAGRAMAS / d["reemplaza"]).with_suffix(".puml").exists():
+        # `reemplaza` ya NO tiene que corresponder a un .puml. Desde el
+        # 11/12/2026 los PlantUML no se renderizan ni se muestran en ninguna
+        # parte del sitio, así que un diagrama nuevo no tiene —ni necesita—
+        # un .puml del que venga; el campo quedó como el slug con el que se
+        # identifica el diagrama y la imagen que `--quitar` deja en su lugar.
+        # Es la misma relajación que ya se le hizo a gen_practica.py.
+        # Lo que sí tiene que ser único: dos diagramas con el mismo slug se
+        # pisarían el bloque en la ficha.
+        gemelos = [n for n, o in ds.items() if o and o.get("reemplaza") == d["reemplaza"]]
+        if len(gemelos) > 1:
             fallos.append(
-                f"{pre} «reemplaza: {d['reemplaza']}» no tiene .puml en docs/diagramas/"
+                f"{pre} «reemplaza: {d['reemplaza']}» lo usan también: "
+                + ", ".join(n for n in gemelos if n != nombre)
             )
 
         for ficha in d.get("fichas") or []:

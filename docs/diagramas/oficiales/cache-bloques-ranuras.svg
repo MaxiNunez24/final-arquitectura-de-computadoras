@@ -1,0 +1,85 @@
+<!-- Redibujo de la figura de Teorías/07 Arq clase7 Memoria.pdf, fil. 18
+     («Relación entre bloques y ranuras»).
+     No es la imagen de la filmina: misma estructura y mismos rótulos,
+     dibujados de nuevo acá para que se vean en el celular y en modo
+     oscuro.
+     En ROJO va lo que marcó la propia cátedra sobre la figura: el
+     recuadro del DIRECTORIO (la columna de etiquetas), la flecha que
+     señala el número de línea, la flecha del bloque de la MP a la
+     ranura de la caché, y el óvalo sobre «Bloque (k palabras)». -->
+<svg class="of of--ancha" viewBox="0 0 740 486" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Relación entre bloques y ranuras: la caché tiene C líneas, cada una con una etiqueta y un bloque o ranura de k palabras; el conjunto de etiquetas es el directorio. La memoria principal tiene 2 elevado a N palabras agrupadas en bloques de k palabras, y un bloque de la memoria principal se copia en una ranura de la caché">
+  <defs>
+    <marker id="of-pta-br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="of-pta2" d="M 0 0 L 10 5 L 0 10 z" /></marker>
+    <marker id="of-ptr-br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path class="of-pta" d="M 0 0 L 10 5 L 0 10 z" /></marker>
+  </defs>
+
+  <text class="of-t of-b of-rot" x="14" y="24">Relación entre bloques y ranuras</text>
+
+  <text class="of-t of-b of-chico" x="14" y="58">Número</text>
+  <text class="of-t of-b of-chico" x="14" y="74">de línea</text>
+  <path class="of-marca" d="M 56 82 L 82 112" marker-end="url(#of-ptr-br)" />
+
+  <text class="of-t of-b of-chico" x="129" y="106" text-anchor="middle">Etiquetas</text>
+  <text class="of-t of-b of-chico" x="302" y="106" text-anchor="middle">Bloque o ranura</text>
+
+  <rect class="of-caja of-h-cac" x="96" y="116" width="66" height="24" rx="2" />
+  <rect class="of-caja of-h-mp"  x="162" y="116" width="280" height="24" rx="2" />
+  <text class="of-t of-num" x="88" y="133" text-anchor="end">0</text>
+  <rect class="of-caja of-h-cac" x="96" y="142" width="66" height="24" rx="2" />
+  <rect class="of-cel" x="162" y="142" width="280" height="24" rx="2" />
+  <text class="of-t of-num" x="88" y="159" text-anchor="end">1</text>
+  <rect class="of-caja of-h-cac" x="96" y="168" width="66" height="24" rx="2" />
+  <rect class="of-cel" x="162" y="168" width="280" height="24" rx="2" />
+  <text class="of-t of-num" x="88" y="185" text-anchor="end">2</text>
+  <text class="of-t of-num" x="302" y="216" text-anchor="middle">·</text>
+  <text class="of-t of-num" x="302" y="234" text-anchor="middle">·</text>
+  <text class="of-t of-num" x="302" y="252" text-anchor="middle">·</text>
+  <rect class="of-caja of-h-cac" x="96" y="268" width="66" height="24" rx="2" />
+  <rect class="of-cel" x="162" y="268" width="280" height="24" rx="2" />
+  <text class="of-t of-num" x="88" y="285" text-anchor="end">C-1</text>
+
+  <rect class="of-resalta" x="92" y="112" width="74" height="184" rx="3" fill="none" />
+  <text class="of-t of-b of-chico" x="129" y="318" text-anchor="middle">DIRECTORIO</text>
+
+  <path class="of-fl2" d="M 170 344 L 434 344" marker-start="url(#of-pta-br)" marker-end="url(#of-pta-br)" />
+  <text class="of-t of-b of-chico" x="302" y="370" text-anchor="middle">Longitud de bloque</text>
+  <text class="of-t of-b of-chico" x="302" y="386" text-anchor="middle">(k palabras)</text>
+
+  <text class="of-t of-b of-chico" x="548" y="42" text-anchor="end">Dirección</text>
+  <text class="of-t of-b of-chico" x="548" y="58" text-anchor="end">de memoria</text>
+  <text class="of-t of-b of-chico" x="598" y="58" text-anchor="middle">Datos</text>
+
+  <rect class="of-caja of-h-mp" x="556" y="70" width="84" height="18" rx="1" />
+  <text class="of-t of-num" x="548" y="84" text-anchor="end">000</text>
+  <rect class="of-caja of-h-mp" x="556" y="88" width="84" height="18" rx="1" />
+  <text class="of-t of-num" x="548" y="102" text-anchor="end">001</text>
+  <rect class="of-caja of-h-mp" x="556" y="106" width="84" height="18" rx="1" />
+  <text class="of-t of-num" x="548" y="120" text-anchor="end">002</text>
+  <rect class="of-caja of-h-mp" x="556" y="124" width="84" height="18" rx="1" />
+  <text class="of-t of-num" x="548" y="138" text-anchor="end">003</text>
+
+  <rect class="of-cel" x="556" y="142" width="84" height="222" rx="1" />
+  <text class="of-t of-num" x="598" y="212" text-anchor="middle">·</text>
+  <text class="of-t of-num" x="598" y="240" text-anchor="middle">·</text>
+  <text class="of-t of-num" x="598" y="268" text-anchor="middle">·</text>
+
+  <rect class="of-cel" x="556" y="364" width="84" height="18" rx="1" />
+  <rect class="of-cel" x="556" y="382" width="84" height="18" rx="1" />
+  <rect class="of-cel" x="556" y="400" width="84" height="18" rx="1" />
+  <rect class="of-cel" x="556" y="418" width="84" height="18" rx="1" />
+  <text class="of-t of-num" x="548" y="432" text-anchor="end">2<tspan dy="-5" font-size="10">N</tspan><tspan dy="5"> - 1</tspan></text>
+
+  <path class="of-llave" d="M 648 70 L 656 70 L 656 100 L 664 106 L 656 112 L 656 142 L 648 142" />
+  <text class="of-t of-b of-chico" x="696" y="102" text-anchor="middle">Bloque</text>
+  <text class="of-t of-b of-chico" x="696" y="118" text-anchor="middle">(k palabras)</text>
+  <ellipse class="of-marca" cx="696" cy="108" rx="42" ry="24" />
+
+  <path class="of-llave" d="M 648 364 L 656 364 L 656 394 L 664 400 L 656 406 L 656 436 L 648 436" />
+  <text class="of-t of-b of-chico" x="672" y="405" text-anchor="start">Bloque</text>
+
+  <path class="of-fl2" d="M 562 456 L 634 456" marker-start="url(#of-pta-br)" marker-end="url(#of-pta-br)" />
+  <text class="of-t of-b of-chico" x="598" y="478" text-anchor="middle">Longitud de palabra</text>
+
+  <path class="of-marca" d="M 552 106 L 448 128" marker-end="url(#of-ptr-br)" />
+</svg>

@@ -323,7 +323,7 @@ data/ejercicios.yml        Quiz, afirmaciones falsas y elección de diagrama
 data/plan.yml              Plan de estudio en bloques semanales RELATIVOS
 data/conceptos.yml         Chips de "¿qué no puede faltar?" y secuencias a ordenar
 data/inline.yml            Checkpoints que se inyectan DENTRO de docs/temas/*.md
-data/diagramas.yml         Los 13 diagramas mnemotécnicos (forma + nodos + descripciones)
+data/diagramas.yml         Los 15 diagramas mnemotécnicos (forma + nodos + descripciones)
 data/stallings.yml         Qué capítulo y qué páginas de Stallings cubren cada tema
 scripts/gen_banco.py       Genera docs/finales/ desde el YAML
 scripts/gen_practica.py    Genera docs/practica/ desde los 3 YAML
@@ -543,7 +543,20 @@ esperar ver en la hoja—.
 `validar()` **aborta** si un `oficial` apunta a un SVG que no está, o si le
 falta `archivo`, `resumen` o `cita`.
 
-Al 11/12/2026 hay **6**: los de caché, los de interrupciones y los de E/S.
+!!! note "`reemplaza` ya no tiene que tener un `.puml`"
+    Desde el **12/12/2026** `validar()` dejó de exigir que exista
+    `docs/diagramas/<reemplaza>.puml`: los PlantUML no se renderizan ni se
+    muestran en ninguna parte, así que un diagrama nuevo no tiene de dónde
+    venir. El campo quedó como el **slug** del diagrama —la marca
+    `<!-- diagrama:inicio ... -->` y la imagen que deja `--quitar`—, y lo
+    único que se valida es que **no lo repitan dos diagramas**. Es la misma
+    relajación que ya se le había hecho a `gen_practica.py`.
+
+    **Para agregar un diagrama nuevo** alcanza con la entrada en el YAML y
+    el par de marcas vacías en la ficha y en `docs/diagramas/index.md`: el
+    generador las rellena.
+
+Al 12/12/2026 hay **8**: cuatro de caché, dos de interrupciones y dos de E/S.
 
 | Oficial | Filmina | Qué cambia respecto del mnemotécnico |
 |---|---|---|
@@ -553,6 +566,28 @@ Al 11/12/2026 hay **6**: los de caché, los de interrupciones y los de E/S.
 | `pic.svg` | 02 clase2, fil. 35 | La estructura **completa**: dos lados separados por el bus interno. Agrega **dónde están** los tres registros — el IRR recibe IR0..IR7, el IMR está atravesado debajo de los tres |
 | `modulo-es.svg` | 03 clase3, fil. 12 | Lo que organiza la figura es **la línea de puntos**: interfaz al bus / interfaz a dispositivos. El óvalo marca los **recursos visibles a la CPU** |
 | `dmac-en-el-bus.svg` | 03 clase3, fil. 44 | **Para las 3 técnicas la cátedra no da figura** (fil. 24–28 son texto). Lo que sí dibuja es dónde queda el DMAC: los cuatro cuelgan de los mismos tres buses |
+| `cache-palabra-bloque.svg` | 07 clase7, fil. 16 | **Tres cajas en fila**: CPU · Cache · Main Memory. Lo que hay que reconocer es la **asimetría de las dos flechas** — `Word Transfer` a la izquierda, `Block Transfer` a la derecha |
+| `cache-bloques-ranuras.svg` | 07 clase7, fil. 18 | La caché a la izquierda y la MP a la derecha, unidas por **una sola flecha**: el bloque `000–003` copiado en la ranura de la línea 0. Nombra las tres medidas: longitud de palabra, longitud de bloque (k palabras) y 2ᴺ − 1 |
+
+!!! danger "Los dos de la fil. 16 y la fil. 18 los pidió el usuario mirando las filminas"
+    El **12/12/2026**, estudiando caché, mandó capturas de esas dos
+    filminas: *«a este tipo de diagramas me refería cuando te decía que
+    sea explicativo y pedagógico»*. Son **las dos primeras figuras del
+    tema** y el sitio no las tenía: la ficha contaba en texto lo que
+    ellas dicen de un vistazo. Si aparece otra filmina así, va como
+    oficial, no como párrafo.
+
+!!! warning "Dos anchos, no uno"
+    `of--ancha` (min-width 620 px) es para el dibujo que **no entra**
+    en el celular y se desliza de costado. Su opuesto es
+    **`of--angosta`** (max-width 430 px): un dibujo de pocas cajas
+    lleva el viewBox angosto —si no, en 375 px la letra queda en 9 px—
+    y sin techo ese mismo viewBox se estiraría al doble en escritorio.
+
+!!! warning "`of-linea` es NARANJA: es el color de la caché"
+    Para una fila que la filmina deja en blanco va **`of-cel`**, que
+    es gris y sin relleno. Usando `of-linea` para las celdas vacías de
+    la memoria principal, media MP salía teñida del color de la caché.
 
 !!! warning "Lo que la cátedra marcó en rojo se dibuja en rojo"
     En varias filminas el profesor marcó a mano sobre la figura: los tres

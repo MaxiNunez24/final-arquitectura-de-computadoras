@@ -1,0 +1,34 @@
+<!-- Redibujo de la figura de Teorías/07 Arq clase7 Memoria.pdf, fil. 16.
+     No es la imagen de la filmina: misma estructura y mismos rótulos,
+     dibujados de nuevo acá para que se vean en el celular y en modo
+     oscuro. Los rótulos de la figura están en inglés, como en la
+     filmina; la traducción va debajo, en chico.
+     Lo que hay que reconocer es la ASIMETRÍA de las dos flechas:
+     entre la CPU y la caché viaja UNA PALABRA; entre la caché y la
+     memoria principal viaja UN BLOQUE entero.
+     El viewBox es angosto a propósito: así el texto no queda en 9 px
+     cuando se lee desde el celular. -->
+<svg class="of of--angosta" viewBox="0 0 366 196" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="La caché se ubica entre la CPU y la memoria principal. Entre la CPU y la caché se transfiere una palabra por vez; entre la caché y la memoria principal, un bloque entero">
+  <defs><marker id="of-pta-pb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="of-pta2" d="M 0 0 L 10 5 L 0 10 z" /></marker></defs>
+  <text class="of-t of-b" x="104" y="28" text-anchor="middle">Word Transfer</text>
+  <text class="of-t of-mini" x="104" y="44" text-anchor="middle">1 palabra</text>
+  <path class="of-llave" d="M 72 68 Q 72 58 80 58 L 98 58 Q 104 58 104 50 Q 104 58 110 58 L 128 58 Q 136 58 136 68" />
+  <text class="of-t of-b" x="247" y="28" text-anchor="middle">Block Transfer</text>
+  <text class="of-t of-mini" x="247" y="44" text-anchor="middle">1 bloque</text>
+  <path class="of-llave" d="M 216 68 Q 216 58 224 58 L 241 58 Q 247 58 247 50 Q 247 58 253 58 L 270 58 Q 278 58 278 68" />
+  <rect class="of-caja of-h-cpu" x="4" y="76" width="66" height="60" rx="4" />
+  <text class="of-t of-b of-rot" x="37" y="112" text-anchor="middle">CPU</text>
+  <rect class="of-caja of-h-cac" x="138" y="76" width="76" height="60" rx="4" />
+  <text class="of-t of-b of-rot" x="176" y="112" text-anchor="middle">Cache</text>
+  <text class="of-t of-mini" x="176" y="152" text-anchor="middle">caché</text>
+  <rect class="of-caja of-h-mp" x="280" y="76" width="80" height="60" rx="4" />
+  <text class="of-t of-b" x="320" y="102" text-anchor="middle">Main</text>
+  <text class="of-t of-b" x="320" y="120" text-anchor="middle">Memory</text>
+  <text class="of-t of-mini" x="320" y="152" text-anchor="middle">memoria principal</text>
+  <path class="of-fl2" d="M 74 98 L 134 98" marker-end="url(#of-pta-pb)" />
+  <path class="of-fl2" d="M 134 120 L 74 120" marker-end="url(#of-pta-pb)" />
+  <path class="of-fl2" d="M 218 98 L 276 98" marker-end="url(#of-pta-pb)" />
+  <path class="of-fl2" d="M 276 120 L 218 120" marker-end="url(#of-pta-pb)" />
+  <text class="of-t of-pie" x="4" y="184">La caché se ubica entre la memoria principal y la CPU.</text>
+</svg>

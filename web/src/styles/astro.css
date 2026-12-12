@@ -1577,6 +1577,10 @@ a.audio__nx:focus-visible { text-decoration: underline; }
    entre en 375 px deja la letra en 5 px. Se desliza de costado. */
 .of__marco { padding: 0.9rem; }
 .of--ancha { min-width: 620px; }
+/* Al revés que `of--ancha`: un dibujo de pocas cajas tiene el viewBox
+   angosto para que en el celular la letra no quede en 9 px, y en
+   escritorio ese mismo viewBox se estiraría al doble. Se le pone techo. */
+.of--angosta { max-width: 430px; margin-inline: auto; }
 .of__marco:has(.of--ancha) { overflow-x: auto; }
 
 /* Sin el aviso, en el celular se ve media figura y parece que está
@@ -1641,6 +1645,7 @@ a.audio__nx:focus-visible { text-decoration: underline; }
 
 .of-embudo { fill: none; stroke: var(--sl-color-gray-4); stroke-width: 1.5; }
 .of-llave { fill: none; stroke: var(--sl-color-gray-4); stroke-width: 1.5; }
+.of-cel { fill: none; stroke: var(--sl-color-gray-4); stroke-width: 1.2; }
 .of-fl { fill: none; stroke: hsl(0 80% 60%); stroke-width: 2; }
 .of-pta { fill: hsl(0 80% 60%); }
 .of-pta2 { fill: var(--sl-color-gray-3); }
