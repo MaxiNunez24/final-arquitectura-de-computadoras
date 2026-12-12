@@ -2098,3 +2098,61 @@ a.audio__nx:focus-visible { text-decoration: underline; }
   border-style: dashed;
 }
 .mi-t__min--sec > summary { font-weight: 600; font-size: 0.85rem; }
+
+/* ===================================================================
+   El margen de hermanos de Starlight NO va dentro de los componentes
+
+   Starlight le pone `margin-top` a TODO hermano menos al primero dentro
+   de .sl-markdown-content (la regla `* + *`). Para párrafos y listas
+   está perfecto; para un componente propio es un desastre silencioso:
+
+     · la barra de pestañas: la PRIMERA pestaña quedaba 16 px más arriba
+       y 16 px más alta que las otras dos, porque al no tener margen
+       superior se estiraba para llenar la fila del flex;
+     · las columnas de los diagramas: la PRIMERA columna arrancaba 16 px
+       más arriba que las demás, que es lo que se ve como «la primera
+       columna sale más alta»;
+     · las barras de botones de los diagramas y del audio, igual.
+
+   El espaciado de estos componentes lo da `gap`, no el margen heredado,
+   así que resetearlo es lo correcto y no deja nada pegado. Va con
+   selector de clase a propósito: la regla de Starlight usa `:where()` y
+   tiene especificidad 0, así que esto le gana sin depender del orden.
+   =================================================================== */
+.pest__barra > * + *,
+.dg__titulo > * + *,
+.dg__parte > * + *,
+.dg__nodos > * + *,
+.dg__piram > * + *,
+.dg__boton > * + *,
+.dg__sub > * + *,
+.dg__cab > * + *,
+.dg__ctrl > * + *,
+.dg__bandeja > * + *,
+.dg__hueco > * + *,
+.audio__cab > * + *,
+.audio__ctrl > * + *,
+.audio__caps > * + *,
+.audio__lista > * + *,
+.of__marco > * + *,
+.mi-cs > * + *,
+.mi-ks > * + *,
+.mi-rs > * + *,
+.mi-k > * + *,
+.mi-r > * + *,
+.mi-c > * + *,
+.mi-t__cab > * + *,
+.mi-t__at > * + *,
+.mi-b__cab > * + *,
+.pract-dif__fig > * + *,
+.pract-difs > * + *,
+.cam-hud > * + *,
+.cam-nodos > * + *,
+.pract-clave > * + *,
+.pract-zona > * + *,
+.pract-barra > * + *,
+.pract-fila__btns > * + *,
+.vd__caps > * + *,
+.mi-t__ul label > * + * {
+  margin-top: 0;
+}

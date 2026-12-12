@@ -630,6 +630,34 @@ se agrega es el campo `mnemo`, que resume **la forma**, no el tema.
       el rol no significaba nada —SMP/NUMA/Clusters eran los tres `ok`— se
       sacó del YAML, que es donde estaba el error.
 
+!!! danger "El margen de hermanos de Starlight se cuela en TODO componente propio"
+    Starlight le pone `margin-top: 1rem` a **todo hermano menos al primero**
+    dentro de `.sl-markdown-content` (la regla `* + *`). Para párrafos y
+    listas está bien; adentro de un componente propio es un desastre
+    silencioso, porque **el primer hijo queda 16 px más arriba que sus
+    hermanos** y, en un flex, además más alto —se estira para llenar la
+    fila—. Detectado el **12/12/2026**:
+
+    - la **primera pestaña** salía 16 px más alta que las otras dos;
+    - la **primera columna** de los diagramas arrancaba 16 px más arriba
+      —se ve como «la primera columna sale más alta»—, y lo mismo el primer
+      escalón de la pirámide;
+    - las barras de botones de los diagramas, del audio y del video.
+
+    La corrección es una lista de selectores en la sección «El margen de
+    hermanos de Starlight NO va dentro de los componentes» de `astro.css`.
+    El espaciado de esos contenedores lo da `gap`, así que resetear el
+    margen es lo correcto. **Va con selector de clase a propósito**: la
+    regla de Starlight usa `:where()` y tiene especificidad 0, así que una
+    clase le gana sin depender del orden de los archivos.
+
+    **Un componente nuevo con `display:flex` o `grid` hay que agregarlo a
+    esa lista.** Para encontrarlos: recorrer los contenedores flex/grid
+    dentro de `.sl-markdown-content` y marcar los que tengan hijos **lado a
+    lado** con `margin-top` distinto. Ojo con los falsos positivos: varios
+    checkbox llevan 2–4 px de ajuste a propósito, para alinearse con la
+    primera línea del texto.
+
 !!! warning "Nunca dejar una línea en blanco dentro del HTML generado"
     El procesador de markdown vuelve a modo markdown y mete `<p>` en el medio.
     Por eso `diagrama_html()` devuelve **todo en una sola línea**.
