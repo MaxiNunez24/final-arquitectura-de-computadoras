@@ -328,6 +328,8 @@ data/stallings.yml         Qué capítulo y qué páginas de Stallings cubren ca
 scripts/gen_banco.py       Genera docs/finales/ desde el YAML
 scripts/gen_practica.py    Genera docs/practica/ desde los 3 YAML
 scripts/gen_plan.py        Genera docs/plan.md desde plan.yml + banco-finales.yml
+data/mision.yml            Cronograma hora por hora de los últimos días
+scripts/gen_mision.py      Genera docs/mision.md (mision + rubricas + banco)
 scripts/gen_inline.py      Inyecta checkpoints en las fichas (idempotente, --quitar)
 scripts/gen_diagramas.py   Inyecta los diagramas en las fichas (idempotente, --quitar)
 scripts/gen_audio.py       Audiolibro con Piper: MP3 por tema + reproductor (--quitar)
@@ -352,6 +354,7 @@ mkdocs.yml
 python3 scripts/gen_banco.py     # tras editar data/banco-finales.yml
 python3 scripts/gen_practica.py  # tras editar cualquiera de los 3 YAML de data/
 python3 scripts/gen_plan.py      # tras editar data/plan.yml
+python3 scripts/gen_mision.py    # tras editar data/mision.yml
 python3 scripts/gen_inline.py    # tras editar data/inline.yml
 python3 scripts/gen_inline.py --quitar   # saca los checkpoints de las fichas
 python3 scripts/gen_diagramas.py # tras editar data/diagramas.yml
@@ -630,6 +633,59 @@ se agrega es el campo `mnemo`, que resume **la forma**, no el tema.
 !!! warning "Nunca dejar una línea en blanco dentro del HTML generado"
     El procesador de markdown vuelve a modo markdown y mete `<p>` en el medio.
     Por eso `diagrama_html()` devuelve **todo en una sola línea**.
+
+### La misión (`docs/mision.md`) — la página que se sigue día a día
+
+Agregada el **12/12/2026**, cuando aparecieron **otros dos compromisos en la
+misma semana del final**: la exposición de Proyecto de Software (martes 15 a
+la mañana, el sistema de viandas del hospital) y el **parcial de Redes y
+Comunicaciones el mismo miércoles 16 a las 18:00**, ocho horas después del
+final de Arquitectura. Y caché, el único tema que aparece en los 12 finales
+relevados, todavía estaba sin hacer.
+
+!!! danger "`plan.md` ya NO es la página operativa"
+    `plan.md` reparte los días **como si el final fuera lo único de esa
+    semana**, así que reparte horas que no existen. Sigue siendo correcto su
+    **reparto por bloques y el peso de cada tema**, que es de donde la misión
+    saca el orden, y por eso no se borró: tiene un aviso arriba que manda a
+    la misión. **Un plan que miente se abandona el primer día que no se
+    cumple.**
+
+| | Dónde |
+|---|---|
+| Horarios y días (criterio) | `data/mision.yml` |
+| «Lo mínimo» de cada tema | **se LEE de `data/rubricas.yml`**, no se escribe |
+| Orden y recorte | **se CALCULA de `data/banco-finales.yml`** |
+| Generador | `scripts/gen_mision.py` |
+| Comportamiento | `web/public/mision.js` (clave `ac.mision`) |
+| Estilos | la sección «La misión» de `astro.css` |
+
+Qué trae por tema: cuánto vale (incisos esperados y en cuántos de los 12
+finales aparece), los atajos (ficha, audio con los minutos, video, camino),
+**el enunciado textual que más veces cayó**, y **lo mínimo que tenés que
+poder escribir** como checklist que se tilda y **se puede tapar para
+recitar**.
+
+!!! warning "«Lo mínimo» tiene que ser la rúbrica DEL enunciado que se muestra"
+    La primera versión elegía la rúbrica de mayor cobertura y el enunciado
+    más repetido **por separado**, y en caché quedaba el enunciado de las
+    correspondencias arriba del checklist de reemplazo y escritura. Ahora
+    `rubrica_principal()` recibe el id del enunciado estrella y gana la
+    rúbrica que lo cubre; los 11 temas quedan coherentes.
+
+!!! warning "La barra de progreso NO cuenta las rúbricas secundarias"
+    Un tema tiene entre 2 y 7 rúbricas: en total son **279 claves**, de las
+    que «lo mínimo» son **99**. Metiendo las otras 180 en el denominador,
+    terminar un tema entero movía la barra un 3 % y el contador dejaba de
+    motivar, que es para lo único que está. Las secundarias van plegadas,
+    ordenadas por cobertura, y suman aparte («+N de yapa»).
+
+!!! danger "La regla número uno rige igual"
+    `data/mision.yml` **no tiene contenido conceptual**: tiene horarios, que
+    son criterio y están declarados como tal. Lo único conceptual del archivo
+    es la sección `cadena` —cómo se encadenan los temas— y **cada eslabón
+    lleva su cita de filmina**, porque son relaciones que la propia cátedra
+    establece, casi siempre porque una clase arranca retomando la anterior.
 
 ### Los 3 simuladores (`docs/simuladores.md`)
 
