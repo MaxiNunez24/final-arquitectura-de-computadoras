@@ -1,0 +1,377 @@
+# =============================================================================
+# LA MISIÓN — el plan operativo de los últimos días
+# =============================================================================
+# Genera docs/mision.md con scripts/gen_mision.py.
+#
+# Esto NO reemplaza a data/plan.yml: plan.yml es el plan de estudio por bloques
+# y temas; esto es el cronograma hora por hora de los días que quedan, con los
+# OTROS compromisos metidos adentro. Con tres entregas en cuatro días, el plan
+# por temas solo miente: no dice que el martes no se puede estudiar.
+#
+# -----------------------------------------------------------------------------
+# QUÉ ES DATO Y QUÉ ES CRITERIO
+# -----------------------------------------------------------------------------
+# DATO (sale de banco-finales.yml, no se toca a mano):
+#   · cuántos incisos de cada tema por final, y en cuántos de los 12 aparece.
+#     Es lo que decide el ORDEN y lo que se recorta si falta tiempo.
+# DATO (sale de rubricas.yml, que cita las filminas):
+#   · «lo mínimo» de cada tema. No se escribe acá: se referencia la rúbrica.
+# CRITERIO (esto sí es criterio, y es lo único de este archivo):
+#   · los horarios, los cortes, y qué día cae cada cosa.
+#
+# La REGLA NÚMERO UNO rige igual: este archivo no tiene contenido conceptual.
+# Si un paso necesita explicar algo, linkea la ficha; no lo explica acá.
+# =============================================================================
+
+meta:
+  # Los tres compromisos, en orden de reloj.
+  compromisos:
+    - id: arqui
+      que: "Final de Arquitectura de Computadoras"
+      cuando: "2026-12-16 10:00"
+      dura: "3 h"
+      donde: "Aula 5"
+      color: 215
+      nota: "Escrito y teórico. 5 puntos con subincisos a) y b). Entra todo el programa."
+    - id: pds
+      que: "Exposición de Proyecto de Software"
+      cuando: "2026-12-15 09:00"
+      dura: "—"
+      donde: "frente a los profes de la materia"
+      color: 150
+      nota: >-
+        Una parte de lo hecho del sistema de viandas para el hospital. Es a la
+        mañana, así que la tarde del martes queda libre y el cronograma la usa
+        para el repaso por errores y para Redes.
+    - id: redes
+      que: "Parcial de Redes y Comunicaciones"
+      cuando: "2026-12-16 18:00"
+      dura: "—"
+      donde: "—"
+      color: 15
+      nota: >-
+        El mismo día que Arquitectura, ocho horas después. El material de Redes
+        no está en este repo: lo que esta página reserva es el TIEMPO, no el
+        contenido.
+
+  # La rutina por tema. Pensada para que el peso NO caiga en leer en silencio.
+  # El audio y el video existen justamente para eso.
+  rutina:
+    - paso: "Leé el enunciado real que más cae de este tema"
+      minutos: 3
+      detalle: >-
+        Está acá abajo, textual del banco. No es para contestarlo: es para
+        saber con qué cara te lo van a pedir.
+    - paso: "Escuchá el audio del tema siguiendo la ficha con los ojos"
+      minutos: 18
+      detalle: >-
+        Las dos cosas a la vez. Leer en silencio es lo que se te hace cuesta
+        arriba; escuchando y siguiendo, el texto va al ritmo de la voz y no al
+        revés. A 1,25x si te va lento.
+    - paso: "Mirá el video de la escena"
+      minutos: 6
+      detalle: >-
+        Sólo los temas que tienen escena. El video anima UNA cosa del tema, no
+        el tema entero: es el mecanismo que no se entiende leyéndolo.
+    - paso: "Tapá y recitá «lo mínimo»"
+      minutos: 8
+      detalle: >-
+        El botón esconde los puntos. Decilos en voz alta, uno por uno, antes de
+        destapar. Lo que no te sale es exactamente lo que te falta leer.
+    - paso: "Escribí a mano UNA respuesta, sin material"
+      minutos: 20
+      detalle: >-
+        Cronometrado. Éste es el paso que cuenta: el final se aprueba
+        redactando, no reconociendo. Si salteás uno, que no sea éste.
+    - paso: "Corregite con la rúbrica"
+      minutos: 5
+      detalle: >-
+        Tachá lo que pusiste, marcá lo que te faltó. Lo que te faltó dos veces
+        seguidas va a la lista del miércoles a la mañana.
+
+dias:
+  - fecha: "2026-12-12"
+    titulo: "Hoy: los dos que más caen"
+    animo: >-
+      Arrancás tarde y con todo por hacer, así que hoy no se reparte parejo:
+      hoy entran **caché** —el único tema que aparece en los 12 finales
+      relevados, sin una sola excepción— e **interrupciones**. Si el día se
+      corta a la mitad, estos dos ya te cubren el 30 % del final.
+    bloques:
+      - desde: "14:30"
+        hasta: "17:00"
+        tipo: tema
+        tema: memoria-cache
+        vueltas: 2
+        nota: >-
+          Dos vueltas, no una. Es el tema más grande (7.500 palabras, 7
+          rúbricas) y el más seguro. Primera vuelta: jerarquía y por qué
+          funciona. Segunda: las 3 correspondencias, que es lo que más se
+          pregunta.
+      - desde: "17:00"
+        hasta: "17:20"
+        tipo: corte
+        nota: "Levantate de la silla. Veinte minutos, en serio."
+      - desde: "17:20"
+        hasta: "18:40"
+        tipo: tema
+        tema: interrupciones
+      - desde: "18:40"
+        hasta: "19:40"
+        tipo: corte
+        nota: "Comer. No estudiar comiendo."
+      - desde: "19:40"
+        hasta: "21:00"
+        tipo: tema
+        tema: entrada-salida
+      - desde: "21:00"
+        hasta: "21:45"
+        tipo: tema
+        tema: dma
+        nota: >-
+          El más corto del banco: 3.600 palabras y 10 minutos de audio. Viene
+          justo después de E/S porque es la tercera de las tres técnicas.
+      - desde: "21:45"
+        hasta: "22:15"
+        tipo: cierre
+        nota: >-
+          Una lección del camino con lo de hoy y a dormir. Cuatro temas, el
+          48 % del final. No está mal para medio día.
+
+  - fecha: "2026-12-13"
+    titulo: "El cauce entero, de punta a punta"
+    animo: >-
+      Hoy es el día largo y el que más rinde: cinco temas que se encadenan
+      entre sí, así que cada uno hace más fácil al siguiente. Superescalares
+      es, por palabra leída, el tema que más puntos rinde de todo el banco.
+    bloques:
+      - desde: "09:30"
+        hasta: "10:50"
+        tipo: tema
+        tema: segmentacion
+      - desde: "10:50"
+        hasta: "12:10"
+        tipo: tema
+        tema: soluciones-segmentacion
+        nota: >-
+          Pegado a segmentación a propósito: es su continuación directa y lo
+          caro (entender el cauce) ya lo pagaste hace una hora.
+      - desde: "12:10"
+        hasta: "13:30"
+        tipo: tema
+        tema: superescalares
+      - desde: "13:30"
+        hasta: "15:00"
+        tipo: corte
+        nota: "Almuerzo largo. Llevás tres temas, falta medio día."
+      - desde: "15:00"
+        hasta: "16:20"
+        tipo: tema
+        tema: paralelismo
+      - desde: "16:20"
+        hasta: "17:30"
+        tipo: tema
+        tema: buses
+      - desde: "17:30"
+        hasta: "18:30"
+        tipo: cierre
+        nota: >-
+          Nueve de once temas vistos. Hacé el quiz de lo de hoy y cerrá: lo que
+          falla ahí es lo que repasás el miércoles.
+      - desde: "18:30"
+        hasta: "23:00"
+        tipo: otro
+        compromiso: pds
+        nota: >-
+          La exposición es pasado mañana y hoy es el último día con horas
+          libres de verdad. Armala hoy, aunque sea el esqueleto.
+
+  - fecha: "2026-12-14"
+    titulo: "Los dos baratos, y el simulacro"
+    animo: >-
+      Quedan los dos temas de peor relación esfuerzo/puntos del banco: entre
+      von Neumann y RISC suman el 8 % de un final y 15.000 palabras. Van en
+      diagonal, y se acabó. Lo que de verdad importa hoy es el simulacro.
+    bloques:
+      - desde: "09:30"
+        hasta: "10:40"
+        tipo: tema
+        tema: von-neumann-y-pila
+        diagonal: true
+        nota: >-
+          En diagonal: audio a 1,5x y los puntos de «lo mínimo». La ficha son
+          9.800 palabras para 0,25 incisos esperados — es el peor negocio del
+          banco y no vale leerla entera a esta altura.
+      - desde: "10:40"
+        hasta: "11:30"
+        tipo: tema
+        tema: risc-cisc
+        diagonal: true
+        nota: "Igual que el anterior: en diagonal. Aparece en 2 de 12 finales."
+      - desde: "11:30"
+        hasta: "12:00"
+        tipo: corte
+        nota: "Despejate antes del simulacro. Es lo más parecido al final que vas a hacer."
+      - desde: "12:00"
+        hasta: "15:00"
+        tipo: simulacro
+        nota: >-
+          Tres horas reloj, sin material, a mano. Es la primera vez que vas a
+          escribir cinco puntos seguidos: el cansancio del tercer punto es
+          información que no tenés de ninguna otra forma.
+      - desde: "15:00"
+        hasta: "16:00"
+        tipo: correccion
+        nota: >-
+          Corregite con las rúbricas, inciso por inciso. Anotá los tres puntos
+          donde te fue peor: ésos son el repaso del miércoles a la mañana.
+      - desde: "16:00"
+        hasta: "23:00"
+        tipo: otro
+        compromiso: pds
+        nota: "Terminar y ensayar la exposición. Mañana se expone."
+
+  - fecha: "2026-12-15"
+    titulo: "Exponés a la mañana; la tarde se reparte"
+    animo: >-
+      La exposición es temprano, así que a media mañana ya te la sacaste de
+      encima y queda toda la tarde. No la llenes de temas nuevos: a esta
+      altura lo que suma es **repasar lo que ya viste y te salió mal**, que es
+      información que sólo tenés desde ayer.
+    bloques:
+      - desde: "mañana"
+        hasta: ""
+        tipo: otro
+        compromiso: pds
+        nota: >-
+          Exposición de Proyecto de Software. Una cosa por vez: hasta que no
+          termine esto, Arquitectura no existe.
+      - desde: "en los viajes"
+        hasta: ""
+        tipo: repaso_audio
+        nota: >-
+          Yendo y volviendo, el audio de los temas que peor te salieron en el
+          simulacro. No te cuesta una silla y son 50 minutos.
+      - desde: "14:30"
+        hasta: "17:00"
+        tipo: repaso_errores
+        nota: >-
+          Los tres puntos peores del simulacro de ayer, uno por uno: releé esa
+          sección de la ficha y **volvé a escribir la respuesta a mano**. No
+          alcanza con reconocer dónde fallaste.
+      - desde: "17:00"
+        hasta: "18:00"
+        tipo: tema_suelto
+        nota: >-
+          El tema que quedó más flojo de todos. Si los nueve primeros están,
+          acá entra el que hayas hecho en diagonal el lunes.
+      - desde: "18:30"
+        hasta: "23:00"
+        tipo: otro
+        compromiso: redes
+        nota: >-
+          Redes, el bloque largo. Es la mayor cantidad de horas seguidas que
+          vas a tener para el parcial.
+
+  - fecha: "2026-12-16"
+    titulo: "Los dos exámenes"
+    animo: >-
+      Hoy no se aprende nada nuevo. Lo de la mañana es reactivar, no estudiar.
+    bloques:
+      - desde: "07:00"
+        hasta: "09:00"
+        tipo: repaso_final
+        nota: >-
+          Los tres puntos que marcaste en el simulacro, y los diagramas de
+          caché, PIC y las 3 técnicas. Dibujalos en papel de memoria: si te
+          salen, entrás tranquilo.
+      - desde: "10:00"
+        hasta: "13:00"
+        tipo: examen
+        compromiso: arqui
+      - desde: "13:00"
+        hasta: "17:30"
+        tipo: otro
+        compromiso: redes
+        nota: >-
+          Cuatro horas y media entre un examen y el otro. Es poco para
+          aprender y mucho para repasar: tratalo como repaso.
+      - desde: "18:00"
+        hasta: ""
+        tipo: examen
+        compromiso: redes
+
+# =============================================================================
+# CÓMO SE CONECTA TODO
+# =============================================================================
+# Esto SÍ es contenido conceptual, así que cada eslabón lleva su cita. No se
+# escribe nada que las filminas no digan: son relaciones que la propia cátedra
+# establece, casi siempre porque una clase arranca retomando la anterior.
+#
+# Para qué sirve: un final de 5 puntos rara vez pregunta un tema aislado. Si
+# sabés por dónde se tocan, un punto que no estudiaste se puede atacar desde el
+# que sí.
+cadena:
+  - de: von-neumann-y-pila
+    a: interrupciones
+    que: >-
+      El ciclo de instrucción (captación y ejecución) es de la clase 1. La
+      interrupción no inventa nada nuevo: le **agrega una tercera fase** al
+      mismo ciclo, que se ejecuta al final de cada instrucción.
+    cita: "<code>Teorías/02 Arq clase2 Interrupciones.pdf</code>, fil. 22–23"
+  - de: interrupciones
+    a: entrada-salida
+    que: >-
+      Las interrupciones son **una de las 3 técnicas** de gestión de la
+      transferencia de E/S: la del medio, entre la E/S programada con espera y
+      el DMA.
+    cita: "<code>Teorías/03 Arq clase3 EntradaSalida.pdf</code>, fil. 24–28"
+  - de: entrada-salida
+    a: dma
+    que: >-
+      El DMA es **la tercera de esas mismas 3 técnicas**. Se estudia aparte
+      porque es la única en la que la CPU deja de intervenir en la
+      transferencia, no porque sea otro tema.
+    cita: "<code>Teorías/03 Arq clase3 EntradaSalida.pdf</code>, fil. 24–28, 44"
+  - de: dma
+    a: memoria-cache
+    que: >-
+      El DMAC escribe en memoria principal sin pasar por la CPU, así que puede
+      dejar la caché con datos viejos: es un **problema de coherencia**, y es
+      pregunta de final.
+    cita: "<code>data/rubricas.yml</code> → <code>RUB-DMA-COHERENCIA</code>"
+  - de: entrada-salida
+    a: buses
+    que: >-
+      La CPU, la memoria, el módulo de E/S y el DMAC **cuelgan de los mismos
+      tres buses** (datos, direcciones, control). Es el dibujo que explica por
+      qué el DMAC tiene que *pedir* el bus.
+    cita: "<code>Teorías/03 Arq clase3 EntradaSalida.pdf</code>, fil. 44"
+  - de: segmentacion
+    a: soluciones-segmentacion
+    que: >-
+      La clase 4 plantea los **3 riesgos** que atascan el cauce; la clase 5 es
+      íntegramente **cómo se resuelve cada uno**. Son la pregunta y la
+      respuesta.
+    cita: "<code>Teorías/05 Arq clase5 Algunas soluciones.pdf</code>"
+  - de: segmentacion
+    a: superescalares
+    que: >-
+      La clase 8 arranca comparando **segmentada, supersegmentada y
+      superescalar** sobre el mismo cronograma. Sin el cauce de la clase 4 esa
+      comparación no se lee.
+    cita: "<code>Teorías/08 Arq clase8 Procesadores Superescalares.pdf</code>, fil. 9, 10, 12, 18"
+  - de: risc-cisc
+    a: segmentacion
+    que: >-
+      El procesador con el que la cátedra explica el cauce —el nanoMIPS— **es
+      un RISC**, y lo es justamente por lo que hace fácil segmentarlo:
+      instrucciones de formato fijo y de un ciclo.
+    cita: "<code>Teorías/04 Arq clase4 Segmentación de cauce.pdf</code>, fil. 4–26"
+  - de: superescalares
+    a: paralelismo
+    que: >-
+      El superescalar explota el paralelismo **dentro de un procesador**
+      (varias instrucciones a la vez); la clase 9 sale a buscarlo **entre
+      procesadores**. Es la misma idea en otra escala.
+    cita: "<code>Teorías/09 Arq clase9 Procesamiento paralelo.pdf</code>"

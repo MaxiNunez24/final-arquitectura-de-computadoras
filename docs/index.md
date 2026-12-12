@@ -4,8 +4,14 @@ Sitio de estudio para el final de **Arquitectura de Computadoras** (UNLP).
 
 <!-- plan:fecha -->
 !!! danger "Mesa: miércoles 16 de diciembre, 10:00, aula 5"
-    Faltan **6 días**. [Ver el plan de estudio](plan.md).
+    Faltan **4 días**. [Ver el plan de estudio](plan.md).
 <!-- /plan:fecha -->
+
+!!! success "Empezá acá: **[la misión](mision.md)**"
+    Los días que quedan, hora por hora, con los **otros dos compromisos de
+    esa semana adentro** (la exposición de Proyecto de Software y el parcial
+    de Redes). Por cada tema trae **lo mínimo que tenés que poder escribir**,
+    que se tilda y se puede tapar para recitarlo.
 
 !!! info "Formato del examen"
     Final **escrito y teórico**. 5 puntos con subincisos a) y b). **3 horas reloj**.
@@ -23,9 +29,15 @@ Sitio de estudio para el final de **Arquitectura de Computadoras** (UNLP).
     11 unidades, 30 lecciones cortas, corazones y racha diaria. Un solo
     botón: él sabe cuál sigue. Empezá por acá.
 
+- :material-flag-checkered: **[La misión](mision.md)**
+
+    Los 4 días que quedan, hora por hora, con los otros compromisos. Por
+    tema: lo mínimo, el enunciado que más cae y los atajos.
+
 - :material-calendar-check: **[Plan de estudio](plan.md)**
 
-    Qué toca hoy, cuánto tiempo lleva y qué metas cumplir.
+    El reparto por bloques y el peso de cada tema en el banco. La misión
+    sale de acá, pero el día a día se sigue allá.
 
 - :material-book-open-variant: **[Qué leer de Stallings](stallings.md)**
 

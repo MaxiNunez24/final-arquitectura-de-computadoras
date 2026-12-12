@@ -195,6 +195,20 @@ def main() -> int:
         f"**Faltan {faltan_dias} días.** El final es el "
         f"**{fecha_larga(final)} a las {meta['hora']}, aula {meta['aula']}**.\n",
         aviso_fecha,
+        # Desde el 12/12/2026 esta página NO es la que se sigue día a día.
+        # La misión conoce los otros dos compromisos de esa semana (la
+        # exposición de Proyecto de Software y el parcial de Redes); este
+        # plan sólo conoce el final, así que reparte horas que no existen.
+        # Se deja porque el reparto por bloques y el peso en el banco siguen
+        # siendo correctos y son lo que la misión usa para ordenar.
+        '!!! danger "Seguí la misión, no esta página"\n'
+        "    Esta página reparte los días **como si el final fuera lo único "
+        "que tenés esa semana**, y no lo es. [**La misión**](../mision/) es "
+        "el mismo plan pero hora por hora y con el resto de los compromisos "
+        "adentro: es la que hay que abrir cada mañana.\n\n"
+        "    Lo que sí sirve de acá es el **reparto por bloques** y el "
+        "**peso en el banco** de cada tema, que es de donde la misión saca "
+        "el orden.\n",
         '!!! tip "Cómo usar esta página"\n'
         "    Tildá las tareas a medida que las hacés: **se guardan en este "
         "dispositivo**. El bloque en curso aparece resaltado y los que ya "

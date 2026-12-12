@@ -4,6 +4,10 @@
     "link": "/"
   },
   {
+    "label": "La misión",
+    "link": "/mision/"
+  },
+  {
     "label": "Plan de estudio",
     "link": "/plan/"
   },

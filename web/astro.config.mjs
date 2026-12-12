@@ -61,6 +61,8 @@ export default defineConfig({
         { tag: 'script', attrs: { src: `${base}/armar.js`, defer: true } },
         // Reproductor del audiolibro: velocidad, capítulos y retomar donde se
         // dejó. Sin él queda el <audio> nativo, que reproduce igual.
+        // La misión: tildar, tapar «lo mínimo» y el progreso.
+        { tag: 'script', attrs: { src: `${base}/mision.js`, defer: true } },
         { tag: 'script', attrs: { src: `${base}/audio.js`, defer: true } },
         { tag: 'script', attrs: { src: `${base}/video.js`, defer: true } },
         // El motor va ANTES que las escenas: con `defer` se ejecutan en orden,

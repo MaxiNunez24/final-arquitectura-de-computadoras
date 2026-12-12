@@ -98,6 +98,7 @@ extra:
 
 nav:
   - Inicio: index.md
+  - La misión: mision.md
   - Plan de estudio: plan.md
   - Audiolibro: audio.md
   - Videos: video.md

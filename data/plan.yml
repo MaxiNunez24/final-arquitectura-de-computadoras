@@ -98,9 +98,9 @@ diario:
 bloques:
 
   - id: D1
-    desde: 6
-    hasta: 5
-    titulo: "Jueves y viernes — Los cuatro más tomados"
+    desde: 4
+    hasta: 4
+    titulo: "Sábado — Los cuatro más tomados"
     porque: >-
       Caché, interrupciones, E/S y DMA son el 48 % del banco. Si el miércoles
       sólo te entraran cuatro temas, querés que sean éstos. Van primero y en
@@ -126,9 +126,9 @@ bloques:
       tener cuatro temas sólidos y uno flojo que once a medias.
 
   - id: D2
-    desde: 4
-    hasta: 4
-    titulo: "Sábado — El bloque del cauce"
+    desde: 3
+    hasta: 3
+    titulo: "Domingo — El bloque del cauce"
     porque: >-
       Segmentación, sus soluciones y superescalares son un solo hilo y suman el
       28 % del banco: los riesgos no se entienden sin las soluciones, y el
@@ -144,9 +144,9 @@ bloques:
       mejora el throughput. Si no lo escribís con esas palabras, lo perdés.
 
   - id: D3
-    desde: 3
-    hasta: 3
-    titulo: "Domingo — Los cuatro que faltan"
+    desde: 2
+    hasta: 2
+    titulo: "Lunes — Los cuatro que faltan"
     porque: >-
       Paralelismo, buses, RISC y von Neumann cierran el programa. Son cuatro en
       un día, pero tres tienen las fichas más cortas del sitio y es el bloque de
@@ -167,9 +167,9 @@ bloques:
       arriba y volvé el martes si sobra tiempo.
 
   - id: D4
-    desde: 2
+    desde: 1
     hasta: 1
-    titulo: "Lunes y martes — El simulacro y los errores"
+    titulo: "Martes — El simulacro y los errores"
     porque: >-
       Nada nuevo. Estos dos días comprueban que podés escribir 5 puntos en 3
       horas, que es lo que realmente se evalúa. UN simulacro completo el lunes
