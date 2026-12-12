@@ -57,7 +57,7 @@ niveles**, de diferentes tamaños y velocidades. **Niveles principales:**
 
 | Nivel | Descripción | Velocidad orientativa | Tamaño orientativo |
 |---|---|---|---|
-| **Registros** | Dentro del datapath del procesador | — | ~100 B |
+| **Registros** | Dentro del datapath del procesador | ~0,25's ns | ~100 B |
 | **Caché** (on-chip / 2.º nivel, SRAM) | RAM de muy alta velocidad | 1's – 10's ns | KB – MB |
 | **Memoria principal** (DRAM) | RAM de alta velocidad | 100's ns | MB – GB |
 | **Almacenamiento secundario** (disco) | Memoria virtual o secundaria, medios magnéticos/ópticos | 10.000.000's ns (10's ms) | GB |
